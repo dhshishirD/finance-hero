@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Play,
   Pause,
@@ -13,6 +13,8 @@ import {
   CheckCircle2,
   Circle,
   AlertTriangle,
+  RefreshCw,
+  Search,
 } from "lucide-react";
 import { MARKET_REGIMES, getRegimeById } from "@/data/marketRegimes";
 import {
@@ -31,7 +33,7 @@ import {
   computeMasteryProgress,
   diagnoseTrade,
 } from "@/engine/tradeCoach";
-import { EngineState, OrderSide, OrderType } from "@/engine/types";
+import { Bar, EngineState, OrderSide, OrderType } from "@/engine/types";
 import { CandlestickChart } from "./CandlestickChart";
 import { MasteryCertificate } from "./MasteryCertificate";
 
@@ -39,15 +41,42 @@ interface TradingLabProps {
   initialRegimeId?: string;
 }
 
+interface LiveMarketPayload {
+  symbol: string;
+  name: string;
+  currency: string;
+  exchange: string;
+  marketState: string;
+  price: number;
+  previousClose: number;
+  fetchedAt: string;
+  bars: Bar[];
+}
+
 const STORAGE_PREFIX = "fh_sim_v1_";
+const LIVE_STORAGE_PREFIX = "fh_live_v1_";
+const POPULAR_TICKERS = ["SPY", "QQQ", "AAPL", "NVDA", "MSFT", "TSLA", "GLD", "BTC-USD"];
 
 export function TradingLab({ initialRegimeId }: TradingLabProps) {
+  const [mode, setMode] = useState<"live" | "replay">(
+    initialRegimeId ? "replay" : "live"
+  );
+
+  // Historical Replay state
   const [regimeId, setRegimeId] = useState<string>(
     getRegimeById(initialRegimeId).id
   );
   const regime = useMemo(() => getRegimeById(regimeId), [regimeId]);
-
   const [barIndex, setBarIndex] = useState<number>(regime.warmupCount);
+
+  // Live Real Market state
+  const [liveSymbol, setLiveSymbol] = useState<string>("SPY");
+  const [tickerInput, setTickerInput] = useState<string>("SPY");
+  const [liveData, setLiveData] = useState<LiveMarketPayload | null>(null);
+  const [liveLoading, setLiveLoading] = useState<boolean>(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+  const [autoRefresh, setAutoRefresh] = useState<boolean>(true);
+
   const [engineState, setEngineState] = useState<EngineState>(() =>
     createInitialState({}, regime.bars[regime.warmupCount])
   );
@@ -71,9 +100,55 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const [stopLossInput, setStopLossInput] = useState<string>("");
   const [takeProfitInput, setTakeProfitInput] = useState<string>("");
 
-  // Load persisted session when regime changes
+  const fetchLiveMarket = useCallback(
+    async (symbolToFetch: string, isBackgroundRefresh = false) => {
+      if (!isBackgroundRefresh) setLiveLoading(true);
+      setLiveError(null);
+      try {
+        const res = await fetch(
+          `/api/market?symbol=${encodeURIComponent(symbolToFetch)}`
+        );
+        const data = (await res.json()) as LiveMarketPayload & { error?: string };
+        if (!res.ok || !data.bars || data.bars.length === 0) {
+          setLiveError(data.error || `Unable to load ${symbolToFetch}.`);
+          return;
+        }
+        setLiveData(data);
+        const latestBar = data.bars[data.bars.length - 1];
+        if (isBackgroundRefresh) {
+          setEngineState((s) => stepBar(s, latestBar));
+        }
+      } catch {
+        setLiveError("Network error fetching live market feed.");
+      } finally {
+        if (!isBackgroundRefresh) setLiveLoading(false);
+      }
+    },
+    []
+  );
+
+  // Load persisted session when mode, regime, or live symbol changes
   useEffect(() => {
     setIsPlaying(false);
+    if (mode === "live") {
+      fetchLiveMarket(liveSymbol, false);
+      const key = `${LIVE_STORAGE_PREFIX}${liveSymbol}`;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) {
+          const parsed = JSON.parse(saved) as { engineState: EngineState };
+          if (parsed?.engineState) {
+            setEngineState(parsed.engineState);
+            return;
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      setEngineState(createInitialState({ startingCash }));
+      return;
+    }
+
     const key = `${STORAGE_PREFIX}${regime.id}`;
     try {
       const saved = localStorage.getItem(key);
@@ -97,27 +172,53 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
       // Ignore storage errors
     }
     setBarIndex(regime.warmupCount);
-    setEngineState(createInitialState({}, regime.bars[regime.warmupCount]));
-  }, [regime]);
+    setEngineState(
+      createInitialState({ startingCash }, regime.bars[regime.warmupCount])
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, regime, liveSymbol, fetchLiveMarket]);
 
   // Save session state
   useEffect(() => {
     try {
-      localStorage.setItem(
-        `${STORAGE_PREFIX}${regime.id}`,
-        JSON.stringify({ barIndex, engineState })
-      );
+      if (mode === "live") {
+        localStorage.setItem(
+          `${LIVE_STORAGE_PREFIX}${liveSymbol}`,
+          JSON.stringify({ engineState })
+        );
+      } else {
+        localStorage.setItem(
+          `${STORAGE_PREFIX}${regime.id}`,
+          JSON.stringify({ barIndex, engineState })
+        );
+      }
     } catch {
       // Ignore quota errors
     }
-  }, [regime.id, barIndex, engineState]);
+  }, [mode, liveSymbol, regime.id, barIndex, engineState]);
 
-  const visibleBars = useMemo(
-    () => regime.bars.slice(0, barIndex + 1),
-    [regime.bars, barIndex]
-  );
+  // Auto-refresh live feed every 30s
+  useEffect(() => {
+    if (mode !== "live" || !autoRefresh) return;
+    const timer = setInterval(() => {
+      fetchLiveMarket(liveSymbol, true);
+    }, 30_000);
+    return () => clearInterval(timer);
+  }, [mode, autoRefresh, liveSymbol, fetchLiveMarket]);
+
+  const visibleBars = useMemo(() => {
+    if (mode === "live") {
+      return liveData?.bars && liveData.bars.length > 0
+        ? liveData.bars
+        : regime.bars.slice(0, regime.warmupCount + 1);
+    }
+    return regime.bars.slice(0, barIndex + 1);
+  }, [mode, liveData, regime.bars, regime.warmupCount, barIndex]);
+
   const currentBar = visibleBars[visibleBars.length - 1];
-  const isAtEnd = barIndex >= regime.bars.length - 1;
+  const activeSymbol =
+    mode === "live" ? liveData?.symbol || liveSymbol : regime.symbol;
+  const isAtEnd = mode === "replay" && barIndex >= regime.bars.length - 1;
 
   // Replay timer
   useEffect(() => {
@@ -150,6 +251,10 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const handleReset = (customCash?: number) => {
     const cashToUse = customCash ?? startingCash;
     setIsPlaying(false);
+    if (mode === "live") {
+      setEngineState(createInitialState({ startingCash: cashToUse }, currentBar));
+      return;
+    }
     setBarIndex(regime.warmupCount);
     setEngineState(
       createInitialState({ startingCash: cashToUse }, regime.bars[regime.warmupCount])
@@ -170,7 +275,10 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     [engineState, metrics]
   );
 
-  const startBarPrice = regime.bars[regime.warmupCount]?.close ?? currentBar.close;
+  const startBarPrice =
+    mode === "live"
+      ? visibleBars[0]?.close ?? currentBar.close
+      : regime.bars[regime.warmupCount]?.close ?? currentBar.close;
   const buyAndHoldReturnPct =
     startBarPrice > 0
       ? Number((((currentBar.close - startBarPrice) / startBarPrice) * 100).toFixed(2))
@@ -240,7 +348,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `finance-hero-${regime.symbol.toLowerCase()}-trades.csv`;
+    link.download = `finance-hero-${activeSymbol.toLowerCase()}-trades.csv`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -276,7 +384,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
 
     setEngineState((s) =>
       submitOrder(s, currentBar, {
-        symbol: regime.symbol,
+        symbol: activeSymbol,
         side,
         type: orderType,
         qty,
@@ -347,81 +455,188 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
         )}
       </div>
 
-      {/* Regime & Replay Controls */}
-      <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-alabaster p-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="text-xs font-medium uppercase tracking-wider text-mutedInk">
-            Market Regime
-          </label>
-          <select
-            value={regimeId}
-            onChange={(e) => setRegimeId(e.target.value)}
-            className="rounded-lg border border-hairline bg-paper px-3 py-2 text-sm font-medium text-ink focus:border-navy focus:outline-none"
-          >
-            {MARKET_REGIMES.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.symbol} — {r.name} ({r.era})
-              </option>
-            ))}
-          </select>
-          <span className="text-xs text-slateInk hidden sm:inline">
-            {regime.lessonFocus}
-          </span>
+      {/* Mode Switcher & Market Controls */}
+      <div className="space-y-4 rounded-xl border border-hairline bg-alabaster p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="inline-flex rounded-lg border border-hairline bg-paper p-1 self-start">
+            <button
+              type="button"
+              onClick={() => setMode("live")}
+              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
+                mode === "live"
+                  ? "bg-navy text-white"
+                  : "text-slateInk hover:text-ink"
+              }`}
+            >
+              Live Real Market
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("replay")}
+              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
+                mode === "replay"
+                  ? "bg-navy text-white"
+                  : "text-slateInk hover:text-ink"
+              }`}
+            >
+              Historical Replay (8 Regimes)
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={startingCash}
+              onChange={(e) => handleStartingCashChange(Number(e.target.value))}
+              title="Virtual Practice Capital"
+              className="rounded-lg border border-hairline bg-paper px-2.5 py-2 font-mono text-xs text-slateInk"
+            >
+              <option value={10000}>$10k Capital</option>
+              <option value={50000}>$50k Capital</option>
+              <option value={100000}>$100k Capital</option>
+              <option value={250000}>$250k Capital</option>
+              <option value={1000000}>$1M Capital</option>
+            </select>
+
+            <button
+              type="button"
+              onClick={() => handleReset()}
+              className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-paper px-3 py-2 text-xs text-slateInk transition hover:text-ink"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setIsPlaying((p) => !p)}
-            disabled={isAtEnd}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-medium text-white transition hover:bg-navy/90 disabled:opacity-40"
-          >
-            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            {isPlaying ? "Pause" : "Play"}
-          </button>
+        {mode === "live" ? (
+          <div className="flex flex-col gap-3 border-t border-hairline pt-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {POPULAR_TICKERS.map((sym) => (
+                <button
+                  key={sym}
+                  type="button"
+                  onClick={() => {
+                    setTickerInput(sym);
+                    setLiveSymbol(sym);
+                  }}
+                  className={`rounded-md px-2.5 py-1 font-mono text-xs font-medium transition ${
+                    liveSymbol === sym
+                      ? "bg-navy text-white"
+                      : "border border-hairline bg-paper text-slateInk hover:border-navy hover:text-ink"
+                  }`}
+                >
+                  {sym}
+                </button>
+              ))}
+            </div>
 
-          <button
-            type="button"
-            onClick={handleStep}
-            disabled={isAtEnd || isPlaying}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-paper px-3 py-2 text-xs font-medium text-ink transition hover:bg-alabaster disabled:opacity-40"
-          >
-            <SkipForward className="h-3.5 w-3.5" />
-            Step +1 Day
-          </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const clean = tickerInput.trim().toUpperCase();
+                  if (clean) setLiveSymbol(clean);
+                }}
+                className="flex items-center gap-1.5"
+              >
+                <input
+                  type="text"
+                  value={tickerInput}
+                  onChange={(e) => setTickerInput(e.target.value.toUpperCase())}
+                  placeholder="Ticker (e.g. AMZN)"
+                  className="w-32 rounded-lg border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs uppercase focus:border-navy focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1 rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white hover:bg-navy/90"
+                >
+                  <Search className="h-3 w-3" />
+                  Load
+                </button>
+              </form>
 
-          <select
-            value={speedMs}
-            onChange={(e) => setSpeedMs(Number(e.target.value))}
-            className="rounded-lg border border-hairline bg-paper px-2.5 py-2 text-xs text-slateInk"
-          >
-            <option value={900}>1x Speed</option>
-            <option value={350}>3x Speed</option>
-            <option value={120}>8x Speed</option>
-          </select>
+              <button
+                type="button"
+                onClick={() => fetchLiveMarket(liveSymbol, false)}
+                disabled={liveLoading}
+                className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-paper px-2.5 py-1.5 text-xs text-slateInk hover:text-ink disabled:opacity-50"
+              >
+                <RefreshCw className={`h-3 w-3 ${liveLoading ? "animate-spin" : ""}`} />
+                Refresh
+              </button>
 
-          <select
-            value={startingCash}
-            onChange={(e) => handleStartingCashChange(Number(e.target.value))}
-            title="Virtual Practice Capital"
-            className="rounded-lg border border-hairline bg-paper px-2.5 py-2 font-mono text-xs text-slateInk"
-          >
-            <option value={10000}>$10k Capital</option>
-            <option value={50000}>$50k Capital</option>
-            <option value={100000}>$100k Capital</option>
-            <option value={250000}>$250k Capital</option>
-            <option value={1000000}>$1M Capital</option>
-          </select>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slateInk">
+                <input
+                  type="checkbox"
+                  checked={autoRefresh}
+                  onChange={(e) => setAutoRefresh(e.target.checked)}
+                  className="accent-navy"
+                />
+                30s Auto
+              </label>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3 border-t border-hairline pt-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="text-xs font-medium uppercase tracking-wider text-mutedInk">
+                Regime
+              </label>
+              <select
+                value={regimeId}
+                onChange={(e) => setRegimeId(e.target.value)}
+                className="rounded-lg border border-hairline bg-paper px-3 py-1.5 text-xs font-medium text-ink focus:border-navy focus:outline-none"
+              >
+                {MARKET_REGIMES.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.symbol} — {r.name} ({r.era})
+                  </option>
+                ))}
+              </select>
+              <span className="text-xs text-slateInk hidden sm:inline">
+                {regime.lessonFocus}
+              </span>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => handleReset()}
-            className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-paper px-3 py-2 text-xs text-slateInk transition hover:text-ink"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Reset
-          </button>
-        </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsPlaying((p) => !p)}
+                disabled={isAtEnd}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white transition hover:bg-navy/90 disabled:opacity-40"
+              >
+                {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                {isPlaying ? "Pause" : "Play"}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleStep}
+                disabled={isAtEnd || isPlaying}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-paper px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-alabaster disabled:opacity-40"
+              >
+                <SkipForward className="h-3.5 w-3.5" />
+                Step +1 Day
+              </button>
+
+              <select
+                value={speedMs}
+                onChange={(e) => setSpeedMs(Number(e.target.value))}
+                className="rounded-lg border border-hairline bg-paper px-2.5 py-1.5 text-xs text-slateInk"
+              >
+                <option value={900}>1x Speed</option>
+                <option value={350}>3x Speed</option>
+                <option value={120}>8x Speed</option>
+              </select>
+            </div>
+          </div>
+        )}
+
+        {mode === "live" && liveError && (
+          <p className="rounded-lg border border-crimson/25 bg-crimson/5 px-3 py-2 text-xs text-crimson">
+            {liveError}
+          </p>
+        )}
       </div>
 
       {/* Account Telemetry Strip */}
@@ -457,17 +672,46 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
         <div className="space-y-3 lg:col-span-8">
           {/* Bar Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div className="flex items-baseline gap-3">
+            <div className="flex items-baseline gap-3 flex-wrap">
               <span className="font-serif text-lg font-medium text-ink">
-                {regime.symbol}
+                {activeSymbol}
               </span>
               <span className="font-mono text-sm font-medium tabular-nums text-ink">
                 ${currentBar.close.toFixed(2)}
               </span>
-              <span className="text-xs text-mutedInk tabular-nums">
-                {currentBar.time} · Bar {barIndex - regime.warmupCount + 1} /{" "}
-                {regime.bars.length - regime.warmupCount}
-              </span>
+              {mode === "live" && liveData ? (
+                <>
+                  <span
+                    className={`font-mono text-xs tabular-nums ${
+                      liveData.price >= liveData.previousClose
+                        ? "text-forest"
+                        : "text-crimson"
+                    }`}
+                  >
+                    {liveData.price >= liveData.previousClose ? "+" : ""}
+                    {(liveData.price - liveData.previousClose).toFixed(2)} (
+                    {liveData.previousClose > 0
+                      ? (
+                          ((liveData.price - liveData.previousClose) /
+                            liveData.previousClose) *
+                          100
+                        ).toFixed(2)
+                      : "0.00"}
+                    %)
+                  </span>
+                  <span className="rounded border border-hairline bg-alabaster px-2 py-0.5 text-[10px] font-medium text-slateInk">
+                    {liveData.marketState === "REGULAR"
+                      ? "LIVE MARKET"
+                      : "LAST CLOSE"}{" "}
+                    · {liveData.name}
+                  </span>
+                </>
+              ) : (
+                <span className="text-xs text-mutedInk tabular-nums">
+                  {currentBar.time} · Bar {barIndex - regime.warmupCount + 1} /{" "}
+                  {regime.bars.length - regime.warmupCount}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3 text-xs">
@@ -1015,7 +1259,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
               <MasteryCertificate
                 rankTitle={mastery.rankTitle}
                 credits={mastery.credits}
-                regimeName={regime.name}
+                regimeName={mode === "live" ? `${activeSymbol} Live Market` : regime.name}
                 profitFactor={metrics.profitFactor}
                 maxDrawdownPct={metrics.maxDrawdownPct}
                 alphaPct={alphaVsBenchmark}
