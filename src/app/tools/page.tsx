@@ -1,8 +1,12 @@
+import Link from "next/link";
+import { TOOL_GUIDES } from "@/data/toolGuides";
 import { CompoundingCalculator } from "@/components/CompoundingCalculator";
 import { PositionSizeCalculator } from "@/components/PositionSizeCalculator";
 import { RetirementPlanner } from "@/components/RetirementPlanner";
 import { RmdCalculator } from "@/components/RmdCalculator";
 import { DividendCalculator } from "@/components/DividendCalculator";
+import { SocialSecurityCalculator } from "@/components/SocialSecurityCalculator";
+import { RothVsTraditionalCalculator } from "@/components/RothVsTraditionalCalculator";
 
 export const metadata = {
   title: "Financial Calculators, RMD & Retirement Planner — Finance Hero",
@@ -25,12 +29,25 @@ export default function ToolsPage() {
           planning, IRS Required Minimum Distributions, dividend cash flow, and
           institutional position sizing.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {TOOL_GUIDES.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/tools/${g.slug}`}
+              className="rounded-lg border border-hairline bg-alabaster px-3 py-1.5 text-xs font-medium text-navy hover:border-navy"
+            >
+              {g.title}
+            </Link>
+          ))}
+        </div>
       </div>
 
       <CompoundingCalculator />
       <RetirementPlanner />
       <RmdCalculator />
       <DividendCalculator />
+      <SocialSecurityCalculator />
+      <RothVsTraditionalCalculator />
       <PositionSizeCalculator />
     </div>
   );

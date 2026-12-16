@@ -1,0 +1,196 @@
+export interface ToolGuideSpec {
+  slug: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  formulaTitle: string;
+  formulaText: string;
+  faqs: { q: string; a: string }[];
+  relatedLearnSlug: string;
+  relatedLearnLabel: string;
+}
+
+export const TOOL_GUIDES: ToolGuideSpec[] = [
+  {
+    slug: "compound-interest-calculator",
+    title: "Compound Interest Calculator",
+    metaTitle: "Compound Interest Calculator (Inflation-Adjusted) — Finance Hero",
+    metaDescription:
+      "Calculate nominal vs. inflation-adjusted compound interest with monthly contributions and a full year-by-year wealth schedule.",
+    eyebrow: "Compounding Engine",
+    headline: "Compound Interest & Real Purchasing Power Calculator",
+    intro:
+      "Most calculators only show inflated future dollars. Model both nominal growth and real inflation-adjusted purchasing power across 3 to 45 years.",
+    formulaTitle: "Monthly Compounding Formula",
+    formulaText: "FV = P(1 + r/12)^(12t) + PMT × [((1 + r/12)^(12t) − 1) / (r/12)]",
+    faqs: [
+      {
+        q: "Why does inflation-adjusted return matter?",
+        a: "At 2.5%–3% annual inflation, $1,000,000 in 30 years buys roughly what $450,000 buys today. Planning in real dollars prevents under-saving.",
+      },
+      {
+        q: "How does compounding frequency affect returns?",
+        a: "Monthly compounding earns slightly more than annual compounding because each month's return begins earning interest immediately.",
+      },
+    ],
+    relatedLearnSlug: "eighth-wonder-compounding",
+    relatedLearnLabel: "Read: The Tipping Point of Compounding",
+  },
+  {
+    slug: "retirement-calculator",
+    title: "Retirement, 401(k) & Roth IRA Planner",
+    metaTitle: "Retirement, 401(k) & Roth IRA Calculator — Finance Hero",
+    metaDescription:
+      "Project your 401(k) and Roth IRA nest egg with employer matching, inflation adjustment, and 4% safe monthly retirement income.",
+    eyebrow: "Retirement Planner",
+    headline: "Retirement, 401(k) & Roth IRA Calculator",
+    intro:
+      "Project your retirement balance with employer matching and see your estimated 4% safe monthly withdrawal in today's purchasing power.",
+    formulaTitle: "4% Safe Withdrawal Benchmark",
+    formulaText: "Annual Safe Income (Today's $) = Inflation-Adjusted Nest Egg × 0.04",
+    faqs: [
+      {
+        q: "What is the 4% rule in retirement planning?",
+        a: "Derived from the Trinity Study, withdrawing 4% of your initial portfolio (adjusted for inflation) has historically sustained a balanced portfolio for 30+ years.",
+      },
+      {
+        q: "Should I count my employer 401(k) match?",
+        a: "Yes—an employer match is an immediate 100% return on matched dollars and compounds alongside your own contributions.",
+      },
+    ],
+    relatedLearnSlug: "how-to-start-investing",
+    relatedLearnLabel: "Read: How to Start Investing From Zero",
+  },
+  {
+    slug: "rmd-calculator",
+    title: "Required Minimum Distribution (RMD) Calculator",
+    metaTitle: "IRA & 401(k) RMD Calculator (IRS Uniform Table) — Finance Hero",
+    metaDescription:
+      "Calculate your exact Required Minimum Distribution (RMD) using the IRS Uniform Lifetime Table for ages 73 to 95, plus a 5-year projection.",
+    eyebrow: "IRS Distribution Tool",
+    headline: "Required Minimum Distribution (RMD) Calculator",
+    intro:
+      "Under SECURE 2.0, Required Minimum Distributions begin at age 73 for Traditional IRAs and 401(k)s. Compute your exact annual and monthly requirement.",
+    formulaTitle: "IRS RMD Formula",
+    formulaText: "Annual RMD = Prior Year-End Account Balance ÷ IRS Uniform Lifetime Factor",
+    faqs: [
+      {
+        q: "At what age do RMDs start under current US law?",
+        a: "Under the SECURE 2.0 Act, RMDs begin at age 73 (increasing to age 75 in 2033 for those born in 1960 or later).",
+      },
+      {
+        q: "Do Roth IRAs have Required Minimum Distributions?",
+        a: "No. Original Roth IRA owners are exempt from RMDs during their lifetime.",
+      },
+    ],
+    relatedLearnSlug: "how-to-build-passive-income",
+    relatedLearnLabel: "Read: How to Build Passive Income",
+  },
+  {
+    slug: "dividend-calculator",
+    title: "Dividend & Yield-on-Cost Calculator",
+    metaTitle: "Dividend & DRIP Yield-on-Cost Calculator — Finance Hero",
+    metaDescription:
+      "Forecast annual and monthly dividend income, DRIP reinvestment compounding, and Yield-on-Cost over 1 to 30+ years.",
+    eyebrow: "Passive Cash-Flow Tool",
+    headline: "Dividend, DRIP & Yield-on-Cost Calculator",
+    intro:
+      "Model how dividend growth and automatic reinvestment (DRIP) compound your annual passive income and Yield-on-Cost over time.",
+    formulaTitle: "Yield-on-Cost Formula",
+    formulaText: "Yield on Cost (%) = (Current Annual Dividend Income ÷ Total Cost Basis) × 100",
+    faqs: [
+      {
+        q: "What is DRIP in dividend investing?",
+        a: "Dividend Reinvestment Plan (DRIP) automatically uses cash dividends to purchase additional shares, compounding future payouts.",
+      },
+      {
+        q: "Is a higher starting dividend yield always better?",
+        a: "Not necessarily. Ultra-high yields (8%–12%+) can signal financial distress; sustainable 2.5%–4.5% dividend growers often deliver higher total returns.",
+      },
+    ],
+    relatedLearnSlug: "how-to-invest-in-stocks",
+    relatedLearnLabel: "Read: How to Invest in Stocks",
+  },
+  {
+    slug: "position-size-calculator",
+    title: "Position Size & R-Multiple Calculator",
+    metaTitle: "Trading Position Size & R-Multiple Calculator — Finance Hero",
+    metaDescription:
+      "Compute exact share count from account equity, risk percentage, entry price, and stop-loss, plus 1R, 2R, and 3R profit targets.",
+    eyebrow: "Risk Architecture",
+    headline: "Position Size & R-Multiple Calculator",
+    intro:
+      "Never guess your share count. Fix your maximum dollar risk before entering any trade and calculate exact 1R, 2R, and 3R targets.",
+    formulaTitle: "Institutional Position Sizing Formula",
+    formulaText: "Shares = (Account Equity × Risk %) ÷ |Entry Price − Stop-Loss Price|",
+    faqs: [
+      {
+        q: "What percentage of my account should I risk per trade?",
+        a: "Most disciplined traders risk 0.5% to 1.0% per trade so a 10-trade losing streak causes less than a 10% drawdown.",
+      },
+      {
+        q: "What is an R-multiple?",
+        a: "1R is your initial dollar risk. A trade targeting 3× your stop distance aims for +3R.",
+      },
+    ],
+    relatedLearnSlug: "risk-management-in-trading",
+    relatedLearnLabel: "Read: Risk Management Playbook",
+  },
+  {
+    slug: "social-security-calculator",
+    title: "Social Security Breakeven Calculator",
+    metaTitle: "Social Security Retirement Calculator (Age 62 vs 67 vs 70) — Finance Hero",
+    metaDescription:
+      "Compare claiming Social Security early at 62, at Full Retirement Age 67, or delaying until 70 (+24% credit) across your expected lifespan.",
+    eyebrow: "Retirement Income Timing",
+    headline: "Social Security Claiming & Breakeven Calculator",
+    intro:
+      "Claiming at 62 permanently reduces your monthly check by ~30%, while delaying to 70 adds +24%. Compare lifetime payouts across your horizon.",
+    formulaTitle: "Delayed Retirement Credit Rule",
+    formulaText: "Age 70 Benefit = Full Retirement Benefit (Age 67) × (1 + 0.08 × 3 years)",
+    faqs: [
+      {
+        q: "What is the breakeven age between claiming at 62 vs. 70?",
+        a: "Typically around age 80–82: if you live past age 82, delaying to age 70 usually produces higher cumulative lifetime benefits.",
+      },
+      {
+        q: "Does Social Security adjust for inflation?",
+        a: "Yes—annual Cost-of-Living Adjustments (COLA) apply to your higher delayed base, compounding the advantage of waiting.",
+      },
+    ],
+    relatedLearnSlug: "how-to-build-passive-income",
+    relatedLearnLabel: "Read: Passive Income Capital Math",
+  },
+  {
+    slug: "roth-vs-traditional-ira-calculator",
+    title: "Roth vs. Traditional IRA Calculator",
+    metaTitle: "Roth vs. Traditional IRA After-Tax Calculator — Finance Hero",
+    metaDescription:
+      "Compare equal pre-tax budget contributions in a Roth IRA vs. Traditional IRA based on your current and expected retirement tax brackets.",
+    eyebrow: "Tax-Bracket Optimization",
+    headline: "Roth vs. Traditional IRA After-Tax Calculator",
+    intro:
+      "If your tax rate in retirement is lower than today, Traditional wins. If your tax rate is higher (or equal with tax-free flexibility), Roth wins.",
+    formulaTitle: "After-Tax Equivalence",
+    formulaText: "Roth Net = [Budget × (1 − t_now)] × FV_factor  |  Trad Net = [Budget × FV_factor] × (1 − t_retire)",
+    faqs: [
+      {
+        q: "Why do both accounts tie if tax rates never change?",
+        a: "By the commutative property of multiplication, taxing before compounding equals taxing after compounding if rates are identical.",
+      },
+      {
+        q: "What extra edge does a Roth IRA have beyond tax rates?",
+        a: "Roth IRAs have zero Required Minimum Distributions (RMDs) during your lifetime and allow penalty-free withdrawal of original contributions.",
+      },
+    ],
+    relatedLearnSlug: "how-to-start-investing",
+    relatedLearnLabel: "Read: 4-Stage Capital Allocation Ladder",
+  },
+];
+
+export function getToolGuide(slug: string): ToolGuideSpec | undefined {
+  return TOOL_GUIDES.find((t) => t.slug === slug);
+}
