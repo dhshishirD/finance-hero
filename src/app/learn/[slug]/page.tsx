@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPENDIUM_ENTRIES, getCompendiumEntry } from "@/data/compendium";
@@ -8,6 +9,19 @@ export function generateStaticParams() {
   return COMPENDIUM_ENTRIES.map((e) => ({ slug: e.slug }));
 }
 
+export function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Metadata {
+  const entry = getCompendiumEntry(params.slug);
+  if (!entry) return { title: "Compendium — Finance Hero" };
+  return {
+    title: `${entry.title} — Finance Hero`,
+    description: `${entry.subtitle} ${entry.axiom}`,
+  };
+}
+
 export default function CompendiumArticlePage({
   params,
 }: {
@@ -16,8 +30,24 @@ export default function CompendiumArticlePage({
   const entry = getCompendiumEntry(params.slug);
   if (!entry) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.title,
+    description: entry.subtitle,
+    author: {
+      "@type": "Organization",
+      name: "Finance Hero",
+    },
+  };
+
   return (
-    <article className="mx-auto max-w-4xl px-6 py-12 space-y-10">
+    <article className="mx-auto max-w-4xl px-6 py-12 space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <div>
         <Link
           href="/learn"
@@ -41,6 +71,49 @@ export default function CompendiumArticlePage({
 
       <ConceptDiagram type={entry.diagramType} />
 
+      {/* Core Mechanism & Historical Context */}
+      <section className="space-y-4">
+        <h2 className="font-serif text-2xl font-medium text-ink">
+          Why This Principle Works
+        </h2>
+        <div className="space-y-4 text-base leading-relaxed text-slateInk">
+          {entry.deepAnalysis.map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* Worked Mathematical Walkthrough */}
+      <section className="rounded-2xl border border-hairline bg-alabaster p-6 sm:p-8 space-y-4">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-widest text-brass">
+            Real Numbers Walkthrough
+          </p>
+          <h2 className="mt-1 font-serif text-xl font-medium text-ink">
+            {entry.workedExample.title}
+          </h2>
+          <p className="mt-2 text-sm text-slateInk">
+            {entry.workedExample.scenario}
+          </p>
+        </div>
+
+        <ol className="space-y-2.5 border-l-2 border-navy/25 pl-4 text-sm text-ink">
+          {entry.workedExample.steps.map((step, i) => (
+            <li key={i} className="leading-relaxed">
+              <span className="font-mono text-xs font-semibold text-navy mr-2">
+                0{i + 1}.
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+
+        <p className="border-t border-hairline pt-3 text-xs font-medium text-forest">
+          Key Takeaway: {entry.workedExample.takeaway}
+        </p>
+      </section>
+
+      {/* Three Operational Rules */}
       <section className="space-y-5">
         <h2 className="font-serif text-2xl font-medium text-ink">
           Three Operational Rules
@@ -62,6 +135,7 @@ export default function CompendiumArticlePage({
         </div>
       </section>
 
+      {/* Reference Table */}
       <section className="space-y-3">
         <h2 className="font-serif text-xl font-medium text-ink">
           {entry.tableTitle}
@@ -92,6 +166,57 @@ export default function CompendiumArticlePage({
         </div>
       </section>
 
+      {/* Common Mistakes vs. Institutional Standard */}
+      <section className="space-y-4">
+        <h2 className="font-serif text-2xl font-medium text-ink">
+          Common Pitfalls &amp; Fixes
+        </h2>
+        <div className="divide-y divide-hairline rounded-xl border border-hairline bg-paper">
+          {entry.pitfalls.map((p, i) => (
+            <div
+              key={i}
+              className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 sm:gap-6"
+            >
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-crimson">
+                  Mistake
+                </p>
+                <p className="mt-1 text-sm text-ink">{p.mistake}</p>
+              </div>
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-forest">
+                  Institutional Fix
+                </p>
+                <p className="mt-1 text-sm text-slateInk">{p.fix}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Key Questions */}
+      <section className="space-y-4">
+        <h2 className="font-serif text-2xl font-medium text-ink">
+          Key Questions Answered
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {entry.faqs.map((faq, i) => (
+            <div
+              key={i}
+              className="rounded-xl border border-hairline bg-alabaster p-5"
+            >
+              <h3 className="font-serif text-base font-medium text-ink">
+                {faq.q}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-slateInk">
+                {faq.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Trading Lab Bridge */}
       <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-navy/20 bg-alabaster p-6 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-brass">

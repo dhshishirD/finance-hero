@@ -43,3 +43,65 @@ export function computeEMA(bars: Bar[], period: number): LinePoint[] {
   }
   return result;
 }
+
+export interface BollingerResult {
+  upper: LinePoint[];
+  lower: LinePoint[];
+}
+
+export function computeBollingerBands(
+  bars: Bar[],
+  period = 20,
+  stdDevMult = 2
+): BollingerResult {
+  const upper: LinePoint[] = [];
+  const lower: LinePoint[] = [];
+  if (bars.length < period) return { upper, lower };
+
+  for (let i = period - 1; i < bars.length; i++) {
+    let sum = 0;
+    for (let j = i - period + 1; j <= i; j++) {
+      sum += bars[j].close;
+    }
+    const mean = sum / period;
+
+    let sqDiff = 0;
+    for (let j = i - period + 1; j <= i; j++) {
+      const diff = bars[j].close - mean;
+      sqDiff += diff * diff;
+    }
+    const std = Math.sqrt(sqDiff / period);
+    const time = bars[i].time;
+
+    upper.push({ time, value: Number((mean + stdDevMult * std).toFixed(2)) });
+    lower.push({ time, value: Number((mean - stdDevMult * std).toFixed(2)) });
+  }
+  return { upper, lower };
+}
+
+export function computeLatestRSI(bars: Bar[], period = 14): number | null {
+  if (bars.length <= period) return null;
+  let gainSum = 0;
+  let lossSum = 0;
+
+  for (let i = 1; i <= period; i++) {
+    const change = bars[i].close - bars[i - 1].close;
+    if (change >= 0) gainSum += change;
+    else lossSum += Math.abs(change);
+  }
+
+  let avgGain = gainSum / period;
+  let avgLoss = lossSum / period;
+
+  for (let i = period + 1; i < bars.length; i++) {
+    const change = bars[i].close - bars[i - 1].close;
+    const gain = change > 0 ? change : 0;
+    const loss = change < 0 ? Math.abs(change) : 0;
+    avgGain = (avgGain * (period - 1) + gain) / period;
+    avgLoss = (avgLoss * (period - 1) + loss) / period;
+  }
+
+  if (avgLoss === 0) return 100;
+  const rs = avgGain / avgLoss;
+  return Number((100 - 100 / (1 + rs)).toFixed(1));
+}

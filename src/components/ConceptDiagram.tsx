@@ -127,6 +127,144 @@ export function ConceptDiagram({ type }: { type: DiagramType }) {
     );
   }
 
+  if (type === "order-execution") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Market vs. Limit vs. Stop Execution
+        </p>
+        <svg viewBox="0 0 600 215" className="w-full h-auto">
+          <line x1="60" y1="108" x2="540" y2="108" stroke="#0F2537" strokeWidth="1.5" strokeDasharray="4 4" />
+          <text x="540" y="99" textAnchor="end" fontSize="11" fill="#0F2537" fontWeight="600">
+            Current Market Price ($100)
+          </text>
+
+          <rect x="60" y="34" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B3261E" strokeWidth="1.5" />
+          <text x="165" y="54" textAnchor="middle" fontSize="12" fill="#B3261E" fontWeight="600">
+            Buy Stop ($104)
+          </text>
+          <text x="165" y="69" textAnchor="middle" fontSize="10" fill="#4A4A46">
+            Triggers only on upward breakout
+          </text>
+
+          <rect x="330" y="34" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#1B6B4A" strokeWidth="1.5" />
+          <text x="435" y="54" textAnchor="middle" fontSize="12" fill="#1B6B4A" fontWeight="600">
+            Sell Limit ($106)
+          </text>
+          <text x="435" y="69" textAnchor="middle" fontSize="10" fill="#4A4A46">
+            Take-profit at target or better
+          </text>
+
+          <rect x="60" y="136" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#1B6B4A" strokeWidth="1.5" />
+          <text x="165" y="156" textAnchor="middle" fontSize="12" fill="#1B6B4A" fontWeight="600">
+            Buy Limit ($96)
+          </text>
+          <text x="165" y="171" textAnchor="middle" fontSize="10" fill="#4A4A46">
+            Fills only at discount or lower
+          </text>
+
+          <rect x="330" y="136" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B3261E" strokeWidth="1.5" />
+          <text x="435" y="156" textAnchor="middle" fontSize="12" fill="#B3261E" fontWeight="600">
+            Sell Stop ($95)
+          </text>
+          <text x="435" y="171" textAnchor="middle" fontSize="10" fill="#4A4A46">
+            Protective stop-loss floor
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "capital-ladder") {
+    const steps = [
+      { n: "Stage 1", title: "3–6 Mo Cash Buffer", sub: "Prevents forced selling", y: 145, h: 45, fill: "#9A7B3E" },
+      { n: "Stage 2", title: "Broad Index Core", sub: "Low-cost compounding", y: 105, h: 85, fill: "#0F2537" },
+      { n: "Stage 3", title: "Tax-Advantaged", sub: "401(k) / IRA shield", y: 65, h: 125, fill: "#1B6B4A" },
+      { n: "Stage 4", title: "Satellite / Active", sub: "Capped risk sleeve", y: 30, h: 160, fill: "#4A4A46" },
+    ];
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · The 4-Stage Capital Allocation Ladder
+        </p>
+        <svg viewBox="0 0 600 220" className="w-full h-auto">
+          {steps.map((s, i) => {
+            const x = 45 + i * 135;
+            return (
+              <g key={s.n}>
+                <rect x={x} y={s.y} width="112" height={s.h} rx="6" fill={s.fill} opacity="0.14" stroke={s.fill} strokeWidth="1.5" />
+                <text x={x + 56} y={s.y + 18} textAnchor="middle" fontSize="10" fill={s.fill} fontWeight="600">
+                  {s.n}
+                </text>
+                <text x={x + 56} y={s.y + 34} textAnchor="middle" fontSize="11" fill="#141413" fontWeight="600">
+                  {s.title}
+                </text>
+                <text x={x + 56} y="208" textAnchor="middle" fontSize="10" fill="#767670">
+                  {s.sub}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "gold-hedge") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Fiat Purchasing Power vs. Real Store of Value
+        </p>
+        <svg viewBox="0 0 600 210" className="w-full h-auto">
+          <line x1="50" y1="175" x2="550" y2="175" stroke="#D5D0C7" strokeWidth="1" />
+          <path d="M 50 55 Q 280 95, 550 152" fill="none" stroke="#B3261E" strokeWidth="2.2" />
+          <path d="M 50 120 Q 280 98, 550 48" fill="none" stroke="#9A7B3E" strokeWidth="2.4" />
+          <text x="545" y="142" textAnchor="end" fontSize="11" fill="#B3261E" fontWeight="600">
+            Uninvested Cash Purchasing Power
+          </text>
+          <text x="545" y="38" textAnchor="end" fontSize="11" fill="#9A7B3E" fontWeight="600">
+            Hard Asset / Gold Inflation Hedge
+          </text>
+          <text x="50" y="195" fontSize="10" fill="#767670">Year 0</text>
+          <text x="300" y="195" textAnchor="middle" fontSize="10" fill="#767670">Inflationary Cycle</text>
+          <text x="550" y="195" textAnchor="end" fontSize="10" fill="#767670">Year 20</text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "index-fee-drag") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · How a 1.5% Annual Fee Erodes 30-Year Compounding
+        </p>
+        <svg viewBox="0 0 600 210" className="w-full h-auto">
+          <rect x="70" y="35" width="190" height="140" rx="6" fill="#1B6B4A" opacity="0.14" stroke="#1B6B4A" strokeWidth="1.5" />
+          <text x="165" y="95" textAnchor="middle" fontSize="13" fill="#1B6B4A" fontWeight="600">
+            0.03% Index ETF
+          </text>
+          <text x="165" y="116" textAnchor="middle" fontSize="16" fontFamily="monospace" fill="#141413" fontWeight="700">
+            $1,006,265
+          </text>
+
+          <rect x="340" y="82" width="190" height="93" rx="6" fill="#B3261E" opacity="0.12" stroke="#B3261E" strokeWidth="1.5" />
+          <text x="435" y="122" textAnchor="middle" fontSize="13" fill="#B3261E" fontWeight="600">
+            1.50% High-Fee Fund
+          </text>
+          <text x="435" y="143" textAnchor="middle" fontSize="16" fontFamily="monospace" fill="#141413" fontWeight="700">
+            $661,436
+          </text>
+
+          <text x="300" y="200" textAnchor="middle" fontSize="11" fill="#4A4A46">
+            $100k initial + $500/mo over 25 years at 8.5% gross return: fees consume $344,829.
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   // compounding
   return (
     <div className="rounded-xl border border-hairline bg-alabaster p-5">

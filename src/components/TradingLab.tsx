@@ -8,6 +8,7 @@ import {
   RotateCcw,
   X,
   ShieldCheck,
+  Download,
 } from "lucide-react";
 import { MARKET_REGIMES, getRegimeById } from "@/data/marketRegimes";
 import {
@@ -20,6 +21,8 @@ import {
   stepBar,
   submitOrder,
 } from "@/engine/tradingEngine";
+import { computeLatestRSI } from "@/engine/indicators";
+import { auditTradingSession } from "@/engine/tradeCoach";
 import { EngineState, OrderSide, OrderType } from "@/engine/types";
 import { CandlestickChart } from "./CandlestickChart";
 
@@ -43,6 +46,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const [speedMs, setSpeedMs] = useState<number>(700);
   const [showSma20, setShowSma20] = useState(true);
   const [showEma50, setShowEma50] = useState(true);
+  const [showBollinger, setShowBollinger] = useState(false);
   const [activeTab, setActiveTab] = useState<"orders" | "trades" | "metrics">(
     "orders"
   );
@@ -141,6 +145,45 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const equity = computeEquity(engineState, currentBar.close);
   const unrealized = computeUnrealizedPnl(engineState, currentBar.close);
   const metrics = computePerformanceMetrics(engineState, currentBar.close);
+  const rsi14 = useMemo(() => computeLatestRSI(visibleBars, 14), [visibleBars]);
+  const audit = useMemo(
+    () => auditTradingSession(engineState, metrics),
+    [engineState, metrics]
+  );
+
+  const exportTradesCsv = () => {
+    if (engineState.trades.length === 0) return;
+    const headers = [
+      "Symbol",
+      "Direction",
+      "Qty",
+      "EntryPrice",
+      "ExitPrice",
+      "RealizedPnL",
+      "ReturnPct",
+      "OpenedAt",
+      "ClosedAt",
+    ];
+    const rows = engineState.trades.map((t) => [
+      t.symbol,
+      t.side === "BUY" ? "LONG" : "SHORT",
+      t.qty,
+      t.entryPrice.toFixed(2),
+      t.exitPrice.toFixed(2),
+      t.realizedPnl.toFixed(2),
+      t.returnPct.toFixed(2),
+      t.openedAt,
+      t.closedAt,
+    ]);
+    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `finance-hero-${regime.symbol.toLowerCase()}-trades.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const applyRiskSizer = (riskPct: number) => {
     const sl = parseFloat(stopLossInput);
@@ -300,6 +343,19 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
             </div>
 
             <div className="flex items-center gap-3 text-xs">
+              {rsi14 !== null && (
+                <span
+                  className={`rounded border border-hairline px-2 py-0.5 font-mono tabular-nums ${
+                    rsi14 >= 70
+                      ? "bg-crimson/10 text-crimson"
+                      : rsi14 <= 30
+                      ? "bg-forest/10 text-forest"
+                      : "bg-alabaster text-slateInk"
+                  }`}
+                >
+                  RSI(14): {rsi14}
+                </span>
+              )}
               <label className="inline-flex cursor-pointer items-center gap-1.5 text-slateInk">
                 <input
                   type="checkbox"
@@ -318,6 +374,15 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                 />
                 EMA 50
               </label>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-slateInk">
+                <input
+                  type="checkbox"
+                  checked={showBollinger}
+                  onChange={(e) => setShowBollinger(e.target.checked)}
+                  className="accent-navy"
+                />
+                BB(20)
+              </label>
             </div>
           </div>
 
@@ -327,6 +392,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
             orders={engineState.orders}
             showSma20={showSma20}
             showEma50={showEma50}
+            showBollinger={showBollinger}
           />
 
           {/* Active Position Bar */}
@@ -629,7 +695,20 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
           )}
 
           {activeTab === "trades" && (
-            <table className="w-full text-left text-sm">
+            <div className="space-y-3">
+              {engineState.trades.length > 0 && (
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={exportTradesCsv}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-alabaster px-3 py-1.5 text-xs font-medium text-ink hover:border-navy"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Export CSV
+                  </button>
+                </div>
+              )}
+              <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-hairline text-xs uppercase tracking-wider text-mutedInk">
                   <th className="pb-2">Direction</th>
@@ -673,14 +752,49 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                 )}
               </tbody>
             </table>
+            </div>
           )}
 
           {activeTab === "metrics" && (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <MetricTile label="Closed Trades" value={String(metrics.totalTrades)} />
-              <MetricTile label="Expectancy / Trade" value={`$${metrics.expectancy.toFixed(2)}`} />
-              <MetricTile label="Average Win" value={`$${metrics.avgWin.toFixed(2)}`} tone="positive" />
-              <MetricTile label="Average Loss" value={`$${metrics.avgLoss.toFixed(2)}`} tone="negative" />
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                <MetricTile label="Closed Trades" value={String(metrics.totalTrades)} />
+                <MetricTile label="Expectancy / Trade" value={`$${metrics.expectancy.toFixed(2)}`} />
+                <MetricTile label="Average Win" value={`$${metrics.avgWin.toFixed(2)}`} tone="positive" />
+                <MetricTile label="Average Loss" value={`$${metrics.avgLoss.toFixed(2)}`} tone="negative" />
+              </div>
+
+              {/* Execution & Risk Audit */}
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div className="rounded-xl border border-hairline bg-alabaster p-5 lg:col-span-7 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-wider text-mutedInk">
+                        Execution &amp; Risk Audit
+                      </p>
+                      <p className="mt-0.5 text-sm font-medium text-ink">
+                        {audit.headline}
+                      </p>
+                    </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-navy/20 bg-paper font-serif text-lg font-semibold text-navy">
+                      {audit.grade}
+                    </span>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-slateInk">
+                    {audit.findings.map((f, idx) => (
+                      <li key={idx}>• {f}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Equity Curve Sparkline */}
+                <div className="rounded-xl border border-hairline bg-paper p-5 lg:col-span-5">
+                  <p className="text-[11px] uppercase tracking-wider text-mutedInk mb-2">
+                    Session Equity Curve
+                  </p>
+                  <EquitySparkline points={engineState.equityHistory.map((e) => e.equity)} />
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -713,5 +827,39 @@ function MetricTile({
         {value}
       </p>
     </div>
+  );
+}
+
+function EquitySparkline({ points }: { points: number[] }) {
+  if (points.length < 2) {
+    return (
+      <p className="py-6 text-center text-xs text-mutedInk">
+        Step forward or play bars to plot your equity curve.
+      </p>
+    );
+  }
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const span = Math.max(max - min, 1);
+  const w = 320;
+  const h = 84;
+  const d = points
+    .map((val, idx) => {
+      const x = (idx / (points.length - 1)) * w;
+      const y = h - 8 - ((val - min) / span) * (h - 16);
+      return `${idx === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(" ");
+  const isUp = points[points.length - 1] >= points[0];
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto">
+      <path
+        d={d}
+        fill="none"
+        stroke={isUp ? "#1B6B4A" : "#B3261E"}
+        strokeWidth="2"
+      />
+    </svg>
   );
 }

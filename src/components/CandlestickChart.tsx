@@ -11,7 +11,7 @@ import {
   Time,
 } from "lightweight-charts";
 import { Bar, Order, Position } from "@/engine/types";
-import { computeEMA, computeSMA } from "@/engine/indicators";
+import { computeBollingerBands, computeEMA, computeSMA } from "@/engine/indicators";
 
 interface CandlestickChartProps {
   bars: Bar[];
@@ -19,6 +19,7 @@ interface CandlestickChartProps {
   orders: Order[];
   showSma20: boolean;
   showEma50: boolean;
+  showBollinger: boolean;
 }
 
 export function CandlestickChart({
@@ -27,6 +28,7 @@ export function CandlestickChart({
   orders,
   showSma20,
   showEma50,
+  showBollinger,
 }: CandlestickChartProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -34,6 +36,8 @@ export function CandlestickChart({
   const volumeSeriesRef = useRef<ISeriesApi<"Histogram"> | null>(null);
   const smaSeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
   const emaSeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
+  const bbUpperRef = useRef<ISeriesApi<"Line"> | null>(null);
+  const bbLowerRef = useRef<ISeriesApi<"Line"> | null>(null);
   const priceLinesRef = useRef<IPriceLine[]>([]);
 
   useEffect(() => {
@@ -96,11 +100,29 @@ export function CandlestickChart({
       lastValueVisible: false,
     });
 
+    const bbUpper = chart.addLineSeries({
+      color: "#94A3B8",
+      lineWidth: 1,
+      lineStyle: 2,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+
+    const bbLower = chart.addLineSeries({
+      color: "#94A3B8",
+      lineWidth: 1,
+      lineStyle: 2,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+
     chartRef.current = chart;
     candleSeriesRef.current = candleSeries;
     volumeSeriesRef.current = volumeSeries;
     smaSeriesRef.current = smaSeries;
     emaSeriesRef.current = emaSeries;
+    bbUpperRef.current = bbUpper;
+    bbLowerRef.current = bbLower;
 
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -123,7 +145,9 @@ export function CandlestickChart({
     const volumeSeries = volumeSeriesRef.current;
     const smaSeries = smaSeriesRef.current;
     const emaSeries = emaSeriesRef.current;
-    if (!candleSeries || !volumeSeries || !smaSeries || !emaSeries) return;
+    const bbUpper = bbUpperRef.current;
+    const bbLower = bbLowerRef.current;
+    if (!candleSeries || !volumeSeries || !smaSeries || !emaSeries || !bbUpper || !bbLower) return;
 
     candleSeries.setData(
       bars.map((b) => ({
@@ -164,11 +188,20 @@ export function CandlestickChart({
         : []
     );
 
+    if (showBollinger) {
+      const bb = computeBollingerBands(bars, 20, 2);
+      bbUpper.setData(bb.upper.map((p) => ({ time: p.time as Time, value: p.value })));
+      bbLower.setData(bb.lower.map((p) => ({ time: p.time as Time, value: p.value })));
+    } else {
+      bbUpper.setData([]);
+      bbLower.setData([]);
+    }
+
     // Plot filled order markers
     const visibleTimes = new Set(bars.map((b) => b.time));
     const markers: SeriesMarker<Time>[] = orders
       .filter((o) => o.status === "FILLED" && o.filledAt && visibleTimes.has(o.filledAt))
-      .map((o) => ({
+      .map((o): SeriesMarker<Time> => ({
         time: o.filledAt as Time,
         position: o.side === "BUY" ? "belowBar" : "aboveBar",
         color: o.side === "BUY" ? "#1B6B4A" : "#B3261E",
@@ -213,7 +246,7 @@ export function CandlestickChart({
         })
       );
     }
-  }, [bars, position, orders, showSma20, showEma50]);
+  }, [bars, position, orders, showSma20, showEma50, showBollinger]);
 
   return (
     <div

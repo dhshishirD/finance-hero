@@ -1,4 +1,12 @@
-export type DiagramType = "drawdown" | "margin" | "asymmetry" | "compounding";
+export type DiagramType =
+  | "drawdown"
+  | "margin"
+  | "asymmetry"
+  | "compounding"
+  | "order-execution"
+  | "capital-ladder"
+  | "gold-hedge"
+  | "index-fee-drag";
 
 export interface CompendiumEntry {
   slug: string;
@@ -10,10 +18,19 @@ export interface CompendiumEntry {
   diagramType: DiagramType;
   regimeId: string;
   regimeLabel: string;
+  deepAnalysis: string[];
+  workedExample: {
+    title: string;
+    scenario: string;
+    steps: string[];
+    takeaway: string;
+  };
   rules: { heading: string; summary: string }[];
+  pitfalls: { mistake: string; fix: string }[];
   tableTitle: string;
   tableHeaders: string[];
   tableRows: string[][];
+  faqs: { q: string; a: string }[];
 }
 
 export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
@@ -22,16 +39,33 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
     title: "The Asymmetry of Drawdown",
     subtitle: "Why surviving a crash matters more than catching the top.",
     sourceTradition: "Benjamin Graham & Paul Tudor Jones · Risk Arithmetic",
-    readTime: "3 min + visual",
-    axiom: "Losses compound against you geometrically. A 50% drawdown demands a 100% return simply to return to zero.",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Losses compound against you geometrically. A 50% drawdown demands a 100% return simply to return to zero.",
     diagramType: "drawdown",
     regimeId: "bear-capitulation-2008",
     regimeLabel: "Practice Surviving 2008 Credit Crisis",
+    deepAnalysis: [
+      "Most new market participants focus exclusively on upside percentage targets while treating losses as linear setbacks. In reality, capital behaves asymmetrically: every dollar lost shrinks the base available to generate future returns. Losing 50% of a $100,000 account leaves $50,000, which must double (+100%) just to recover the original principal.",
+      "Institutional desks solve this by sizing every position backward from its invalidation point. Instead of asking 'How much can I make if this works?', they ask 'If my stop-loss triggers, what exact percentage of total equity disappears?' Keeping individual trade risk at 1% or less makes ruin mathematically remote, even during a severe losing streak.",
+    ],
+    workedExample: {
+      title: "Worked Example: 1% Risk Discipline vs. 15% Oversizing",
+      scenario:
+        "Two traders start with $100,000 and hit an identical 6-trade losing streak during a volatile market regime.",
+      steps: [
+        "Trader A risks 1% ($1,000) per trade. After 6 consecutive losses, equity stands at $94,148 (-5.85%). Only a +6.2% gain is needed to hit new highs.",
+        "Trader B risks 15% per trade. After 6 consecutive losses, equity collapses to $37,715 (-62.29%).",
+        "Trader B now requires a +165.1% return just to get back to $100,000—turning a routine cold streak into near-permanent impairment.",
+      ],
+      takeaway:
+        "Surviving drawdowns is not defensive timidity; it is the mathematical prerequisite for compounding.",
+    },
     rules: [
       {
         heading: "1. Cap Every Trade at 1%–2% Equity Risk",
         summary:
-          "If a single mistake can only cost 1% of capital, it takes 20 consecutive losses to suffer a 18% drawdown — leaving you mentally and financially intact.",
+          "If a single mistake can only cost 1% of capital, it takes 20 consecutive losses to suffer an 18% drawdown — leaving you mentally and financially intact.",
       },
       {
         heading: "2. Define the Exit Before the Entry",
@@ -44,6 +78,20 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
           "Adding to a losing position without a hard invalidation level turns a routine paper cut into a career-ending liquidation.",
       },
     ],
+    pitfalls: [
+      {
+        mistake: "Widening a stop-loss after price moves against you",
+        fix: "Lock an OCO stop-loss at order entry and treat it as non-negotiable.",
+      },
+      {
+        mistake: "Sizing positions by round share counts (e.g., 'always 100 shares')",
+        fix: "Compute exact shares from (Account × Risk %) ÷ (Entry − Stop).",
+      },
+      {
+        mistake: "Trying to 'win it all back' on the next trade with double size",
+        fix: "Cut position size in half after any 5% account drawdown until rhythm returns.",
+      },
+    ],
     tableTitle: "The Recovery Trap: Loss vs. Required Gain",
     tableHeaders: ["Portfolio Drawdown", "Remaining Capital", "Gain Required to Break Even"],
     tableRows: [
@@ -53,17 +101,44 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       ["-75%", "$25,000", "+300.0%"],
       ["-90%", "$10,000", "+900.0%"],
     ],
+    faqs: [
+      {
+        q: "What is a safe maximum drawdown for a disciplined trader?",
+        a: "Most institutional mandates treat 10%–15% peak-to-trough drawdown as a warning threshold where risk per trade is automatically reduced.",
+      },
+      {
+        q: "Does a tight stop-loss guarantee I won't lose more than 1%?",
+        a: "In normal liquid sessions, yes. Overnight gaps can cause slippage past a stop price, which is why avoiding oversized overnight concentrated bets matters.",
+      },
+    ],
   },
   {
     slug: "margin-of-safety",
     title: "Margin of Safety",
     subtitle: "Paying 60 cents for a dollar of durable earning power.",
     sourceTradition: "Benjamin Graham · The Intelligent Investor",
-    readTime: "3 min + visual",
-    axiom: "The function of margin of safety is to render an accurate forecast of the future unnecessary.",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "The function of margin of safety is to render an accurate forecast of the future unnecessary.",
     diagramType: "margin",
     regimeId: "liquidity-shock-2020",
     regimeLabel: "Practice 2020 Shock & V-Recovery",
+    deepAnalysis: [
+      "Benjamin Graham introduced the margin of safety in Security Analysis and The Intelligent Investor as the single most important concept in sound investing. Because future earnings, interest rates, and competitive threats cannot be predicted with precision, your purchase price must absorb forecasting errors before permanent capital loss occurs.",
+      "In practice, margin of safety works identically to engineering tolerances on a bridge: if a bridge is rated for 30,000 pounds, you do not drive a 29,900-pound truck across it. When a business appears worth $100 per share on conservative cash-flow assumptions, demanding an entry at $65 creates both downside protection and asymmetric upside.",
+    ],
+    workedExample: {
+      title: "Worked Example: Conservative Valuation vs. Fair-Value Re-Rating",
+      scenario:
+        "A profitable industrial company generates $6.00/share in normalized free cash flow and trades at $100 during optimism, then drops to $65 during a macro selloff.",
+      steps: [
+        "Conservative intrinsic value estimate (16× normalized free cash flow) = $96/share.",
+        "Buying at $65 provides a 32% margin of safety below intrinsic value.",
+        "Even if recession permanently reduces normalized cash flow by 20% (new fair value = $76.80), the $65 entry still yields +18.2% upside rather than a loss.",
+      ],
+      takeaway:
+        "A wide entry discount turns macro uncertainty from a threat into an ally.",
+    },
     rules: [
       {
         heading: "1. Separate Price From Intrinsic Value",
@@ -81,6 +156,20 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
           "Daily quotes exist to offer you liquidity when panic or euphoria misprices an asset — never to tell you what a business is worth.",
       },
     ],
+    pitfalls: [
+      {
+        mistake: "Confusing a cheap stock price with a value bargain ('value traps')",
+        fix: "Verify balance-sheet debt and positive free cash flow before buying a falling stock.",
+      },
+      {
+        mistake: "Paying peak multiples for great companies ('a great business at any price')",
+        fix: "Even elite companies deliver poor 5-year returns if bought at 50× earnings with zero margin of safety.",
+      },
+      {
+        mistake: "Selling out of boredom the week after buying at a discount",
+        fix: "Allow 12–36 months for market sentiment to re-rate mispriced fundamentals.",
+      },
+    ],
     tableTitle: "Discount Buffer vs. Downside Protection",
     tableHeaders: ["Entry Discount to Value", "If Value Falls 20%", "Outcome at Fair Value"],
     tableRows: [
@@ -89,17 +178,44 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       ["35% Discount", "+23% Gain", "+54% Gain"],
       ["50% Discount", "+60% Gain", "+100% Gain"],
     ],
+    faqs: [
+      {
+        q: "How do I apply margin of safety to index investing?",
+        a: "Through valuation awareness and time horizon: never deploy money you need within 3–5 years into equities, and keep buying steadily during market-wide 20% drawdowns.",
+      },
+      {
+        q: "Can high-growth companies have a margin of safety?",
+        a: "Yes, if their durable competitive moat and cash-flow reinvestment runway justify a conservative intrinsic value well above current market cap.",
+      },
+    ],
   },
   {
     slug: "asymmetric-payoffs",
     title: "Asymmetric Payoffs & Expectancy",
     subtitle: "How great traders win even when they are wrong half the time.",
     sourceTradition: "Jesse Livermore & Market Wizards · Expectancy Math",
-    readTime: "3 min + visual",
-    axiom: "It is not whether you are right or wrong that matters, but how much you make when right versus how much you lose when wrong.",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "It is not whether you are right or wrong that matters, but how much you make when right versus how much you lose when wrong.",
     diagramType: "asymmetry",
     regimeId: "momentum-breakout-2023",
     regimeLabel: "Practice 2023–2024 Secular Breakout",
+    deepAnalysis: [
+      "Human psychology craves high win rates: in school, 90% is an A and 40% is failing. In financial markets, however, win rate without payoff ratio is meaningless. A trader who wins 80% of the time making $200, then loses $1,500 on the remaining 20%, has a negative mathematical expectancy and will go broke.",
+      "Professional traders measure performance in R-multiples, where 1R equals the initial dollar risk defined by your stop-loss. When average winners reach +2.5R to +4R while losers are cut cleanly at -1R, a 40% win rate produces steady, compounding equity growth.",
+    ],
+    workedExample: {
+      title: "Worked Example: 10-Trade Expectancy at a 40% Win Rate",
+      scenario:
+        "You risk $1,000 per trade (1R = $1,000) across 10 setups, targeting 3:1 reward-to-risk (+3R = $3,000).",
+      steps: [
+        "6 losing trades hit your hard stop: 6 × (-$1,000) = -$6,000.",
+        "4 winning trades hit your 3R target: 4 × (+$3,000) = +$12,000.",
+        "Net Profit = +$6,000 (+6R), or +$600 positive expectancy per trade—despite losing 60% of the time.",
+      ],
+      takeaway:
+        "Stop optimizing for being right on every trade; optimize for cutting losers at -1R and letting winners reach +3R.",
+    },
     rules: [
       {
         heading: "1. Think in R-Multiples, Not Dollars",
@@ -117,6 +233,20 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
           "If a setup does not offer at least 2R to 3R of realistic upside for 1R of risk, pass and keep your powder dry.",
       },
     ],
+    pitfalls: [
+      {
+        mistake: "Capping winners early at +0.5R out of fear of giving back open profit",
+        fix: "Scale out half at +2R and trail a stop behind structure for the remainder.",
+      },
+      {
+        mistake: "Removing a stop-loss because 'it usually bounces back'",
+        fix: "One uncontained -8R loss erases eight disciplined +1R wins.",
+      },
+      {
+        mistake: "Evaluating a strategy on a single trade outcome",
+        fix: "Judge execution over blocks of 20–30 trades using Profit Factor and Expectancy.",
+      },
+    ],
     tableTitle: "Minimum Win Rate Needed to Break Even",
     tableHeaders: ["Reward : Risk Ratio", "Break-Even Win Rate", "Net Expectancy at 45% Win Rate"],
     tableRows: [
@@ -125,17 +255,44 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       ["3 : 1", "25.0%", "+0.80 R (Strong Edge)"],
       ["4 : 1", "20.0%", "+1.25 R (Institutional)"],
     ],
+    faqs: [
+      {
+        q: "What is a strong Profit Factor in real trading?",
+        a: "A Profit Factor (Gross Wins ÷ Gross Losses) above 1.5 across 50+ trades indicates a solid edge; above 2.0 is institutional grade.",
+      },
+      {
+        q: "How can I calculate my R-multiple before placing an order?",
+        a: "Use the Position Size Calculator in our Calculators tab—it automatically computes 1R, 2R, and 3R target prices.",
+      },
+    ],
   },
   {
     slug: "eighth-wonder-compounding",
     title: "The Tipping Point of Compounding",
     subtitle: "Why 85% of wealth arrives in the final third of the timeline.",
     sourceTradition: "The Richest Man in Babylon & The Psychology of Money",
-    readTime: "3 min + visual",
-    axiom: "Good investing is not about earning the highest return in a single year; it is about earning steady returns for an uninterrupted decade.",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Good investing is not about earning the highest return in a single year; it is about earning steady returns for an uninterrupted decade.",
     diagramType: "compounding",
     regimeId: "range-mean-reversion",
     regimeLabel: "Practice Discipline in Range Markets",
+    deepAnalysis: [
+      "Human intuition is linear, while compounding is exponential. In the first five to seven years of disciplined saving and investing, progress feels painfully slow—because your monthly contributions do almost all the heavy lifting while investment gains look modest.",
+      "Past year 15, the curve crosses an inflection point where annual investment returns exceed your annual contributions. As Morgan Housel noted in The Psychology of Money, over 90% of Warren Buffett’s net worth was accumulated after his 65th birthday—not because he earned 50% a year, but because he compounded steadily for over seven decades without interruption.",
+    ],
+    workedExample: {
+      title: "Worked Example: $500/Month at 9% Annual Return",
+      scenario:
+        "An investor contributes $500 every month ($6,000/year) for 30 years into a diversified portfolio earning 9% annually.",
+      steps: [
+        "Years 1–10: You contribute $60,000; balance reaches $96,757 ($36,757 growth).",
+        "Years 11–20: Balance jumps to $333,943—compounded growth now exceeds total contributions.",
+        "Years 21–30: Balance surges to $915,372—$581,429 of growth arrives in the final decade alone.",
+      ],
+      takeaway:
+        "Time in the market is the multiplier; interrupting the curve resets the exponential clock.",
+    },
     rules: [
       {
         heading: "1. Pay Yourself First (The 10%–20% Floor)",
@@ -153,6 +310,20 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
           "Nominal dollars flatter; real purchasing power tells the truth. Always benchmark growth against 2.5%–3% annual inflation.",
       },
     ],
+    pitfalls: [
+      {
+        mistake: "Waiting until you have 'enough money' to start investing",
+        fix: "Delaying by 10 years cuts ending wealth roughly in half even at identical contribution rates.",
+      },
+      {
+        mistake: "Chasing speculative 50% annual returns with leverage",
+        fix: "A single 100% wipeout multiplies your compounding chain by zero.",
+      },
+      {
+        mistake: "Ignoring inflation when planning retirement numbers",
+        fix: "Use our Compounding Engine's Real Purchasing Power line to plan in today's dollars.",
+      },
+    ],
     tableTitle: "$500/Month at 9% Annual Return Over Time",
     tableHeaders: ["Year", "Total Contributed", "Account Balance", "Share From Compounding"],
     tableRows: [
@@ -160,6 +331,473 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       ["Year 10", "$60,000", "$96,757", "38.0%"],
       ["Year 20", "$120,000", "$333,943", "64.1%"],
       ["Year 30", "$180,000", "$915,372", "80.3%"],
+    ],
+    faqs: [
+      {
+        q: "What is the Rule of 72?",
+        a: "Divide 72 by your annual return percentage to estimate how many years it takes to double your money (e.g., 72 ÷ 9% = ~8 years).",
+      },
+      {
+        q: "Does compounding work if I invest quarterly instead of monthly?",
+        a: "Yes, though automated monthly investing puts cash to work earlier and smooths out entry prices.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-invest-in-stocks",
+    title: "How to Invest in Stocks",
+    subtitle: "Owning productive cash flows instead of chasing ticker noise.",
+    sourceTradition: "Equity Ownership & Capital Allocation",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "In the short run, the market is a voting machine; in the long run, it is a weighing machine of earnings.",
+    diagramType: "index-fee-drag",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Practice Holding Through Volatility",
+    deepAnalysis: [
+      "Buying a stock is not buying a flickering symbol on a screen—it is acquiring fractional ownership in a real business with employees, customers, assets, and cash flows. Over multi-decade horizons, US corporate earnings and reinvested dividends have historically outpaced inflation, bonds, and cash.",
+      "Successful equity investors separate their capital into a Core and an optional Satellite. The Core (typically 80%–100% of long-term wealth) sits in ultra-low-cost broad index ETFs, guaranteeing you capture market-wide profit growth without single-company bankruptcy risk.",
+    ],
+    workedExample: {
+      title: "Worked Example: Core-Satellite Equity Portfolio ($50,000)",
+      scenario:
+        "An investor wants broad US market compounding without betting everything on individual stock picks.",
+      steps: [
+        "Core (85% = $42,500): Allocated to a broad US index ETF (0.03% expense ratio) holding 500+ companies.",
+        "Satellite (15% = $7,500): Reserved for 3–5 high-conviction businesses researched via annual 10-K filings.",
+        "Even if one satellite stock drops 50%, the total portfolio impact is capped at -1.5% to -2.5%, preserving long-term compounding.",
+      ],
+      takeaway:
+        "Structure your portfolio so single-stock mistakes cannot derail your financial timeline.",
+    },
+    rules: [
+      {
+        heading: "1. Anchor 80%+ in Broad Low-Cost Core",
+        summary:
+          "Broad market ETFs capture corporate earnings growth at 0.03%–0.05% annual expense, eliminating single-company blowup risk.",
+      },
+      {
+        heading: "2. Automate Contributions Through Drawdowns",
+        summary:
+          "Buying fixed dollar amounts monthly lowers your average cost basis automatically during recessions.",
+      },
+      {
+        heading: "3. Measure Business Quality Before Price",
+        summary:
+          "For individual equities, prioritize return on invested capital, durable free cash flow, and manageable debt.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying stocks solely because they are trending on social media",
+        fix: "Require a 1-sentence thesis backed by revenue growth, cash flow, and valuation.",
+      },
+      {
+        mistake: "Panic-selling during a 20% market correction",
+        fix: "Treat corrections as scheduled sales on future corporate earnings.",
+      },
+      {
+        mistake: "Over-trading inside a taxable brokerage account",
+        fix: "Hold core positions >12 months to qualify for lower long-term capital gains rates.",
+      },
+    ],
+    tableTitle: "Core Equity Approaches Compared",
+    tableHeaders: ["Approach", "Typical Annual Cost", "Diversification", "Time Commitment"],
+    tableRows: [
+      ["Broad Index ETF", "0.03% – 0.08%", "500 – 3,500 companies", "15 min / quarter"],
+      ["Quality Dividend Core", "0.06% – 0.15%", "50 – 150 companies", "1 hr / month"],
+      ["Individual Equities", "0.00% (research cost)", "10 – 25 companies", "5+ hrs / week"],
+    ],
+    faqs: [
+      {
+        q: "How much money do I need to start investing in stocks?",
+        a: "Most major US brokerages offer $0 commissions and fractional shares, allowing you to start with as little as $50–$100.",
+      },
+      {
+        q: "Should I pick individual stocks or buy index funds?",
+        a: "Start with a broad index ETF as your foundation; add individual stocks only if you enjoy reading financial statements.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-buy-stocks",
+    title: "How to Buy Stocks Without Overpaying",
+    subtitle: "Order types, bid-ask spreads, and why market orders cost beginners.",
+    sourceTradition: "Market Microstructure & Execution Discipline",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "A disciplined limit order turns volatility from an enemy into a discount mechanism.",
+    diagramType: "order-execution",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Practice Limit & Stop Orders",
+    deepAnalysis: [
+      "Every stock trade takes place in a two-sided auction: the Bid (highest price buyers will pay right now) and the Ask (lowest price sellers will accept right now). When you click 'Buy Market', you cross the spread and pay the Ask immediately—which can be dangerously wide at market open or in thinly traded stocks.",
+      "Understanding the three foundational order types—Market, Limit, and Stop—eliminates unnecessary slippage. Limit orders let you name your maximum purchase price; Stop orders trigger protective exits automatically when a price floor breaks.",
+    ],
+    workedExample: {
+      title: "Worked Example: Saving Slippage With a Limit + OCO Bracket",
+      scenario:
+        "A stock last traded at $100.00, but at the 9:30 AM open the spread widens to $99.50 Bid / $100.80 Ask.",
+      steps: [
+        "A blind Market Buy fills at $100.80 (+0.80% instant slippage).",
+        "Instead, placing a Buy Limit at $99.75 waits for normal intraday liquidity and fills at $99.75—saving $1.05/share ($525 on 500 shares).",
+        "Attaching an OCO bracket (Stop-Loss at $96.00, Take-Profit Limit at $107.25) locks in a clean 2:1 payoff before walking away.",
+      ],
+      takeaway:
+        "Execution discipline is free money saved on every entry and exit.",
+    },
+    rules: [
+      {
+        heading: "1. Prefer Limit Orders Over Blind Market Orders",
+        summary:
+          "A limit order guarantees the maximum price you will pay, protecting you from thin liquidity and opening-bell spikes.",
+      },
+      {
+        heading: "2. Attach Protective Stops at Entry",
+        summary:
+          "Pre-setting a stop-loss and take-profit bracket removes emotional hesitation once real capital is on the line.",
+      },
+      {
+        heading: "3. Audit Slippage and Spreads",
+        summary:
+          "Even a 0.25% spread or poor fill compounds into thousands of dollars lost over dozens of annual trades.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Submitting Market Orders during the first 5 minutes after market open",
+        fix: "Wait 15–30 minutes for spreads to normalize, or use a strict Limit Order.",
+      },
+      {
+        mistake: "Confusing a Buy Limit with a Buy Stop",
+        fix: "Buy Limit sits BELOW market price (buy cheaper); Buy Stop sits ABOVE market price (buy breakout).",
+      },
+      {
+        mistake: "Forgetting to cancel an old pending order after taking a different trade",
+        fix: "Use OCO (One-Cancels-Other) brackets so exits manage themselves.",
+      },
+    ],
+    tableTitle: "Order Type Execution Cheat Sheet",
+    tableHeaders: ["Order Type", "Price Guarantee", "Fill Guarantee", "Best Use Case"],
+    tableRows: [
+      ["Market Order", "No", "Immediate", "High-liquidity urgent exits"],
+      ["Limit Order", "Yes (at or better)", "Only if price reaches limit", "Disciplined entries & targets"],
+      ["Stop Order", "No (becomes market)", "Triggers at stop price", "Hard downside protection"],
+    ],
+    faqs: [
+      {
+        q: "What happens if my Limit Order price is never reached?",
+        a: "It remains unfilled and expires (either at end of day for Day orders, or after 60–90 days for GTC). Missing a chase is often a gift.",
+      },
+      {
+        q: "Can I practice Limit and Stop orders without real money?",
+        a: "Yes—our Trading Lab simulates Market, Limit, Stop, and OCO bracket execution bar-by-bar.",
+      },
+    ],
+  },
+  {
+    slug: "day-trading-for-beginners",
+    title: "Day Trading for Beginners: The Survival Math",
+    subtitle: "Why 90% fail early — and the exact risk rules pros use to last.",
+    sourceTradition: "Intraday Risk Control & Statistical Edge",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Your first job as a day trader is not to make money; it is to protect your seat at the table for 1,000 trades.",
+    diagramType: "asymmetry",
+    regimeId: "momentum-breakout-2023",
+    regimeLabel: "Practice Intraday/Swing Execution",
+    deepAnalysis: [
+      "Academic studies of retail day traders consistently show that over 80%–90% lose money in their first year—not because technical patterns are impossible, but because beginners treat active trading like a slot machine. They oversize positions, skip stop-losses, and trade out of boredom.",
+      "The minority who survive treat trading as an unemotional probability business. They trade a single repeatable setup, risk a fixed 0.5%–1% per attempt, enforce a hard daily loss limit, and track every trade's Profit Factor and R-multiple in a ledger.",
+    ],
+    workedExample: {
+      title: "Worked Example: Why a Daily Max-Loss Rule Saves Accounts",
+      scenario:
+        "A $100,000 trader risks 1% ($1,000) per trade with a strict 2% (-$2,000) daily stop rule.",
+      steps: [
+        "Morning trade #1 stops out (-$1,000). Morning trade #2 stops out (-$1,000).",
+        "Daily loss limit (-$2,000) triggers automatically: platform locks out further trades for the day.",
+        "Instead of 'revenge trading' 8 more times and losing -$12,000 on tilt, the trader returns fresh tomorrow with 98% of capital intact.",
+      ],
+      takeaway:
+        "Most blowups happen on a single emotional afternoon, not across a whole year.",
+    },
+    rules: [
+      {
+        heading: "1. Practice 100+ Simulated Trades First",
+        summary:
+          "Never fund a live intraday account until you have logged a positive profit factor across at least 100 simulated trades.",
+      },
+      {
+        heading: "2. Enforce a Daily Max Loss Limit",
+        summary:
+          "Shut down your terminal for the day if you lose 2%–3% of equity. Tilt destroys weeks of discipline in one afternoon.",
+      },
+      {
+        heading: "3. Require Minimum 2:1 Reward-to-Risk",
+        summary:
+          "With a 2:1 payoff ratio, you only need to be right 34% of the time to break even before commissions.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Trading low-float penny stocks with huge spreads and halts",
+        fix: "Stick to deep, liquid instruments (SPY, QQQ, major large-caps) where stops fill cleanly.",
+      },
+      {
+        mistake: "Moving your stop-loss further away when price approaches it",
+        fix: "Respect the original invalidation level; small losses are business expenses.",
+      },
+      {
+        mistake: "Quitting simulation after 3 lucky winning trades",
+        fix: "Require at least 100 simulated trades across both bull and bear regimes before risking real capital.",
+      },
+    ],
+    tableTitle: "Beginner vs. Institutional Intraday Habits",
+    tableHeaders: ["Dimension", "Typical Beginner", "Disciplined Operator"],
+    tableRows: [
+      ["Risk Per Trade", "5% – 20% (oversized)", "0.5% – 1.0% fixed"],
+      ["Stop-Loss", "Mental / moved further away", "Hard OCO bracket at entry"],
+      ["Daily Trade Count", "15+ (overtrading)", "1 – 3 A+ setups only"],
+      ["Review Process", "Looks only at P&L", "Audits R-multiple & drawdown"],
+    ],
+    faqs: [
+      {
+        q: "How much capital does US Pattern Day Trader (PDT) rule require?",
+        a: "FINRA rules require $25,000 minimum equity in a margin account to execute 4+ day trades within 5 business days (cash accounts are exempt if trading settled funds).",
+      },
+      {
+        q: "Is swing trading better than day trading for people with full-time jobs?",
+        a: "Often yes: holding positions for 3–15 days reduces spread drag, avoids PDT limits, and requires only 20 minutes of evening review.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-start-investing",
+    title: "How to Start Investing From Zero",
+    subtitle: "The 4-stage capital ladder that prevents forced selling.",
+    sourceTradition: "Personal Balance Sheet Architecture",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "The purpose of an emergency reserve is not to earn yield — it is to ensure you never sell stocks at the bottom.",
+    diagramType: "capital-ladder",
+    regimeId: "bear-capitulation-2008",
+    regimeLabel: "Test Why Cash Reserves Matter",
+    deepAnalysis: [
+      "The biggest mistake new investors make is skipping straight to stocks before stabilizing their personal balance sheet. If you invest every spare dollar into equities with zero cash buffer, an unexpected car repair or layoff during a recession forces you to liquidate stocks at depressed prices—locking in permanent losses.",
+      "Building wealth in the right sequence eliminates forced selling. First clear high-interest debt, second establish a 3–6 month cash buffer, third maximize tax-advantaged retirement accounts, and fourth build your flexible brokerage portfolio.",
+    ],
+    workedExample: {
+      title: "Worked Example: Deploying $1,000/Month Surplus on the Ladder",
+      scenario:
+        "A household saves $1,000/month and has $4,000 in 22% APR credit card debt plus $0 in emergency savings.",
+      steps: [
+        "Months 1–4: Direct 100% ($1,000/mo) to wipe out the 22% APR debt—an instant, risk-free 22% return.",
+        "Months 5–12: Build an $8,000 high-yield cash reserve (3–4 months of essential expenses).",
+        "Month 13 onward: Automate $1,000/month into tax-advantaged index funds—knowing you will never be forced to sell in a crash.",
+      ],
+      takeaway:
+        "Sequence beats speed: an unshakeable foundation lets you hold equities for decades.",
+    },
+    rules: [
+      {
+        heading: "1. Build a 3–6 Month Liquidity Floor First",
+        summary:
+          "High-yield cash reserves insulate your portfolio from job loss or medical surprises during bear markets.",
+      },
+      {
+        heading: "2. Capture Employer Match & Tax Shelters",
+        summary:
+          "A 100% employer 401(k) match is an immediate guaranteed return no market strategy can rival.",
+      },
+      {
+        heading: "3. Start Small, Stay Consistent",
+        summary:
+          "Starting with $100/month at age 25 beats starting with $1,000/month at age 45 due to compounding duration.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Investing in stocks while carrying 20%+ APR credit card balances",
+        fix: "No reliable stock portfolio beats a guaranteed 20% after-tax debt cost.",
+      },
+      {
+        mistake: "Leaving emergency cash in a 0.01% checking account",
+        fix: "Park reserves in an FDIC-insured High-Yield Savings Account or short-term Treasury money market.",
+      },
+      {
+        mistake: "Waiting for a 'market crash' before making your first contribution",
+        fix: "Automate small monthly buys now; time in market beats timing the market.",
+      },
+    ],
+    tableTitle: "Priority Order of Capital Deployment",
+    tableHeaders: ["Priority", "Bucket", "Why It Comes Here"],
+    tableRows: [
+      ["1", "High-interest debt payoff (>8% APR)", "Guaranteed risk-free return"],
+      ["2", "3–6 months liquid cash reserve", "Prevents panic liquidation"],
+      ["3", "Tax-advantaged index accounts", "Compounds without annual tax drag"],
+      ["4", "Taxable brokerage / active sleeve", "Flexible long-term wealth"],
+    ],
+    faqs: [
+      {
+        q: "Should I pay off a 4% mortgage early or invest in index funds?",
+        a: "Mathematically, low-rate debt (<5%) often loses to long-term diversified equity compounding, though a split approach balances math and peace of mind.",
+      },
+      {
+        q: "What if my employer doesn't offer a 401(k)?",
+        a: "Open a Roth IRA or Traditional IRA at a low-cost brokerage to capture tax-advantaged compounding.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-buy-gold",
+    title: "How to Buy Gold as a Portfolio Hedge",
+    subtitle: "Physical bullion vs. ETFs — storing purchasing power, not chasing yield.",
+    sourceTradition: "Monetary History & Real Asset Allocation",
+    readTime: "5 min · visual + worked math",
+    axiom: "Gold does not pay interest because it is nobody else’s liability.",
+    diagramType: "gold-hedge",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Trade Gold Range Regime (GLD)",
+    deepAnalysis: [
+      "Unlike equities or bonds, gold produces no earnings, dividends, or interest. That is not a flaw—it is the exact feature that makes gold a monetary hedge. Because gold is nobody else's promise to pay, it carries zero default risk during sovereign debt stress or currency debasement.",
+      "However, allocating 100% to gold sacrifices decades of productive business compounding. Institutional allocators typically treat gold as a 5%–10% portfolio stabilizer—buying via low-spread physical-backed ETFs for liquidity, or sovereign bullion coins for long-term self-custody.",
+    ],
+    workedExample: {
+      title: "Worked Example: 90/10 Equity-Gold Rebalancing Buffer",
+      scenario:
+        "A $100,000 portfolio holds 90% broad equities ($90,000) and 10% gold ($10,000) entering an inflationary shock.",
+      steps: [
+        "Equities drop 25% ($90,000 → $67,500) while gold rises 20% ($10,000 → $12,000). Total = $79,500.",
+        "Gold is now 15.1% of the portfolio (above its 10% target).",
+        "Rebalancing sells $4,050 of appreciated gold to buy discounted equities at the lows—mechanically buying low and selling high.",
+      ],
+      takeaway:
+        "Gold works best not as a standalone bet, but as dry powder inside a rebalanced portfolio.",
+    },
+    rules: [
+      {
+        heading: "1. Treat Gold as Insurance (5%–10%), Not Growth",
+        summary:
+          "Gold produces no cash flow; its role is dampening portfolio drawdowns during currency debasement and geopolitical shocks.",
+      },
+      {
+        heading: "2. Compare Dealer Premiums vs. ETF Expense",
+        summary:
+          "Physical coins carry 3%–8% dealer spreads, while liquid bullion ETFs trade at tight penny spreads with ~0.25%–0.40% annual fees.",
+      },
+      {
+        heading: "3. Rebalance When Fear Peaks",
+        summary:
+          "Trim outsized gold gains during panics to buy discounted productive equities.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying high-markup 'collectible' or numismatic coins",
+        fix: "Stick to standard 1 oz sovereign bullion (American Eagle, Maple Leaf) or low-fee ETFs.",
+      },
+      {
+        mistake: "Expecting gold to compound like productive businesses",
+        fix: "Gold preserves purchasing power over centuries; equities grow it.",
+      },
+      {
+        mistake: "Panic-buying gold only after it has already surged 30% in headlines",
+        fix: "Maintain a steady 5%–10% target weight and rebalance mechanically.",
+      },
+    ],
+    tableTitle: "Ways to Hold Gold Exposure",
+    tableHeaders: ["Vehicle", "Spread / Premium", "Liquidity", "Counterparty Risk"],
+    tableRows: [
+      ["Physical Bullion Coins", "3% – 8% dealer markup", "Moderate", "None (self-custody)"],
+      ["Physical-Backed ETF (e.g. GLD/IAU)", "<0.05% bid-ask spread", "Instant (market hours)", "Custodian / Trust"],
+      ["Gold Mining Equities", "Market spread", "High", "Operational & equity beta"],
+    ],
+    faqs: [
+      {
+        q: "Are gold ETFs taxed differently than stocks in the US?",
+        a: "Physical-backed gold ETFs structured as grantor trusts are generally taxed at the higher collectibles capital gains rate (up to 28% long-term) in taxable accounts.",
+      },
+      {
+        q: "Should I buy gold bars or gold coins?",
+        a: "Recognized 1 oz coins are easier to verify and resell in small increments, though larger bars carry slightly lower premiums over spot.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-invest-in-sp500",
+    title: "How to Invest in the S&P 500",
+    subtitle: "Why low-cost index compounding beats 85%+ of active funds over 15 years.",
+    sourceTradition: "John Bogle · Arithmetic of Active vs. Passive",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "In investing, you get what you don’t pay for. Costs compound just as relentlessly as returns.",
+    diagramType: "index-fee-drag",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Replay Broad Index Recovery",
+    deepAnalysis: [
+      "The S&P 500 tracks 500 of the largest publicly traded US companies, weighted by market capitalization. Because winning companies automatically grow into larger weights while shrinking companies drop out of the index, the S&P 500 functions as a self-cleansing momentum engine of American corporate earnings.",
+      "John Bogle proved a simple mathematical law: before costs, all investors together must earn the market return. After fees, turnover taxes, and advisory charges, the average active investor mathematically trails the low-cost index—explaining why S&P SPIVA scorecards consistently show 85%+ of active large-cap funds underperforming over 15-year periods.",
+    ],
+    workedExample: {
+      title: "Worked Example: The Silent Cost of a 1.50% Annual Fee",
+      scenario:
+        "Two investors start with $100,000 and add $500/month for 25 years, both earning an identical 8.5% gross market return.",
+      steps: [
+        "Investor A buys a 0.03% S&P 500 index ETF (net 8.47%): ending balance reaches $1,006,265.",
+        "Investor B buys an active fund charging 1.50% annually (net 7.00%): ending balance reaches $661,436.",
+        "A seemingly tiny 1.47% annual fee gap transfers $344,829 of Investor B's retirement wealth to fund managers.",
+      ],
+      takeaway:
+        "Minimizing expense ratios is the highest-certainty edge available to any investor.",
+    },
+    rules: [
+      {
+        heading: "1. Minimize Expense Ratios Below 0.05%",
+        summary:
+          "A 1.5% annual management fee silently consumes over 30% of your ending wealth over a 25-year horizon.",
+      },
+      {
+        heading: "2. Reinvest Every Dividend Automatically",
+        summary:
+          "Historically, reinvested dividends account for roughly a third of total S&P 500 long-term return.",
+      },
+      {
+        heading: "3. Never Time the Macro Headlines",
+        summary:
+          "Missing just the 10 best market days in a decade—which often occur right after the worst days—cuts total returns in half.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying multiple overlapping S&P 500 funds thinking it adds diversification",
+        fix: "Holding SPY, VOO, and IVV owns the exact same 500 companies; one low-fee fund is enough.",
+      },
+      {
+        mistake: "Stopping automatic contributions during bear markets",
+        fix: "Bear market contributions buy the most shares per dollar and drive future recovery gains.",
+      },
+      {
+        mistake: "Judging S&P 500 performance over a 6-month window",
+        fix: "Equities require a 5–10+ year horizon to smooth out cyclical recessions.",
+      },
+    ],
+    tableTitle: "25-Year Impact of Annual Fees ($100k + $500/mo @ 8.5% Gross)",
+    tableHeaders: ["Annual Fee", "Ending Balance", "Wealth Lost to Fees"],
+    tableRows: [
+      ["0.03% (Index ETF)", "$1,006,265", "$6,420"],
+      ["0.50% (Mid-Fee Fund)", "$901,110", "$111,575"],
+      ["1.50% (High-Fee Fund)", "$661,436", "$351,249"],
+    ],
+    faqs: [
+      {
+        q: "What is the difference between SPY, VOO, and IVV?",
+        a: "All three track the S&P 500. VOO and IVV charge 0.03% for long-term buy-and-hold investors, while SPY charges ~0.09% and has the deepest options/intraday liquidity.",
+      },
+      {
+        q: "Is the S&P 500 diversified enough on its own?",
+        a: "It covers ~80% of US market cap across all major sectors, though many investors pair it with international equities or Treasuries depending on age and risk tolerance.",
+      },
     ],
   },
 ];

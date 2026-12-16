@@ -26,6 +26,12 @@ export function SiteFooter() {
           <Link href="/about" className="hover:text-ink">
             Methodology &amp; Disclaimer
           </Link>
+          <Link href="/privacy" className="hover:text-ink">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-ink">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>

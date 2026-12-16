@@ -162,6 +162,39 @@ export const MARKET_REGIMES: MarketRegime[] = [
       { bars: 45, drift: -0.0014, vol: 0.008 },
     ]),
   },
+  {
+    id: "tech-bubble-2000",
+    symbol: "NDX",
+    name: "1999–2000 Blow-Off & Bust",
+    era: "1999 – 2001",
+    summary:
+      "Parabolic late-cycle euphoria followed by an unforgiving multi-wave unwinding.",
+    lessonFocus: "Trailing stops during parabolic momentum and refusing to average down in structural tops.",
+    warmupCount: 90,
+    bars: generateRegimeBars(200003, 1999, 6, 210, [
+      { bars: 90, drift: 0.0028, vol: 0.017 },
+      { bars: 45, drift: 0.0075, vol: 0.024 },
+      { bars: 50, drift: -0.0068, vol: 0.028 },
+      { bars: 75, drift: -0.0038, vol: 0.022 },
+    ]),
+  },
+  {
+    id: "rate-tightening-2022",
+    symbol: "IWM",
+    name: "2022 Rate-Hike Bear Market",
+    era: "Jan 2022 – Dec 2022",
+    summary:
+      "Persistent lower highs and bear-market rallies driven by aggressive monetary tightening.",
+    lessonFocus: "Capital preservation, shorting failed rallies, and avoiding premature bottom-calling.",
+    warmupCount: 90,
+    bars: generateRegimeBars(202201, 2021, 9, 224, [
+      { bars: 90, drift: 0.0004, vol: 0.013 },
+      { bars: 55, drift: -0.0042, vol: 0.021 },
+      { bars: 30, drift: 0.0035, vol: 0.019 },
+      { bars: 55, drift: -0.0036, vol: 0.020 },
+      { bars: 40, drift: 0.0008, vol: 0.015 },
+    ]),
+  },
 ];
 
 export function getRegimeById(id?: string | null): MarketRegime {
