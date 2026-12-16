@@ -316,7 +316,7 @@ export function submitOrder(
 }
 
 export function stepBar(state: EngineState, nextBar: Bar): EngineState {
-  let current = { ...state, lastError: null };
+  let current: EngineState = { ...state, lastError: null };
 
   // Evaluate pending orders oldest-first
   const pending = [...current.orders]
