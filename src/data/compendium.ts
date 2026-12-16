@@ -6,7 +6,9 @@ export type DiagramType =
   | "order-execution"
   | "capital-ladder"
   | "gold-hedge"
-  | "index-fee-drag";
+  | "index-fee-drag"
+  | "systematic-edge"
+  | "credit-yield-risk";
 
 export interface CompendiumEntry {
   slug: string;
@@ -797,6 +799,311 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       {
         q: "Is the S&P 500 diversified enough on its own?",
         a: "It covers ~80% of US market cap across all major sectors, though many investors pair it with international equities or Treasuries depending on age and risk tolerance.",
+      },
+    ],
+  },
+  {
+    slug: "quantitative-trading",
+    title: "Quantitative Trading: Rules Over Intuition",
+    subtitle: "Replacing gut feelings with testable hypotheses, slippage math, and risk parity.",
+    sourceTradition: "Jim Simons & Systematic Trading Architecture",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "If you cannot write down your entry, exit, and position-sizing rule in plain math, you do not have a strategy—you have a mood.",
+    diagramType: "systematic-edge",
+    regimeId: "momentum-breakout-2023",
+    regimeLabel: "Test Systematic Rules in Trading Lab",
+    deepAnalysis: [
+      "Quantitative trading removes human ego from market execution. Instead of staring at headlines and guessing where price might go next, a quantitative approach translates an observable market behavior—such as trend persistence, mean reversion, or volatility compression—into explicit rules that can be tested across hundreds of historical bars.",
+      "The amateur trap in systematic trading is overfitting: tweaking indicator parameters until a backtest looks perfect on past data, only to fail immediately live. Robust quant models use simple parameters, reserve out-of-sample data for validation, and deduct realistic bid-ask slippage on every simulated fill.",
+    ],
+    workedExample: {
+      title: "Worked Example: Why 2 bps Slippage Changes Strategy Viability",
+      scenario:
+        "Two systematic strategies both report +0.30% gross average profit per trade across 500 historical signals.",
+      steps: [
+        "Strategy A (High-Turnover Scalp) trades 500 times/year with 0.20% round-trip spread + slippage cost: net edge drops to +0.10% (vulnerable to regime shifts).",
+        "Strategy B (Multi-Day Trend) trades 60 times/year with +1.80% average gross win on fewer trades: 0.20% round-trip cost barely dents net expectancy.",
+        "Accounting for friction before going live prevents 'paper-millionaire' strategies from bleeding out in real markets.",
+      ],
+      takeaway:
+        "Simpler rules with lower turnover survive real-world execution costs far better than hyper-active models.",
+    },
+    rules: [
+      {
+        heading: "1. Define Every Parameter Before Testing",
+        summary:
+          "Write down entry trigger, stop-loss distance, and take-profit rule before looking at equity curves.",
+      },
+      {
+        heading: "2. Always Include Slippage & Commissions",
+        summary:
+          "A strategy that only works at zero friction is an illusion; model at least 2–5 bps per side.",
+      },
+      {
+        heading: "3. Test Across Multiple Regimes",
+        summary:
+          "A trend rule that shines in 2023 must also survive choppy 2015-style ranges without catastrophic drawdown.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Curve-fitting 6 indicators until historical win rate hits 85%",
+        fix: "Limit rules to 1–2 core signals (e.g., trend filter + volatility stop) and test out-of-sample.",
+      },
+      {
+        mistake: "Overriding a systematic stop-loss manually 'just this once'",
+        fix: "Manual overrides invalidate the statistical sample you tested.",
+      },
+      {
+        mistake: "Ignoring correlation across simultaneous positions",
+        fix: "Cap total portfolio heat so 5 correlated tech longs don't act like one 5× leveraged bet.",
+      },
+    ],
+    tableTitle: "Discretionary vs. Systematic Execution",
+    tableHeaders: ["Dimension", "Discretionary Trading", "Quantitative / Systematic"],
+    tableRows: [
+      ["Decision Trigger", "Chart reading + intuition", "Explicit mathematical rule"],
+      ["Backtesting", "Hard to verify objectively", "Testable across 1,000+ bars"],
+      ["Emotional Stress", "High during drawdowns", "Low (pre-defined execution)"],
+      ["Primary Risk", "Tilt & inconsistency", "Overfitting & regime shift"],
+    ],
+    faqs: [
+      {
+        q: "Do I need a PhD in math to use quantitative discipline?",
+        a: "No. Tracking Profit Factor, Expectancy, R-multiples, and fixed 1% volatility sizing already puts you ahead of 90% of retail traders.",
+      },
+      {
+        q: "Where can I test systematic rules without coding?",
+        a: "Use our Trading Practice Lab with SMA(20), EMA(50), Bollinger Bands, RSI(14), and 6 distinct market regimes.",
+      },
+    ],
+  },
+  {
+    slug: "private-credit-explained",
+    title: "Private Credit Explained: Yield vs. Illiquidity",
+    subtitle: "Why non-bank corporate lending pays 9%–12% — and what the catch is.",
+    sourceTradition: "Fixed Income & Credit Underwriting",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "In credit markets, extra yield is never free; you are being paid to accept either default risk or illiquidity.",
+    diagramType: "credit-yield-risk",
+    regimeId: "rate-tightening-2022",
+    regimeLabel: "Practice Rate-Tightening Regime",
+    deepAnalysis: [
+      "Private credit refers to loans negotiated directly between non-bank lenders (such as private debt funds or Business Development Companies) and mid-sized companies, bypassing public bond markets. Because banks pulled back from middle-market lending after 2008 regulations, private credit grew into a trillion-dollar institutional asset class.",
+      "Most private credit loans carry floating interest rates (benchmarked to SOFR plus a 5%–7% spread), meaning yields rise when central banks hike rates. The tradeoff is illiquidity and credit risk: if a borrower's cash flow weakens under higher interest costs, defaults rise and investors cannot exit quickly without taking a discount.",
+    ],
+    workedExample: {
+      title: "Worked Example: Gross Yield vs. Net Return After Defaults",
+      scenario:
+        "A private credit portfolio lends $100,000 across diversified senior-secured corporate loans yielding 10.5% gross.",
+      steps: [
+        "Gross annual interest income = $10,500 (10.5%).",
+        "Management & servicing fees (~1.5%) reduce gross yield by $1,500 → $9,000.",
+        "Annualized credit losses (2.0% default rate × 50% recovery = 1.0% net loss) deduct $1,000 → $8,000 net (8.0%) before taxes.",
+      ],
+      takeaway:
+        "Always evaluate private credit on net-of-fee, net-of-loss yield—not headline coupon rates.",
+    },
+    rules: [
+      {
+        heading: "1. Prioritize First-Lien Senior Secured Debt",
+        summary:
+          "Senior lenders stand first in line for collateral recovery if a borrower restructures.",
+      },
+      {
+        heading: "2. Match Lockup Terms to Your Horizon",
+        summary:
+          "Never put short-term emergency funds into semi-liquid credit vehicles with quarterly redemption gates.",
+      },
+      {
+        heading: "3. Stress-Test Interest Coverage",
+        summary:
+          "Floating-rate borrowers must generate at least 2× EBITDA-to-interest coverage to survive rate spikes.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Comparing a 10% illiquid credit yield directly to a 4.5% risk-free T-Bill",
+        fix: "Subtract fees, expected defaults, and ordinary income tax drag to see the true spread.",
+      },
+      {
+        mistake: "Concentrating in a single borrower or cyclical sector",
+        fix: "Require diversification across 50+ underlying borrowers and defensive industries.",
+      },
+      {
+        mistake: "Assuming stable 'mark-to-model' prices mean zero volatility",
+        fix: "Private loans don't trade daily, which hides economic risk until defaults surface.",
+      },
+    ],
+    tableTitle: "Fixed Income Spectrum Compared",
+    tableHeaders: ["Instrument", "Typical Yield Range", "Liquidity", "Primary Risk"],
+    tableRows: [
+      ["US Treasury Bills", "4.0% – 5.0%", "Daily (instant)", "Reinvestment rate risk"],
+      ["Investment-Grade Bonds", "4.8% – 5.8%", "Daily (ETF/bond)", "Duration / interest rates"],
+      ["Senior Private Credit", "8.5% – 11.5%", "Quarterly / multi-year", "Borrower default & illiquidity"],
+    ],
+    faqs: [
+      {
+        q: "How do individual investors access private credit?",
+        a: "Usually through publicly traded Business Development Companies (BDCs), interval funds, or private wealth platforms for accredited investors.",
+      },
+      {
+        q: "Why does private credit perform well when rates rise?",
+        a: "Because most loans are floating-rate, coupon payments reset upward with benchmark rates—unlike fixed-rate long bonds.",
+      },
+    ],
+  },
+  {
+    slug: "peer-to-peer-lending",
+    title: "Peer-to-Peer Lending: Net Return Arithmetic",
+    subtitle: "Why advertised 12% borrower rates often net 4%–6% after charge-offs.",
+    sourceTradition: "Consumer Credit & Loss-Adjusted Yield",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "In unsecured consumer lending, your return is determined not by the interest rate you charge, but by the principal that comes back.",
+    diagramType: "credit-yield-risk",
+    regimeId: "bear-capitulation-2008",
+    regimeLabel: "Test Recession Risk in Trading Lab",
+    deepAnalysis: [
+      "Peer-to-peer (P2P) and marketplace lending platforms connect individual or institutional lenders directly with consumer or small-business borrowers. On the surface, a 12%–15% borrower APR looks far more attractive than a savings account or Treasury bill.",
+      "However, unsecured consumer loans carry steep default rates—especially when unemployment rises. Because a single defaulted $1,000 loan wipes out the interest earned on ten performing loans, P2P lending requires extreme diversification across hundreds of small notes and realistic modeling of charge-off rates.",
+    ],
+    workedExample: {
+      title: "Worked Example: Why 14% APR Can Net Under 6%",
+      scenario:
+        "You allocate $10,000 across 200 unsecured consumer notes ($50 each) at an average 14.0% borrower interest rate.",
+      steps: [
+        "Gross interest collected on performing notes ≈ $1,300 (13.0%).",
+        "Platform servicing fees (1.0%) deduct $100.",
+        "Annualized defaults/charge-offs (6.5% net of recoveries) deduct $650 → Net pre-tax return = $550 (5.5%).",
+      ],
+      takeaway:
+        "When net unsecured credit return approaches risk-free Treasury yields, you are taking recession risk without being paid for it.",
+    },
+    rules: [
+      {
+        heading: "1. Cap Single-Note Exposure at <1%",
+        summary:
+          "Never put $1,000 into 10 loans; spread capital across 100+ notes so one default is noise.",
+      },
+      {
+        heading: "2. Model Recession Charge-Offs",
+        summary:
+          "A 3% default rate in a boom can double to 7%–9% during an economic downturn.",
+      },
+      {
+        heading: "3. Compare Against Risk-Free Treasuries",
+        summary:
+          "If net expected yield isn't at least 3%–4% above US T-Bills, pass on unsecured credit.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Chasing 'High-Yield Grade E' borrowers at 22% APR",
+        fix: "Subprime tiers often suffer 15%+ default rates that produce lower net returns than prime tiers.",
+      },
+      {
+        mistake: "Forgetting that interest is taxed as ordinary income",
+        fix: "Unlike long-term stock gains, credit interest is taxed at your marginal income bracket—and capital loss deductions on defaults are capped.",
+      },
+      {
+        mistake: "Assuming you can withdraw principal early",
+        fix: "Most P2P notes are 3–5 year amortizing loans with thin or nonexistent secondary markets.",
+      },
+    ],
+    tableTitle: "Headline APR vs. Realistic Net Return",
+    tableHeaders: ["Credit Tier", "Headline APR", "Est. Annual Charge-Offs", "Net Pre-Tax Yield"],
+    tableRows: [
+      ["Prime (720+ FICO)", "9.0% – 11.0%", "2.0% – 3.0%", "~5.5% – 7.0%"],
+      ["Near-Prime (660–719)", "13.0% – 16.0%", "5.5% – 7.5%", "~5.0% – 7.5%"],
+      ["Subprime (<660)", "19.0% – 24.0%", "12.0% – 16.0%", "~3.0% – 6.0%"],
+    ],
+    faqs: [
+      {
+        q: "Is peer-to-peer lending FDIC insured?",
+        a: "No. Unlike bank savings accounts, P2P loans are unsecured obligations of individual borrowers and carry full principal loss risk.",
+      },
+      {
+        q: "What happens if the lending platform goes bankrupt?",
+        a: "Most platforms use a backup loan servicer, but recoveries can be delayed or impaired during platform insolvency.",
+      },
+    ],
+  },
+  {
+    slug: "swing-trading-strategy",
+    title: "Swing Trading: Capturing 3-to-20 Day Moves",
+    subtitle: "How part-time traders capture institutional trends without staring at 1-minute charts.",
+    sourceTradition: "Nicolas Darvas & William O'Neil · Momentum Structure",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Big money is not made in the 5-minute noise; it is made by sitting patiently through multi-day institutional accumulation.",
+    diagramType: "asymmetry",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Practice Swing Trading in Trading Lab",
+    deepAnalysis: [
+      "Swing trading targets price swings lasting from 3 days to several weeks on daily charts. Unlike day trading, swing trading does not require 6 hours of screen time or $25,000 Pattern Day Trader (PDT) minimums—making it practical for professionals with full-time careers.",
+      "The core edge in swing trading comes from aligning with the primary trend (e.g., price above rising SMA 20 and EMA 50) and entering on controlled pullbacks or tight volatility breakouts where a clear stop-loss sits just below recent swing support.",
+    ],
+    workedExample: {
+      title: "Worked Example: Sizing a 10-Day Swing Trade on QQQ",
+      scenario:
+        "Your account is $100,000, risk per trade is 1% ($1,000), QQQ breaks out at $230.00, and logical swing support sits at $222.00.",
+      steps: [
+        "Stop distance = $230.00 − $222.00 = $8.00/share.",
+        "Exact position size = $1,000 ÷ $8.00 = 125 shares ($28,750 position value).",
+        "Setting a 2.5R Take-Profit Limit at $250.00 yields +$2,500 if right, vs. -$1,000 if wrong.",
+      ],
+      takeaway:
+        "Daily-chart swing trading lets you pre-plan every entry, stop, and target each evening in 15 minutes.",
+    },
+    rules: [
+      {
+        heading: "1. Trade With the 20/50 Moving Average Alignment",
+        summary:
+          "Focus long setups when price holds above a rising EMA 50; step aside or short when both slope downward.",
+      },
+      {
+        heading: "2. Avoid Holding Through Binary Earnings",
+        summary:
+          "Single-stock earnings can gap 15%–25% overnight straight through your stop-loss.",
+      },
+      {
+        heading: "3. Trail Stops Below Higher Lows",
+        summary:
+          "Once a swing reaches +2R, raise your stop to breakeven and trail behind daily structure.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Checking 1-minute candles every 10 minutes on a daily-chart swing",
+        fix: "Manage daily-chart trades on daily closes; intraday noise triggers premature panic exits.",
+      },
+      {
+        mistake: "Holding 5 highly correlated stocks at 2% risk each",
+        fix: "Cap combined sector risk so one macro headline cannot trigger a -10% portfolio gap.",
+      },
+      {
+        mistake: "Chasing extended stocks that are 15%+ above their SMA 20",
+        fix: "Wait for orderly pullbacks or tight consolidations where risk-to-reward is favorable.",
+      },
+    ],
+    tableTitle: "Day Trading vs. Swing Trading vs. Investing",
+    tableHeaders: ["Style", "Holding Period", "Primary Chart", "Daily Screen Time"],
+    tableRows: [
+      ["Day Trading", "Minutes – Hours", "1m / 5m / 15m", "3 – 6 hours"],
+      ["Swing Trading", "3 – 20 Days", "Daily / 4-Hour", "15 – 30 minutes"],
+      ["Core Investing", "Years – Decades", "Weekly / Monthly", "15 min / quarter"],
+    ],
+    faqs: [
+      {
+        q: "Does the $25,000 Pattern Day Trader rule apply to swing trading?",
+        a: "No. Because you hold positions overnight and close on a future day, swing trades do not count as day trades.",
+      },
+      {
+        q: "Which indicators work best for swing trading?",
+        a: "Simple trend & momentum tools—SMA 20, EMA 50, Bollinger Bands, and RSI(14)—all available in our Trading Lab.",
       },
     ],
   },

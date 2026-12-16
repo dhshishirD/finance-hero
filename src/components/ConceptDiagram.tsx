@@ -265,6 +265,77 @@ export function ConceptDiagram({ type }: { type: DiagramType }) {
     );
   }
 
+  if (type === "systematic-edge") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Discretionary Guessing vs. Systematic Backtesting
+        </p>
+        <svg viewBox="0 0 600 210" className="w-full h-auto">
+          <rect x="40" y="36" width="150" height="58" rx="6" fill="#FFFFFF" stroke="#0F2537" strokeWidth="1.5" />
+          <text x="115" y="61" textAnchor="middle" fontSize="12" fill="#0F2537" fontWeight="600">1. Hypothesis</text>
+          <text x="115" y="78" textAnchor="middle" fontSize="10" fill="#4A4A46">Explicit entry/exit rules</text>
+
+          <line x1="190" y1="65" x2="225" y2="65" stroke="#9A7B3E" strokeWidth="1.5" />
+
+          <rect x="225" y="36" width="150" height="58" rx="6" fill="#FFFFFF" stroke="#0F2537" strokeWidth="1.5" />
+          <text x="300" y="61" textAnchor="middle" fontSize="12" fill="#0F2537" fontWeight="600">2. Out-of-Sample</text>
+          <text x="300" y="78" textAnchor="middle" fontSize="10" fill="#4A4A46">Test across bear/bull</text>
+
+          <line x1="375" y1="65" x2="410" y2="65" stroke="#9A7B3E" strokeWidth="1.5" />
+
+          <rect x="410" y="36" width="150" height="58" rx="6" fill="#1B6B4A" opacity="0.12" stroke="#1B6B4A" strokeWidth="1.5" />
+          <text x="485" y="61" textAnchor="middle" fontSize="12" fill="#1B6B4A" fontWeight="600">3. Live Sizing</text>
+          <text x="485" y="78" textAnchor="middle" fontSize="10" fill="#4A4A46">Volatility-adjusted risk</text>
+
+          <rect x="40" y="122" width="520" height="56" rx="6" fill="#FFFFFF" stroke="#E5E2DC" strokeWidth="1.5" />
+          <text x="300" y="146" textAnchor="middle" fontSize="12" fill="#141413" fontWeight="600">
+            Expectancy = (Win% × Avg Win) − (Loss% × Avg Loss) − Slippage
+          </text>
+          <text x="300" y="164" textAnchor="middle" fontSize="10" fill="#767670">
+            Edge without slippage modeling disappears in live execution.
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "credit-yield-risk") {
+    const tiers = [
+      { label: "US T-Bills", yield: "4.5%", risk: "Sovereign", h: 55, fill: "#1B6B4A" },
+      { label: "Inv. Grade", yield: "5.4%", risk: "Low Default", h: 75, fill: "#0F2537" },
+      { label: "Private Credit", yield: "9.8%", risk: "Illiquid", h: 120, fill: "#9A7B3E" },
+      { label: "P2P / Unsecured", yield: "11.5%*", risk: "High Default", h: 145, fill: "#B3261E" },
+    ];
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Gross Yield vs. Default &amp; Illiquidity Risk
+        </p>
+        <svg viewBox="0 0 600 220" className="w-full h-auto">
+          <line x1="40" y1="175" x2="560" y2="175" stroke="#D5D0C7" strokeWidth="1" />
+          {tiers.map((t, i) => {
+            const x = 68 + i * 125;
+            return (
+              <g key={t.label}>
+                <rect x={x} y={175 - t.h} width="72" height={t.h} rx="5" fill={t.fill} opacity="0.18" stroke={t.fill} strokeWidth="1.5" />
+                <text x={x + 36} y={175 - t.h - 7} textAnchor="middle" fontSize="12" fontFamily="monospace" fontWeight="600" fill={t.fill}>
+                  {t.yield}
+                </text>
+                <text x={x + 36} y="193" textAnchor="middle" fontSize="11" fill="#141413" fontWeight="600">
+                  {t.label}
+                </text>
+                <text x={x + 36} y="208" textAnchor="middle" fontSize="10" fill="#767670">
+                  {t.risk}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   // compounding
   return (
     <div className="rounded-xl border border-hairline bg-alabaster p-5">

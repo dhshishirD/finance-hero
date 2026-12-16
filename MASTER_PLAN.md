@@ -84,17 +84,21 @@ Every page published on Finance Hero follows this 6-step production standard:
 - [x] 4 Classical Compendium monographs with custom SVG diagrams
 - [x] Verified locally on `http://localhost:3000` and pushed to `dhshishirD/finance-hero`
 
-### Phase 1: SEO Infrastructure & High-CPC Pillar Launch (In Progress)
-- [ ] Deploy `dhshishirD/finance-hero` to Vercel + connect custom domain
+### Phase 1: SEO Infrastructure & High-CPC Pillar Launch — **COMPLETED**
+- [x] Deploy `dhshishirD/finance-hero` to Vercel (`vercel.com/new/speak-up4/success`)
 - [x] Add `sitemap.xml`, `robots.txt`, and per-page SEO metadata (`generateMetadata`)
 - [x] Add dedicated **Privacy Policy** (`/privacy`) and **Terms** (`/terms`) pages (required for AdSense approval)
-- [x] Publish the first **6 High-CPC US Pillar Pages** with custom SVG visuals:
+- [x] Publish **10 High-CPC US Pillar Pages** (+ 4 foundational laws = **14 Compendium pages total**) with custom SVG visuals & worked math:
   1. `/learn/how-to-invest-in-stocks` (US\$3.17–\$17.00)
   2. `/learn/how-to-buy-stocks` (US\$4.49–\$25.41)
   3. `/learn/day-trading-for-beginners` (100k–1m, US\$3.55–\$14.85)
   4. `/learn/how-to-start-investing` (US\$2.27–\$14.25)
   5. `/learn/how-to-buy-gold` (US\$2.45–\$13.47)
   6. `/learn/how-to-invest-in-sp500`
+  7. `/learn/quantitative-trading` (US\$2.24–\$18.00)
+  8. `/learn/private-credit-explained` (US\$5.59–\$24.90)
+  9. `/learn/peer-to-peer-lending` (US\$3.10–\$13.14)
+  10. `/learn/swing-trading-strategy`
 
 ### Phase 2: Trading Lab Depth & Retention Engine (In Progress)
 - [x] Add 2 more historical regimes (`1999–2000 Blow-Off & Bust`, `2022 Rate-Hike Bear Market` — 6 total)
