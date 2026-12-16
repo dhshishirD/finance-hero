@@ -7,6 +7,8 @@ import { RmdCalculator } from "@/components/RmdCalculator";
 import { DividendCalculator } from "@/components/DividendCalculator";
 import { SocialSecurityCalculator } from "@/components/SocialSecurityCalculator";
 import { RothVsTraditionalCalculator } from "@/components/RothVsTraditionalCalculator";
+import { DebtVsInvestCalculator } from "@/components/DebtVsInvestCalculator";
+import { FeeKillerCalculator } from "@/components/FeeKillerCalculator";
 
 export const metadata = {
   title: "Financial Calculators, RMD & Retirement Planner — Finance Hero",
@@ -48,6 +50,8 @@ export default function ToolsPage() {
       <DividendCalculator />
       <SocialSecurityCalculator />
       <RothVsTraditionalCalculator />
+      <DebtVsInvestCalculator />
+      <FeeKillerCalculator />
       <PositionSizeCalculator />
     </div>
   );

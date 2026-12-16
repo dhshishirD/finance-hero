@@ -9,6 +9,10 @@ import {
   X,
   ShieldCheck,
   Download,
+  Award,
+  CheckCircle2,
+  Circle,
+  AlertTriangle,
 } from "lucide-react";
 import { MARKET_REGIMES, getRegimeById } from "@/data/marketRegimes";
 import {
@@ -22,9 +26,14 @@ import {
   submitOrder,
 } from "@/engine/tradingEngine";
 import { computeLatestRSI } from "@/engine/indicators";
-import { auditTradingSession } from "@/engine/tradeCoach";
+import {
+  auditTradingSession,
+  computeMasteryProgress,
+  diagnoseTrade,
+} from "@/engine/tradeCoach";
 import { EngineState, OrderSide, OrderType } from "@/engine/types";
 import { CandlestickChart } from "./CandlestickChart";
+import { MasteryCertificate } from "./MasteryCertificate";
 
 interface TradingLabProps {
   initialRegimeId?: string;
@@ -47,6 +56,8 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const [showSma20, setShowSma20] = useState(true);
   const [showEma50, setShowEma50] = useState(true);
   const [showBollinger, setShowBollinger] = useState(false);
+  const [startingCash, setStartingCash] = useState<number>(100_000);
+  const [showMasteryDetails, setShowMasteryDetails] = useState(false);
   const [activeTab, setActiveTab] = useState<"orders" | "trades" | "metrics">(
     "orders"
   );
@@ -136,10 +147,18 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     setEngineState((s) => stepBar(s, regime.bars[next]));
   };
 
-  const handleReset = () => {
+  const handleReset = (customCash?: number) => {
+    const cashToUse = customCash ?? startingCash;
     setIsPlaying(false);
     setBarIndex(regime.warmupCount);
-    setEngineState(createInitialState({}, regime.bars[regime.warmupCount]));
+    setEngineState(
+      createInitialState({ startingCash: cashToUse }, regime.bars[regime.warmupCount])
+    );
+  };
+
+  const handleStartingCashChange = (nextCash: number) => {
+    setStartingCash(nextCash);
+    handleReset(nextCash);
   };
 
   const equity = computeEquity(engineState, currentBar.close);
@@ -159,6 +178,38 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const alphaVsBenchmark = Number(
     (metrics.totalReturnPct - buyAndHoldReturnPct).toFixed(2)
   );
+  const mastery = useMemo(
+    () => computeMasteryProgress(engineState, metrics, alphaVsBenchmark),
+    [engineState, metrics, alphaVsBenchmark]
+  );
+  const latestTradeDiagnosis = useMemo(() => {
+    if (engineState.trades.length === 0) return null;
+    return diagnoseTrade(
+      engineState.trades[0],
+      engineState.orders,
+      engineState.config.startingCash
+    );
+  }, [engineState.trades, engineState.orders, engineState.config.startingCash]);
+
+  // Pre-trade risk preview calculation
+  const previewQty = Math.max(0, Math.floor(Number(qtyInput) || 0));
+  const previewEntry =
+    orderType === "LIMIT"
+      ? Number(limitPriceInput) || currentBar.close
+      : orderType === "STOP"
+      ? Number(stopPriceInput) || currentBar.close
+      : currentBar.close;
+  const previewNotional = previewQty * previewEntry;
+  const previewConcPct = equity > 0 ? (previewNotional / equity) * 100 : 0;
+  const previewSl = Number(stopLossInput);
+  const previewRiskDollars =
+    Number.isFinite(previewSl) && previewSl > 0
+      ? Math.abs(previewEntry - previewSl) * previewQty
+      : null;
+  const previewRiskPct =
+    previewRiskDollars !== null && equity > 0
+      ? (previewRiskDollars / equity) * 100
+      : null;
 
   const exportTradesCsv = () => {
     if (engineState.trades.length === 0) return;
@@ -241,6 +292,61 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
 
   return (
     <div className="space-y-6">
+      {/* Zero-to-Hero Mastery Strip */}
+      <div className="rounded-xl border border-hairline bg-paper p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-brass">
+              <Award className="h-5 w-5" />
+            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-serif text-base font-medium text-ink">
+                  {mastery.rankTitle}
+                </span>
+                <span className="rounded bg-alabaster border border-hairline px-2 py-0.5 font-mono text-[11px] font-medium text-navy tabular-nums">
+                  {mastery.credits} Credits
+                </span>
+              </div>
+              <p className="text-xs text-slateInk">{mastery.nextGoal}</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowMasteryDetails((v) => !v)}
+            className="self-start sm:self-auto rounded-lg border border-hairline bg-alabaster px-3 py-1.5 text-xs font-medium text-navy hover:border-navy"
+          >
+            {showMasteryDetails ? "Hide Mastery Roadmap" : "Zero-to-Hero Checklist"}
+          </button>
+        </div>
+
+        {showMasteryDetails && (
+          <div className="mt-4 grid grid-cols-1 gap-2 border-t border-hairline pt-4 sm:grid-cols-2">
+            {mastery.milestones.map((m) => (
+              <div
+                key={m.id}
+                className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs ${
+                  m.done
+                    ? "border-forest/30 bg-forest/5 text-ink"
+                    : "border-hairline bg-alabaster text-slateInk"
+                }`}
+              >
+                <span className="inline-flex items-center gap-2">
+                  {m.done ? (
+                    <CheckCircle2 className="h-4 w-4 text-forest shrink-0" />
+                  ) : (
+                    <Circle className="h-4 w-4 text-mutedInk shrink-0" />
+                  )}
+                  {m.title}
+                </span>
+                <span className="font-mono text-[11px] text-brass">+{m.credits}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Regime & Replay Controls */}
       <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-alabaster p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-3">
@@ -294,9 +400,22 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
             <option value={120}>8x Speed</option>
           </select>
 
+          <select
+            value={startingCash}
+            onChange={(e) => handleStartingCashChange(Number(e.target.value))}
+            title="Virtual Practice Capital"
+            className="rounded-lg border border-hairline bg-paper px-2.5 py-2 font-mono text-xs text-slateInk"
+          >
+            <option value={10000}>$10k Capital</option>
+            <option value={50000}>$50k Capital</option>
+            <option value={100000}>$100k Capital</option>
+            <option value={250000}>$250k Capital</option>
+            <option value={1000000}>$1M Capital</option>
+          </select>
+
           <button
             type="button"
-            onClick={handleReset}
+            onClick={() => handleReset()}
             className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-paper px-3 py-2 text-xs text-slateInk transition hover:text-ink"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -403,6 +522,37 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
             showEma50={showEma50}
             showBollinger={showBollinger}
           />
+
+          {/* Instant Latest-Trade Feedback Banner */}
+          {latestTradeDiagnosis && (
+            <div
+              className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-xs ${
+                latestTradeDiagnosis.verdict === "GOOD"
+                  ? "border-forest/30 bg-forest/5 text-ink"
+                  : latestTradeDiagnosis.verdict === "MIXED"
+                  ? "border-brass/40 bg-alabaster text-ink"
+                  : "border-crimson/30 bg-crimson/5 text-ink"
+              }`}
+            >
+              {latestTradeDiagnosis.verdict === "GOOD" ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-forest mt-0.5" />
+              ) : (
+                <AlertTriangle
+                  className={`h-4 w-4 shrink-0 mt-0.5 ${
+                    latestTradeDiagnosis.verdict === "MIXED"
+                      ? "text-brass"
+                      : "text-crimson"
+                  }`}
+                />
+              )}
+              <div>
+                <span className="font-semibold">
+                  Last Trade Coach — {latestTradeDiagnosis.label}:
+                </span>{" "}
+                <span className="text-slateInk">{latestTradeDiagnosis.detail}</span>
+              </div>
+            </div>
+          )}
 
           {/* Active Position Bar */}
           {engineState.position && (
@@ -597,6 +747,32 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
               </div>
             </div>
 
+            {/* Pre-Trade Risk Preview */}
+            <div className="rounded-lg border border-hairline bg-alabaster px-3 py-2.5 text-[11px] space-y-1">
+              <div className="flex justify-between text-slateInk">
+                <span>Order Value ({previewConcPct.toFixed(1)}% of equity)</span>
+                <span className="font-mono font-medium text-ink tabular-nums">
+                  ${previewNotional.toLocaleString("en-US", { maximumFractionDigits: 0 })}
+                </span>
+              </div>
+              {previewRiskDollars !== null && previewRiskPct !== null ? (
+                <div className="flex justify-between">
+                  <span className="text-slateInk">Max Loss if Stop Hits</span>
+                  <span
+                    className={`font-mono font-medium tabular-nums ${
+                      previewRiskPct <= 2 ? "text-forest" : "text-crimson"
+                    }`}
+                  >
+                    -${previewRiskDollars.toFixed(0)} ({previewRiskPct.toFixed(2)}%)
+                  </span>
+                </div>
+              ) : (
+                <p className="text-brass">
+                  Tip: Set a Stop-Loss to cap risk before submitting.
+                </p>
+              )}
+            </div>
+
             {engineState.lastError && (
               <p className="rounded-lg border border-crimson/25 bg-crimson/5 px-3 py-2 text-xs text-crimson">
                 {engineState.lastError}
@@ -726,38 +902,59 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                   <th className="pb-2">Exit</th>
                   <th className="pb-2">Realized P&amp;L</th>
                   <th className="pb-2">Return</th>
+                  <th className="pb-2">Coach Diagnosis</th>
                   <th className="pb-2">Closed</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline">
                 {engineState.trades.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-6 text-center text-xs text-mutedInk">
+                    <td colSpan={8} className="py-6 text-center text-xs text-mutedInk">
                       No closed trades yet. Open and close a position to audit your execution.
                     </td>
                   </tr>
                 ) : (
-                  engineState.trades.map((t) => (
-                    <tr key={t.id}>
-                      <td className={`py-2.5 font-medium ${t.side === "BUY" ? "text-forest" : "text-crimson"}`}>
-                        {t.side === "BUY" ? "LONG" : "SHORT"}
-                      </td>
-                      <td className="py-2.5 font-mono tabular-nums">{t.qty}</td>
-                      <td className="py-2.5 font-mono tabular-nums">${t.entryPrice.toFixed(2)}</td>
-                      <td className="py-2.5 font-mono tabular-nums">${t.exitPrice.toFixed(2)}</td>
-                      <td
-                        className={`py-2.5 font-mono tabular-nums font-medium ${
-                          t.realizedPnl >= 0 ? "text-forest" : "text-crimson"
-                        }`}
-                      >
-                        {t.realizedPnl >= 0 ? "+" : ""}${t.realizedPnl.toFixed(2)}
-                      </td>
-                      <td className="py-2.5 font-mono tabular-nums text-slateInk">
-                        {t.returnPct >= 0 ? "+" : ""}{t.returnPct}%
-                      </td>
-                      <td className="py-2.5 text-xs text-mutedInk">{t.closedAt}</td>
-                    </tr>
-                  ))
+                  engineState.trades.map((t) => {
+                    const diag = diagnoseTrade(
+                      t,
+                      engineState.orders,
+                      engineState.config.startingCash
+                    );
+                    return (
+                      <tr key={t.id}>
+                        <td className={`py-2.5 font-medium ${t.side === "BUY" ? "text-forest" : "text-crimson"}`}>
+                          {t.side === "BUY" ? "LONG" : "SHORT"}
+                        </td>
+                        <td className="py-2.5 font-mono tabular-nums">{t.qty}</td>
+                        <td className="py-2.5 font-mono tabular-nums">${t.entryPrice.toFixed(2)}</td>
+                        <td className="py-2.5 font-mono tabular-nums">${t.exitPrice.toFixed(2)}</td>
+                        <td
+                          className={`py-2.5 font-mono tabular-nums font-medium ${
+                            t.realizedPnl >= 0 ? "text-forest" : "text-crimson"
+                          }`}
+                        >
+                          {t.realizedPnl >= 0 ? "+" : ""}${t.realizedPnl.toFixed(2)}
+                        </td>
+                        <td className="py-2.5 font-mono tabular-nums text-slateInk">
+                          {t.returnPct >= 0 ? "+" : ""}{t.returnPct}%
+                        </td>
+                        <td className="py-2.5 text-xs">
+                          <span
+                            className={`inline-block rounded px-1.5 py-0.5 font-medium ${
+                              diag.verdict === "GOOD"
+                                ? "bg-forest/10 text-forest"
+                                : diag.verdict === "MIXED"
+                                ? "bg-brass/15 text-brass"
+                                : "bg-crimson/10 text-crimson"
+                            }`}
+                          >
+                            {diag.label}
+                          </span>
+                        </td>
+                        <td className="py-2.5 text-xs text-mutedInk">{t.closedAt}</td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
@@ -814,6 +1011,16 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                   <EquitySparkline points={engineState.equityHistory.map((e) => e.equity)} />
                 </div>
               </div>
+
+              <MasteryCertificate
+                rankTitle={mastery.rankTitle}
+                credits={mastery.credits}
+                regimeName={regime.name}
+                profitFactor={metrics.profitFactor}
+                maxDrawdownPct={metrics.maxDrawdownPct}
+                alphaPct={alphaVsBenchmark}
+                unlocked={mastery.certificateUnlocked}
+              />
             </div>
           )}
         </div>

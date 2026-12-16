@@ -1,10 +1,191 @@
-import { EngineState, PerformanceMetrics } from "./types";
+import { EngineState, Order, PerformanceMetrics, TradeRecord } from "./types";
 
 export interface TradeAudit {
   grade: "A" | "B" | "C" | "D" | "—";
   stopLossUsagePct: number;
   headline: string;
   findings: string[];
+}
+
+export interface TradeDiagnosis {
+  verdict: "GOOD" | "MIXED" | "MISTAKE";
+  label: string;
+  detail: string;
+}
+
+export interface MasteryStatus {
+  credits: number;
+  level: 1 | 2 | 3 | 4;
+  rankTitle: string;
+  nextGoal: string;
+  milestones: {
+    id: string;
+    title: string;
+    done: boolean;
+    credits: number;
+  }[];
+  certificateUnlocked: boolean;
+}
+
+export function diagnoseTrade(
+  trade: TradeRecord,
+  orders: Order[],
+  startingCash: number
+): TradeDiagnosis {
+  const positionNotional = trade.entryPrice * trade.qty;
+  const concentrationPct =
+    startingCash > 0 ? (positionNotional / startingCash) * 100 : 0;
+
+  // Find matching entry order around trade open date
+  const matchingEntry = orders.find(
+    (o) =>
+      o.status === "FILLED" &&
+      !o.isClosingBracket &&
+      o.filledAt === trade.openedAt &&
+      o.side === trade.side
+  );
+  const hadStopLoss = typeof matchingEntry?.stopLoss === "number";
+
+  if (trade.realizedPnl > 0) {
+    if (hadStopLoss && concentrationPct <= 35) {
+      return {
+        verdict: "GOOD",
+        label: "Disciplined Win",
+        detail: `Protected entry with a Stop-Loss and sized cleanly (${concentrationPct.toFixed(
+          0
+        )}% of capital) for +${trade.returnPct}% gain.`,
+      };
+    }
+    if (!hadStopLoss) {
+      return {
+        verdict: "MIXED",
+        label: "Lucky Win (No Stop)",
+        detail: `Closed +$${trade.realizedPnl.toFixed(
+          0
+        )}, but entered without a Stop-Loss. Good outcome, risky habit.`,
+      };
+    }
+    return {
+      verdict: "MIXED",
+      label: "Oversized Win",
+      detail: `Won +$${trade.realizedPnl.toFixed(
+        0
+      )}, but committed ${concentrationPct.toFixed(
+        0
+      )}% of capital to one trade. Trim concentration.`,
+    };
+  }
+
+  // Losing trade
+  if (hadStopLoss && Math.abs(trade.returnPct) <= 4) {
+    return {
+      verdict: "GOOD",
+      label: "Controlled Loss",
+      detail: `Followed risk rules: exited cleanly at ${trade.returnPct}% with a predefined Stop-Loss.`,
+    };
+  }
+
+  if (!hadStopLoss) {
+    return {
+      verdict: "MISTAKE",
+      label: "Uncapped Loss (No Stop)",
+      detail: `Lost $${Math.abs(trade.realizedPnl).toFixed(
+        0
+      )} (${trade.returnPct}%) without a Stop-Loss. Always set invalidation before entry.`,
+    };
+  }
+
+  return {
+    verdict: "MISTAKE",
+    label: "Oversized Drawdown",
+    detail: `Committed ${concentrationPct.toFixed(
+      0
+    )}% of capital and took a ${trade.returnPct}% hit. Use the 1% Risk button.`,
+  };
+}
+
+export function computeMasteryProgress(
+  state: EngineState,
+  metrics: PerformanceMetrics,
+  alphaVsBenchmark: number
+): MasteryStatus {
+  const entryOrders = state.orders.filter(
+    (o) => o.status === "FILLED" && !o.isClosingBracket
+  );
+  const withStop = entryOrders.filter((o) => typeof o.stopLoss === "number");
+  const stopPct =
+    entryOrders.length > 0 ? (withStop.length / entryOrders.length) * 100 : 0;
+
+  const m1 = entryOrders.length >= 1 && withStop.length >= 1;
+  const m2 = metrics.totalTrades >= 3 && metrics.maxDrawdownPct <= 8;
+  const m3 =
+    metrics.totalTrades >= 5 && metrics.profitFactor >= 1.4 && stopPct >= 70;
+  const m4 =
+    metrics.totalTrades >= 5 &&
+    alphaVsBenchmark > 0 &&
+    metrics.maxDrawdownPct <= 10;
+
+  const milestones = [
+    {
+      id: "m1",
+      title: "1. First Risk-Protected Trade (Entry + Stop-Loss)",
+      done: m1,
+      credits: 100,
+    },
+    {
+      id: "m2",
+      title: "2. Capital Protector (3+ Trades, Max Drawdown ≤ 8%)",
+      done: m2,
+      credits: 250,
+    },
+    {
+      id: "m3",
+      title: "3. Edge Builder (5+ Trades, Profit Factor ≥ 1.4, 70%+ Stops)",
+      done: m3,
+      credits: 400,
+    },
+    {
+      id: "m4",
+      title: "4. Market Hero (Beat Buy & Hold with ≤ 10% Drawdown)",
+      done: m4,
+      credits: 750,
+    },
+  ];
+
+  const credits =
+    milestones.reduce((s, m) => s + (m.done ? m.credits : 0), 0) +
+    metrics.totalTrades * 25;
+
+  const completedCount = milestones.filter((m) => m.done).length;
+  const level = (Math.min(4, Math.max(1, completedCount + (m1 ? 0 : 0))) || 1) as
+    | 1
+    | 2
+    | 3
+    | 4;
+
+  const rankTitle = m4
+    ? "Rank IV · Market Hero"
+    : m3
+    ? "Rank III · Edge Builder"
+    : m2
+    ? "Rank II · Risk Manager"
+    : m1
+    ? "Rank I · Disciplined Initiate"
+    : "Level 0 · First Day Apprentice";
+
+  const nextPending = milestones.find((m) => !m.done);
+  const nextGoal = nextPending
+    ? `Next: ${nextPending.title}`
+    : "All Mastery Milestones Achieved — Certificate Unlocked!";
+
+  return {
+    credits,
+    level,
+    rankTitle,
+    nextGoal,
+    milestones,
+    certificateUnlocked: m4,
+  };
 }
 
 export function auditTradingSession(

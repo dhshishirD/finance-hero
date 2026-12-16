@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { COMPENDIUM_ENTRIES, getCompendiumEntry } from "@/data/compendium";
+import {
+  COMPENDIUM_ENTRIES,
+  ENTRY_LEVEL_MAP,
+  getCompendiumEntry,
+} from "@/data/compendium";
 import { ConceptDiagram } from "@/components/ConceptDiagram";
+import { ArticleCover } from "@/components/ArticleCover";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -83,6 +88,11 @@ export default function CompendiumArticlePage({
         </h1>
         <p className="mt-3 text-base text-slateInk">{entry.subtitle}</p>
       </div>
+
+      <ArticleCover
+        type={entry.diagramType}
+        level={ENTRY_LEVEL_MAP[entry.slug] ?? 3}
+      />
 
       <blockquote className="rounded-xl border border-hairline bg-alabaster p-6 font-serif text-lg italic leading-relaxed text-ink">
         “{entry.axiom}”

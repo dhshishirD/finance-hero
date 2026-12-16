@@ -189,6 +189,56 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "how-to-start-investing",
     relatedLearnLabel: "Read: 4-Stage Capital Allocation Ladder",
   },
+  {
+    slug: "debt-vs-invest-calculator",
+    title: "Pay Debt vs. Invest Calculator",
+    metaTitle: "Pay Off Debt vs. Invest Calculator — Finance Hero",
+    metaDescription:
+      "Compare guaranteed tax-free debt interest savings against expected after-tax market returns over your timeline.",
+    eyebrow: "US Order of Operations",
+    headline: "Pay Debt vs. Invest Calculator",
+    intro:
+      "Paying off a 9% loan is a guaranteed 9% tax-free return. Compare your exact loan APR against after-tax investment returns.",
+    formulaTitle: "Equivalence Rule",
+    formulaText: "Pay Debt First if Loan APR > Expected Return × (1 − Tax Drag)",
+    faqs: [
+      {
+        q: "When should I always pay debt before investing?",
+        a: "High-interest credit cards or personal loans above 7%–8% APR almost always beat risk-adjusted market returns, except for capturing a 100% 401(k) employer match first.",
+      },
+      {
+        q: "What about a 3.5% fixed mortgage?",
+        a: "Low fixed-rate debt below 4%–5% often loses to long-term diversified index compounding, though extra principal payments offer peace of mind.",
+      },
+    ],
+    relatedLearnSlug: "us-dollar-waterfall",
+    relatedLearnLabel: "Read: The US Dollar Waterfall",
+  },
+  {
+    slug: "fee-killer-calculator",
+    title: "1% Advisor & Expense Ratio Fee Killer",
+    metaTitle: "Expense Ratio & 1% Advisor Fee Calculator — Finance Hero",
+    metaDescription:
+      "Calculate how a 1% advisory fee or high mutual fund expense ratio compounds into hundreds of thousands of dollars lost over 30 years.",
+    eyebrow: "Cost of Ignorance",
+    headline: "1% Advisor & Expense Ratio Fee Killer",
+    intro:
+      "A 1% annual fee sounds small, but over 30 years it compounds against you—silently consuming roughly a quarter of your ending wealth.",
+    formulaTitle: "Net Compounding Rate",
+    formulaText: "Net Annual Return = Gross Market Return − (Advisor Fee + Fund Expense Ratio)",
+    faqs: [
+      {
+        q: "How much does a 1% fee cost on a $100,000 portfolio over 30 years?",
+        a: "At 8.5% gross return with $500/month added, a 1.25% fee vs. a 0.03% index ETF costs over $400,000 in ending wealth.",
+      },
+      {
+        q: "What is a fair expense ratio for a core US index ETF?",
+        a: "Major broad-market US ETFs charge 0.03% to 0.05% annually ($3 to $5 per $10,000 invested).",
+      },
+    ],
+    relatedLearnSlug: "how-to-invest-in-sp500",
+    relatedLearnLabel: "Read: How to Invest in the S&P 500",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {

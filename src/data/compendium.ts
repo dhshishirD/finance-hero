@@ -1417,7 +1417,371 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "how-to-read-us-paystub",
+    title: "How to Read a US Paystub Line-by-Line",
+    subtitle: "Gross pay, FICA taxes, pre-tax 401(k) vs. Roth deductions, and why your net check looks smaller.",
+    sourceTradition: "IRS.gov Payroll & FICA Tax Framework",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Every dollar contributed pre-tax to a 401(k) or HSA lowers your taxable income today while building your future net worth.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Practice Capital Preservation",
+    deepAnalysis: [
+      "Millions of US workers look only at the final direct-deposit number on their paycheck, missing thousands of dollars in annual tax optimization. A standard US paystub separates Gross Pay from Net Take-Home Pay across three buckets: pre-tax deductions (Traditional 401(k), HSA, medical premiums), mandatory FICA payroll taxes (6.2% Social Security up to the annual wage cap + 1.45% Medicare), and federal/state income tax withholding.",
+      "Understanding the difference between pre-tax and post-tax deductions is the fastest legal raise available. Pre-tax 401(k) and HSA contributions come out before federal income tax is calculated, whereas Roth 401(k) contributions are deducted after tax so future retirement growth is 100% tax-free.",
+    ],
+    workedExample: {
+      title: "Worked Example: Bi-Weekly $3,000 Gross Paycheck Breakdown",
+      scenario:
+        "A US employee earns $78,000/year ($3,000 gross bi-weekly) and contributes 6% ($180) to a Traditional 401(k) plus $100 to an HSA.",
+      steps: [
+        "Gross Pay: $3,000.00. Pre-tax deductions ($180 401(k) + $100 HSA) reduce federal taxable wages to $2,720.00.",
+        "FICA Taxes on $3,000 (or HSA-adjusted wages): Social Security (6.2% = $186.00) + Medicare (1.45% = $43.50) = $229.50.",
+        "Federal + State income tax withholding (~$340) leaves ~$2,150.50 Net Pay—while $280 + employer 401(k) match quietly builds wealth every two weeks.",
+      ],
+      takeaway:
+        "Check your paystub every January to confirm your 401(k) match, HSA contribution, and W-4 withholding match your real tax bracket.",
+    },
+    rules: [
+      {
+        heading: "1. Never Leave Employer 401(k) Match on the Table",
+        summary:
+          "Confirm your paystub shows both your employee deferral and the company's matching contribution every pay period.",
+      },
+      {
+        heading: "2. Use HSA Payroll Deductions for FICA Savings",
+        summary:
+          "Contributing to an HSA through payroll (Section 125) avoids federal income tax AND 7.65% FICA payroll tax.",
+      },
+      {
+        heading: "3. Audit W-4 Withholding After Life Changes",
+        summary:
+          "Massive tax refunds mean you gave the IRS an interest-free loan all year; adjust your W-4 to keep cash working monthly.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Thinking a raise pushes all your income into a higher tax bracket",
+        fix: "US federal brackets are marginal—only the dollars above each threshold are taxed at the higher rate.",
+      },
+      {
+        mistake: "Confusing Gross YTD with Taxable YTD on Box 1 of your W-2",
+        fix: "Pre-tax 401(k) and HSA contributions lower Box 1 taxable wages.",
+      },
+      {
+        mistake: "Ignoring small recurring benefit deductions you no longer use",
+        fix: "Review every line item during open enrollment each fall.",
+      },
+    ],
+    tableTitle: "US Paystub Line Items Decoded (Primary Source: IRS.gov)",
+    tableHeaders: ["Line Item", "Rate / Rule", "Reduces Federal Tax?"],
+    tableRows: [
+      ["Traditional 401(k) / 403(b)", "Up to annual IRS limit", "Yes (pre-tax)"],
+      ["HSA (Payroll Section 125)", "Triple-tax-advantaged", "Yes (pre-tax + FICA exempt)"],
+      ["Social Security (OASDI)", "6.2% up to annual wage cap", "Mandatory FICA"],
+      ["Medicare", "1.45% (+0.9% above $200k single)", "Mandatory FICA"],
+      ["Roth 401(k)", "Post-tax deferral", "No (tax-free at retirement)"],
+    ],
+    faqs: [
+      {
+        q: "Why does my W-2 Box 1 look lower than my salary?",
+        a: "Box 1 excludes pre-tax deductions like Traditional 401(k), HSA, and employer health insurance premiums.",
+      },
+      {
+        q: "What is the difference between FICA and Federal Income Tax?",
+        a: "FICA funds Social Security (6.2%) and Medicare (1.45%) at flat rates, while Federal Income Tax is progressive across brackets.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-sec-10k",
+    title: "How to Read a Company's SEC 10-K Report",
+    subtitle: "Finding real revenue, free cash flow, debt maturities, and hidden risks directly on SEC.gov.",
+    sourceTradition: "SEC.gov EDGAR & Benjamin Graham Fundamental Analysis",
+    readTime: "7 min · visual + worked math",
+    axiom:
+      "Stock headlines tell stories; the audited 10-K filing tells the accounting truth.",
+    diagramType: "margin",
+    regimeId: "bear-capitulation-2008",
+    regimeLabel: "Test Fundamental Discipline in 2008",
+    deepAnalysis: [
+      "Every US publicly traded company must file an annual Form 10-K with the Securities and Exchange Commission (free to read on SEC.gov EDGAR). While financial TV focuses on quarterly soundbites, serious investors read four specific sections of the 10-K: Item 1 (Business), Item 1A (Risk Factors), Item 7 (Management's Discussion & Analysis), and Item 8 (Audited Financial Statements).",
+      "The fastest way to avoid corporate blowups is checking the Cash Flow Statement alongside the Balance Sheet. A company can report positive accounting 'Net Income' while burning real cash or piling on short-term debt. Free Cash Flow (Operating Cash Flow minus Capital Expenditures) reveals whether the business actually generates surplus cash for owners.",
+    ],
+    workedExample: {
+      title: "Worked Example: Computing Real Free Cash Flow From Item 8",
+      scenario:
+        "A public company reports $1.2B in Net Income, $1.6B in Cash Flow from Operations, $450M in Capital Expenditures, and $3.0B in Long-Term Debt.",
+      steps: [
+        "Free Cash Flow (FCF) = $1.6B Operating Cash Flow − $450M CapEx = $1.15B.",
+        "Net Debt = Total Debt ($3.0B) − Cash & Marketable Securities ($1.2B) = $1.8B.",
+        "Debt-to-FCF Ratio = $1.8B ÷ $1.15B = 1.56 years (very healthy—could pay off all net debt in under 2 years of FCF).",
+      ],
+      takeaway:
+        "Strong Free Cash Flow and low Net Debt-to-FCF protect shareholders during recessions.",
+    },
+    rules: [
+      {
+        heading: "1. Read Item 1A (Risk Factors) for Concentration",
+        summary:
+          "Check if one customer accounts for >15% of revenue or if major debt matures within 24 months.",
+      },
+      {
+        heading: "2. Always Calculate Free Cash Flow",
+        summary:
+          "Operating Cash Flow minus CapEx is harder to manipulate than adjusted non-GAAP earnings.",
+      },
+      {
+        heading: "3. Track Share Count Dilution Over 3 Years",
+        summary:
+          "Rising stock-based compensation that inflates share count 4%+ per year silently dilutes existing owners.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Relying only on 'Adjusted EBITDA' in company press releases",
+        fix: "Verify GAAP Operating Income and Operating Cash Flow inside Item 8 of the 10-K.",
+      },
+      {
+        mistake: "Skipping the Debt Maturity footnote",
+        fix: "Companies with heavy refinancing due at higher interest rates face sudden margin compression.",
+      },
+      {
+        mistake: "Buying a stock without reading how it actually makes money",
+        fix: "Spend 20 minutes on Item 1 and Item 7 on SEC.gov before risking capital.",
+      },
+    ],
+    tableTitle: "10-K Navigation Map (SEC.gov)",
+    tableHeaders: ["10-K Section", "What It Contains", "What to Check First"],
+    tableRows: [
+      ["Item 1 · Business", "Products, revenue segments, competition", "Customer concentration & moat"],
+      ["Item 1A · Risk Factors", "Legal, macro, and operational threats", "New risks added vs. prior year"],
+      ["Item 7 · MD&A", "Management's explanation of results", "Why margins expanded or shrank"],
+      ["Item 8 · Financials", "Income, Balance Sheet, Cash Flows", "FCF, Net Debt, and share count"],
+    ],
+    faqs: [
+      {
+        q: "Where can I read any US company's 10-K for free?",
+        a: "Go to SEC.gov/edgar, search the company ticker, and filter by '10-K' (annual) or '10-Q' (quarterly).",
+      },
+      {
+        q: "How long does it take to review a 10-K?",
+        a: "Once you know where Item 1A, Item 7, and the Cash Flow Statement sit, a focused first-pass audit takes 25–35 minutes.",
+      },
+    ],
+  },
+  {
+    slug: "us-dollar-waterfall",
+    title: "The US Financial Order of Operations (Dollar Waterfall)",
+    subtitle: "The exact 7-step sequence for deploying every spare US dollar for maximum after-tax wealth.",
+    sourceTradition: "US Tax-Advantaged Capital Allocation Framework",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Where you put your next dollar—before you ever pick a ticker—determines 80% of your lifetime after-tax efficiency.",
+    diagramType: "capital-ladder",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Test Long-Term Capital Discipline",
+    deepAnalysis: [
+      "Most Americans ask 'What stock should I buy?' before answering 'Which account should hold it?' Putting money into a taxable brokerage account while leaving a 100% employer 401(k) match untouched—or carrying 22% credit card debt—is like trying to fill a bucket with a hole in the bottom.",
+      "The US Dollar Waterfall gives serious learners an unambiguous priority list: Starter Emergency Cash → Employer 401(k) Match → High-Interest Debt (>7%–8% APR) → Health Savings Account (HSA) → Roth IRA → Max 401(k) → Taxable Brokerage.",
+    ],
+    workedExample: {
+      title: "Worked Example: Deploying $1,500/Month Surplus on the Waterfall",
+      scenario:
+        "You earn $85,000, have a 4% employer 401(k) match, an HSA-eligible health plan, and zero high-interest debt.",
+      steps: [
+        "Step 1–2: Contribute 4% ($283/mo) to 401(k) to capture the free $283/mo employer match (instant 100% return).",
+        "Step 4–5: Direct ~$340/mo to max your HSA (triple tax-free) and ~$583/mo toward your Roth IRA annual limit.",
+        "Step 6–7: Direct the remaining ~$294/mo back into your 401(k) or flexible taxable index ETF.",
+      ],
+      takeaway:
+        "Capturing the 401(k) match, HSA triple tax shield, and Roth growth adds six figures in tax savings over 30 years.",
+    },
+    rules: [
+      {
+        heading: "1. Always Capture the Full 401(k) Match First",
+        summary:
+          "No stock or debt payoff beats an instant 50%–100% guaranteed employer match.",
+      },
+      {
+        heading: "2. Kill Debt Above 7%–8% APR Relentlessly",
+        summary:
+          "Use our Pay Debt vs. Invest Calculator to verify when guaranteed debt payoff beats market returns.",
+      },
+      {
+        heading: "3. Max HSA & Roth IRA Before Taxable Investing",
+        summary:
+          "Tax-free compounding in an HSA and Roth IRA eliminates decades of dividend and capital-gains drag.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Maxing a taxable brokerage account while skipping a Roth IRA",
+        fix: "You pay annual dividend taxes in taxable accounts; Roth growth is tax-free.",
+      },
+      {
+        mistake: "Spending your HSA every year on small co-pays instead of investing it",
+        fix: "If cash flow allows, invest HSA funds in index ETFs and reimburse saved receipts years later tax-free.",
+      },
+      {
+        mistake: "Investing 100% of cash with zero emergency buffer",
+        fix: "Keep 3–6 months of essential expenses in high-yield cash or state-tax-exempt T-Bills.",
+      },
+    ],
+    tableTitle: "The 7-Step US Dollar Waterfall",
+    tableHeaders: ["Step", "Destination", "Economic Reason"],
+    tableRows: [
+      ["1", "Starter Emergency Cash (1–3 mo)", "Stops new credit card debt"],
+      ["2", "401(k) up to Employer Match", "100% guaranteed immediate return"],
+      ["3", "High-Interest Debt (>7%–8% APR)", "Guaranteed tax-free return"],
+      ["4", "Full 3–6 Mo Reserve + HSA Max", "Triple tax advantage + stability"],
+      ["5", "Roth IRA Max", "Tax-free compounding + flexible principal"],
+      ["6–7", "Full 401(k) Max → Taxable ETFs", "Maximum long-term wealth velocity"],
+    ],
+    faqs: [
+      {
+        q: "Where do US Treasury Bills fit in the Waterfall?",
+        a: "T-Bills are ideal for Step 1 and Step 4 emergency/short-term reserves—especially in high-tax states like CA, NY, or NJ.",
+      },
+      {
+        q: "How do I decide between paying a 6% student loan or investing?",
+        a: "Plug your exact APR and tax rate into our Pay Debt vs. Invest Calculator on /tools.",
+      },
+    ],
+  },
+  {
+    slug: "treasury-bills-state-tax-edge",
+    title: "High-Yield US Treasury Bills & The State-Tax Edge",
+    subtitle: "Why T-Bills on TreasuryDirect or brokerages often beat High-Yield Savings Accounts after taxes.",
+    sourceTradition: "TreasuryDirect.gov & US Sovereign Fixed Income",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "What matters on your cash reserve is not the advertised APY—it is the yield you keep after federal, state, and local taxes.",
+    diagramType: "credit-yield-risk",
+    regimeId: "rate-tightening-2022",
+    regimeLabel: "Explore Rate-Tightening Regime",
+    deepAnalysis: [
+      "Most savers park emergency cash in a High-Yield Savings Account (HYSA) without realizing that HYSA interest is taxed at both the federal level AND the state/local level. In high-tax states like California (up to 13.3%), New York (up to 10.9%+ NYC), or New Jersey, state taxes quietly shave 0.40%–0.60% off your cash yield.",
+      "US Treasury Bills (4-week to 52-week maturities, backed by the full faith and credit of the US government via TreasuryDirect.gov or any major brokerage) are legally exempt from all state and local income taxes—giving savers a higher after-tax yield with sovereign safety.",
+    ],
+    workedExample: {
+      title: "Worked Example: 4.50% T-Bill vs. 4.50% HYSA in California (9.3% State Bracket)",
+      scenario:
+        "You hold $50,000 in cash reserves in a 24% federal + 9.3% California state tax bracket.",
+      steps: [
+        "HYSA ($2,250 gross interest): Pay 24% federal ($540) + 9.3% state ($209) → Keep $1,501 net (3.00% after-tax).",
+        "US T-Bill ($2,250 gross interest): Pay 24% federal ($540) + $0 state tax → Keep $1,710 net (3.42% after-tax).",
+        "The T-Bill puts +$209/year extra in your pocket on the exact same headline 4.50% rate.",
+      ],
+      takeaway:
+        "In any state with income tax, short-term T-Bills or Treasury Money Market funds deliver superior after-tax cash yield.",
+    },
+    rules: [
+      {
+        heading: "1. Ladder 4-Week or 13-Week T-Bills for Liquidity",
+        summary:
+          "Splitting cash into 4 weekly rungs gives you maturing cash every 7 days without sacrificing T-Bill yields.",
+      },
+      {
+        heading: "2. Buy via Brokerage for Instant Secondary Liquidity",
+        summary:
+          "While TreasuryDirect.gov is free, buying T-Bills at a zero-commission brokerage lets you sell before maturity if needed.",
+      },
+      {
+        heading: "3. Report State-Exempt Treasury Interest Properly",
+        summary:
+          "At tax time, verify your 1099-INT Box 3 (Interest on U.S. Savings Bonds & Treasury Obligations) is excluded on your state return.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying a 20-year Treasury bond thinking it is 'safe like a 3-month T-Bill'",
+        fix: "Long-duration bonds drop sharply when interest rates rise; keep cash reserves in ≤ 6-month T-Bills.",
+      },
+      {
+        mistake: "Forgetting to claim the state tax exemption on Treasury ETF dividends",
+        fix: "Check your broker's year-end supplemental tax form for the exact percentage of US government interest.",
+      },
+      {
+        mistake: "Leaving emergency cash in a 0.01% big-bank checking account",
+        fix: "Move idle reserves to T-Bills or an FDIC-insured HYSA immediately.",
+      },
+    ],
+    tableTitle: "Cash Reserve Vehicles Compared",
+    tableHeaders: ["Vehicle", "State & Local Tax", "Liquidity", "Backing"],
+    tableRows: [
+      ["US T-Bills (4–26 wk)", "100% Exempt", "Weekly ladder / brokerage", "US Treasury"],
+      ["Treasury Money Market / ETF (e.g. SGOV)", "Mostly Exempt", "T+1 / Market hours", "US Treasury"],
+      ["High-Yield Savings (HYSA)", "Taxed as ordinary income", "1–3 business days", "FDIC ($250k limit)"],
+    ],
+    faqs: [
+      {
+        q: "What is the minimum amount to buy a T-Bill?",
+        a: "Both TreasuryDirect.gov and most major US brokerages have a $100 minimum per T-Bill (or ~$100 per share for short-term Treasury ETFs).",
+      },
+      {
+        q: "Can I lose money on a 3-month T-Bill?",
+        a: "If held to maturity (13 weeks), principal and interest are backed by the US government with zero duration loss.",
+      },
+    ],
+  },
 ];
+
+export interface AcademyStage {
+  level: 1 | 2 | 3 | 4;
+  name: string;
+  tagline: string;
+}
+
+export const ACADEMY_STAGES: AcademyStage[] = [
+  {
+    level: 1,
+    name: "Level 1 · Survival & Foundation",
+    tagline: "Cash reserves, risk arithmetic, drawdown protection, and escaping debt traps.",
+  },
+  {
+    level: 2,
+    name: "Level 2 · The American System",
+    tagline: "Paystubs, FICA, US Dollar Waterfall, T-Bills, and tax-advantaged accounts.",
+  },
+  {
+    level: 3,
+    name: "Level 3 · Wealth & Investing",
+    tagline: "S&P 500, SEC 10-K filings, Margin of Safety, and market execution.",
+  },
+  {
+    level: 4,
+    name: "Level 4 · Mastery & Trading",
+    tagline: "Candlesticks, asymmetric payoffs, swing/day/options risk, and quantitative edge.",
+  },
+];
+
+export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
+  "asymmetry-of-drawdown": 1,
+  "how-to-start-investing": 1,
+  "eighth-wonder-compounding": 1,
+  "how-to-build-passive-income": 1,
+  "how-to-read-us-paystub": 2,
+  "us-dollar-waterfall": 2,
+  "treasury-bills-state-tax-edge": 2,
+  "how-to-invest-in-stocks": 3,
+  "how-to-invest-in-sp500": 3,
+  "margin-of-safety": 3,
+  "how-to-read-sec-10k": 3,
+  "how-to-buy-gold": 3,
+  "private-credit-explained": 3,
+  "peer-to-peer-lending": 3,
+  "how-to-buy-stocks": 4,
+  "how-to-read-candlestick-charts": 4,
+  "asymmetric-payoffs": 4,
+  "risk-management-in-trading": 4,
+  "swing-trading-strategy": 4,
+  "day-trading-for-beginners": 4,
+  "options-trading-for-beginners": 4,
+  "quantitative-trading": 4,
+};
 
 export function getCompendiumEntry(slug: string): CompendiumEntry | undefined {
   return COMPENDIUM_ENTRIES.find((e) => e.slug === slug);
