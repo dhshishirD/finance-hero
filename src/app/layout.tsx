@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -10,7 +10,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const newsreader = Lora({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
