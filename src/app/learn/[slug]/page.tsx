@@ -8,6 +8,7 @@ import {
 } from "@/data/compendium";
 import { ConceptDiagram } from "@/components/ConceptDiagram";
 import { ArticleCover } from "@/components/ArticleCover";
+import usConstants from "@/data/us-constants.json";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -63,6 +64,15 @@ export default function CompendiumArticlePage({
         },
       })),
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+        { "@type": "ListItem", position: 2, name: "Academy", item: "/learn" },
+        { "@type": "ListItem", position: 3, name: entry.title },
+      ],
+    },
   ];
 
   return (
@@ -87,6 +97,38 @@ export default function CompendiumArticlePage({
           {entry.title}
         </h1>
         <p className="mt-3 text-base text-slateInk">{entry.subtitle}</p>
+
+        {/* E-E-A-T Freshness & Official Sources Trust Bar */}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mutedInk">
+          <span>Last Updated: {usConstants.lastUpdated}</span>
+          <span>·</span>
+          <span>
+            Primary US References:{" "}
+            {usConstants.primarySources.slice(0, 3).map((src, idx) => (
+              <span key={src.name}>
+                {idx > 0 && ", "}
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-navy underline decoration-hairline hover:decoration-navy"
+                >
+                  {src.name}
+                </a>
+              </span>
+            ))}
+          </span>
+        </div>
+      </div>
+
+      {/* 60-Word Direct Answer Box (AI & Search Extraction) */}
+      <div className="rounded-xl border border-forest/25 border-l-4 border-l-forest bg-alabaster p-5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-forest">
+          Direct Answer
+        </p>
+        <p className="mt-1.5 text-sm leading-relaxed text-ink">
+          {entry.subtitle} {entry.axiom} {entry.workedExample.takeaway}
+        </p>
       </div>
 
       <ArticleCover

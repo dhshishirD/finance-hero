@@ -1,0 +1,23 @@
+{
+  "taxYear": 2026,
+  "lastUpdated": "December 2026",
+  "irsLimits": {
+    "k401Employee": 24500,
+    "iraAnnual": 7500,
+    "hsaIndividual": 4400,
+    "hsaFamily": 8750,
+    "rmdStartAge": 73
+  },
+  "fica": {
+    "socialSecurityRatePct": 6.2,
+    "medicareRatePct": 1.45,
+    "selfEmployedCombinedPct": 15.3
+  },
+  "primarySources": [
+    { "name": "IRS.gov", "url": "https://www.irs.gov" },
+    { "name": "SEC.gov", "url": "https://www.sec.gov/edgar" },
+    { "name": "TreasuryDirect.gov", "url": "https://www.treasurydirect.gov" },
+    { "name": "CFPB.gov", "url": "https://www.consumerfinance.gov" },
+    { "name": "SSA.gov", "url": "https://www.ssa.gov" }
+  ]
+}
