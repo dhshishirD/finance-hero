@@ -151,6 +151,15 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     [engineState, metrics]
   );
 
+  const startBarPrice = regime.bars[regime.warmupCount]?.close ?? currentBar.close;
+  const buyAndHoldReturnPct =
+    startBarPrice > 0
+      ? Number((((currentBar.close - startBarPrice) / startBarPrice) * 100).toFixed(2))
+      : 0;
+  const alphaVsBenchmark = Number(
+    (metrics.totalReturnPct - buyAndHoldReturnPct).toFixed(2)
+  );
+
   const exportTradesCsv = () => {
     if (engineState.trades.length === 0) return;
     const headers = [
@@ -757,11 +766,21 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
 
           {activeTab === "metrics" && (
             <div className="space-y-6">
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 <MetricTile label="Closed Trades" value={String(metrics.totalTrades)} />
                 <MetricTile label="Expectancy / Trade" value={`$${metrics.expectancy.toFixed(2)}`} />
                 <MetricTile label="Average Win" value={`$${metrics.avgWin.toFixed(2)}`} tone="positive" />
                 <MetricTile label="Average Loss" value={`$${metrics.avgLoss.toFixed(2)}`} tone="negative" />
+                <MetricTile
+                  label="Buy & Hold"
+                  value={`${buyAndHoldReturnPct >= 0 ? "+" : ""}${buyAndHoldReturnPct}%`}
+                  tone={buyAndHoldReturnPct >= 0 ? "positive" : "negative"}
+                />
+                <MetricTile
+                  label="Alpha vs. B&H"
+                  value={`${alphaVsBenchmark >= 0 ? "+" : ""}${alphaVsBenchmark}%`}
+                  tone={alphaVsBenchmark >= 0 ? "positive" : "negative"}
+                />
               </div>
 
               {/* Execution & Risk Audit */}

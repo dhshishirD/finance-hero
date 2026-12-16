@@ -300,6 +300,61 @@ export function ConceptDiagram({ type }: { type: DiagramType }) {
     );
   }
 
+  if (type === "options-payoff") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Long Call Payoff at Expiration ($100 Strike, $4 Premium)
+        </p>
+        <svg viewBox="0 0 600 215" className="w-full h-auto">
+          <line x1="60" y1="130" x2="540" y2="130" stroke="#D5D0C7" strokeWidth="1" />
+          <path d="M 60 165 L 300 165 L 520 35" fill="none" stroke="#0F2537" strokeWidth="2.4" />
+          <circle cx="300" cy="165" r="4" fill="#9A7B3E" />
+          <circle cx="358" cy="130" r="4.5" fill="#1B6B4A" />
+          <text x="175" y="155" textAnchor="middle" fontSize="11" fill="#B3261E" fontWeight="600">
+            Max Loss = -$400 (Premium Paid)
+          </text>
+          <text x="358" y="116" textAnchor="middle" fontSize="11" fill="#1B6B4A" fontWeight="600">
+            Break-Even ($104)
+          </text>
+          <text x="515" y="28" textAnchor="end" fontSize="11" fill="#0F2537" fontWeight="600">
+            Uncapped Upside Above $104
+          </text>
+          <text x="60" y="195" fontSize="10" fill="#767670">Stock $85</text>
+          <text x="300" y="195" textAnchor="middle" fontSize="10" fill="#767670">Strike $100</text>
+          <text x="520" y="195" textAnchor="end" fontSize="10" fill="#767670">Stock $125</text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "candlestick-anatomy") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Bullish vs. Bearish Candlestick Anatomy (OHLC)
+        </p>
+        <svg viewBox="0 0 600 220" className="w-full h-auto">
+          {/* Bullish Candle */}
+          <line x1="160" y1="30" x2="160" y2="185" stroke="#1B6B4A" strokeWidth="2" />
+          <rect x="136" y="65" width="48" height="82" rx="3" fill="#1B6B4A" />
+          <text x="200" y="38" fontSize="11" fill="#141413">High (Intraday Peak)</text>
+          <text x="200" y="72" fontSize="11" fill="#1B6B4A" fontWeight="600">Close (Buyers Won)</text>
+          <text x="200" y="144" fontSize="11" fill="#141413">Open</text>
+          <text x="200" y="185" fontSize="11" fill="#767670">Low (Rejection Wick)</text>
+
+          {/* Bearish Candle */}
+          <line x1="420" y1="30" x2="420" y2="185" stroke="#B3261E" strokeWidth="2" />
+          <rect x="396" y="65" width="48" height="82" rx="3" fill="#B3261E" />
+          <text x="460" y="38" fontSize="11" fill="#141413">High (Rejection Wick)</text>
+          <text x="460" y="72" fontSize="11" fill="#141413">Open</text>
+          <text x="460" y="144" fontSize="11" fill="#B3261E" fontWeight="600">Close (Sellers Won)</text>
+          <text x="460" y="185" fontSize="11" fill="#767670">Low (Intraday Floor)</text>
+        </svg>
+      </div>
+    );
+  }
+
   if (type === "credit-yield-risk") {
     const tiers = [
       { label: "US T-Bills", yield: "4.5%", risk: "Sovereign", h: 55, fill: "#1B6B4A" },

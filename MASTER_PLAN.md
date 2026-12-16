@@ -88,7 +88,7 @@ Every page published on Finance Hero follows this 6-step production standard:
 - [x] Deploy `dhshishirD/finance-hero` to Vercel (`vercel.com/new/speak-up4/success`)
 - [x] Add `sitemap.xml`, `robots.txt`, and per-page SEO metadata (`generateMetadata`)
 - [x] Add dedicated **Privacy Policy** (`/privacy`) and **Terms** (`/terms`) pages (required for AdSense approval)
-- [x] Publish **10 High-CPC US Pillar Pages** (+ 4 foundational laws = **14 Compendium pages total**) with custom SVG visuals & worked math:
+- [x] Publish **14 High-CPC & Long-Tail US Pillar Pages** (+ 4 foundational laws = **18 Compendium pages total**) with custom SVG visuals, worked math, `Article` + `FAQPage` JSON-LD schema, and Retirement/401(k)/Roth IRA Planner:
   1. `/learn/how-to-invest-in-stocks` (US\$3.17–\$17.00)
   2. `/learn/how-to-buy-stocks` (US\$4.49–\$25.41)
   3. `/learn/day-trading-for-beginners` (100k–1m, US\$3.55–\$14.85)
@@ -99,12 +99,17 @@ Every page published on Finance Hero follows this 6-step production standard:
   8. `/learn/private-credit-explained` (US\$5.59–\$24.90)
   9. `/learn/peer-to-peer-lending` (US\$3.10–\$13.14)
   10. `/learn/swing-trading-strategy`
+  11. `/learn/options-trading-for-beginners` (US\$1.95–\$13.49)
+  12. `/learn/how-to-read-candlestick-charts`
+  13. `/learn/risk-management-in-trading` (US\$1.78–\$7.56)
+  14. `/learn/how-to-build-passive-income` (US\$0.52–\$7.78)
+- [x] Add **Retirement, 401(k) & Roth IRA Planner** to `/tools` (targeting `retirement planner` 100k–1m, `roth ira calculator` 100k–1m, `401k calculator` 100k–1m)
 
-### Phase 2: Trading Lab Depth & Retention Engine (In Progress)
-- [x] Add 2 more historical regimes (`1999–2000 Blow-Off & Bust`, `2022 Rate-Hike Bear Market` — 6 total)
-- [x] Add **Post-Session Trade Audit** (deterministic Discipline Grade, Stop-Loss usage %, Profit Factor & Drawdown diagnostics, Session Equity Curve)
+### Phase 2: Trading Lab Depth & Retention Engine — **COMPLETED**
+- [x] Add 4 more historical regimes (`1999–2000 Blow-Off & Bust`, `2022 Rate-Hike Bear Market`, `2021 High-Beta Boom & Unwind`, `Digital Asset Volatility Cycle` — **8 total**)
+- [x] Add **Post-Session Trade Audit** (deterministic Discipline Grade, Stop-Loss usage %, Profit Factor & Drawdown diagnostics, Session Equity Curve, and **Alpha vs. Buy-and-Hold** benchmark)
 - [x] Add **Bollinger Bands (20, 2)** overlay, live **RSI(14)** badge, and **Export CSV** trade ledger
-- [ ] Optional: integrate free delayed market quotes API for a "Live Delayed Paper Mode" tab alongside Historical Replay
+- [x] Add **IRS RMD Calculator** (`rmd calculator`, `required minimum distribution calculator`) & **Dividend Yield-on-Cost Calculator** to `/tools` (**5 calculators total**)
 
 ### Phase 3: US Traffic Acquisition & AdSense Monetization
 - [ ] Submit sitemap to Google Search Console and track US impressions/CTR

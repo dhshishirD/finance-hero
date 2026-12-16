@@ -8,7 +8,9 @@ export type DiagramType =
   | "gold-hedge"
   | "index-fee-drag"
   | "systematic-edge"
-  | "credit-yield-risk";
+  | "credit-yield-risk"
+  | "options-payoff"
+  | "candlestick-anatomy";
 
 export interface CompendiumEntry {
   slug: string;
@@ -1104,6 +1106,314 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       {
         q: "Which indicators work best for swing trading?",
         a: "Simple trend & momentum tools—SMA 20, EMA 50, Bollinger Bands, and RSI(14)—all available in our Trading Lab.",
+      },
+    ],
+  },
+  {
+    slug: "options-trading-for-beginners",
+    title: "Options Trading for Beginners: Calls, Puts & Theta",
+    subtitle: "How option contracts price time, volatility, and asymmetric risk — without the jargon.",
+    sourceTradition: "Derivatives Mechanics & Volatility Pricing",
+    readTime: "7 min · visual + worked math",
+    axiom:
+      "An option is not a lottery ticket; it is a decaying insurance contract whose price depends on direction, time, and volatility.",
+    diagramType: "options-payoff",
+    regimeId: "momentum-breakout-2023",
+    regimeLabel: "Practice Stock Trend Structure First",
+    deepAnalysis: [
+      "Every standard US equity option contract controls 100 shares of the underlying stock until a fixed expiration date. A Call option gives the buyer the right (not the obligation) to buy 100 shares at a set strike price; a Put option gives the buyer the right to sell 100 shares at the strike price.",
+      "Beginners lose money in options primarily because they ignore Theta (time decay) and Implied Volatility (IV). Even if you guess the stock's direction correctly, overpaying for an out-of-the-money weekly option right before expiration or earnings can still lose money as time value evaporates.",
+    ],
+    workedExample: {
+      title: "Worked Example: Buying a $100 Call for $4.00 ($400 Total Risk)",
+      scenario:
+        "A stock trades at $100. You buy 1 Call contract (100 shares) at the $100 strike expiring in 45 days for $4.00/share ($400 cash cost).",
+      steps: [
+        "Maximum possible loss = $400 (if the stock finishes at or below $100 at expiration).",
+        "Break-even price at expiration = $100 strike + $4.00 premium = $104.00.",
+        "If the stock rallies to $114.00 by expiration, intrinsic value is $14.00/share ($1,400) → +$1,000 net profit (+250% return on $400 risk).",
+      ],
+      takeaway:
+        "Buying options caps dollar downside at the premium paid, but requires beating both the strike and time decay.",
+    },
+    rules: [
+      {
+        heading: "1. Master Spot Equity Risk Before Leverage",
+        summary:
+          "Because 1 contract equals 100 shares of notional exposure, learn position sizing on shares in our Trading Lab first.",
+      },
+      {
+        heading: "2. Give Yourself Time (30–60+ Days to Expiration)",
+        summary:
+          "Time decay (Theta) accelerates sharply in the final 21 days; avoid 0DTE weekly gambles.",
+      },
+      {
+        heading: "3. Never Risk More Than 1%–2% on Long Options",
+        summary:
+          "An option can lose 100% of its premium; treat the entire purchase price as your 1R stop.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying cheap far-out-of-the-money calls expiring this Friday",
+        fix: "High-probability setups use in-the-money or at-the-money contracts with 45+ days of time.",
+      },
+      {
+        mistake: "Holding long options through earnings without understanding IV Crush",
+        fix: "Implied volatility collapses the morning after earnings, often hurting both call and put buyers.",
+      },
+      {
+        mistake: "Selling naked (uncovered) calls with unlimited loss potential",
+        fix: "Only sell covered calls against 100 shares you already own, or use defined-risk spreads.",
+      },
+    ],
+    tableTitle: "The Four Core Option Positions",
+    tableHeaders: ["Position", "Market View", "Max Loss", "Time Decay (Theta)"],
+    tableRows: [
+      ["Long Call", "Bullish", "Premium paid", "Works against you"],
+      ["Long Put", "Bearish / Hedge", "Premium paid", "Works against you"],
+      ["Covered Call", "Neutral to mildly bullish", "Stock downside minus premium", "Works in your favor"],
+      ["Cash-Secured Put", "Willing to buy at lower price", "Strike × 100 minus premium", "Works in your favor"],
+    ],
+    faqs: [
+      {
+        q: "How much money do I need to start trading options?",
+        a: "Buying single defined-risk calls or puts can cost $100–$500 per contract, while covered calls require owning 100 shares of the stock.",
+      },
+      {
+        q: "What is the safest beginner options strategy?",
+        a: "Covered calls on shares you already plan to hold long-term, or cash-secured puts at a price where you genuinely want to own the stock.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-candlestick-charts",
+    title: "How to Read Candlestick Charts Like an Operator",
+    subtitle: "Reading Open, High, Low, Close, rejection wicks, and volume — without memorizing 50 pattern names.",
+    sourceTradition: "Japanese Candlestick Price Action & Volume Analysis",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "A candlestick is not a magic prediction; it is a real-time footprint of who won the battle between buyers and sellers.",
+    diagramType: "candlestick-anatomy",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Read Live Candles in Trading Lab",
+    deepAnalysis: [
+      "Originating in 18th-century Japanese rice markets, candlestick charts pack four data points into a single visual bar: Open, High, Low, and Close (OHLC). The thick rectangle (the real body) shows the distance between Open and Close, while the thin vertical lines (wicks or shadows) show the extremes tested during the session.",
+      "You do not need to memorize dozens of exotic pattern names. Focus on two structural truths: body size shows conviction (large green/red bodies show one side dominated), and long wicks show rejection (price pushed into a level and snapped back violently).",
+    ],
+    workedExample: {
+      title: "Worked Example: Reading a Bullish Rejection Wick at Support",
+      scenario:
+        "After a 5-day pullback to $195 support, a stock opens at $196.00, drops intraday to $190.50, then rallies to close at $198.20 on 2× average volume.",
+      steps: [
+        "The $5.50 lower wick ($196.00 down to $190.50) proves sellers tried to break $195 and failed.",
+        "The green body closing near the session high ($198.20) confirms buyers absorbed all supply.",
+        "A trader enters above $198.50 with a logical Stop-Loss just below the wick low ($190.20).",
+      ],
+      takeaway:
+        "Wicks at key support or resistance give you exact, objective places to put your stop-loss.",
+    },
+    rules: [
+      {
+        heading: "1. Read Location Before Pattern Shape",
+        summary:
+          "A hammer candle in the middle of nowhere means little; a hammer rejecting a 50-day EMA or prior low carries real information.",
+      },
+      {
+        heading: "2. Confirm Breakouts With Volume",
+        summary:
+          "A wide green candle on 1.5×–2× normal volume signals institutional participation; low-volume breakouts fail frequently.",
+      },
+      {
+        heading: "3. Wait for the Candle to Close",
+        summary:
+          "Intraday candles change shape until the closing bell; make decisions on confirmed closes.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Trading single candles in isolation without checking the broader trend",
+        fix: "Always pair candle reading with SMA 20 / EMA 50 trend direction.",
+      },
+      {
+        mistake: "Entering before a candle closes, only to watch a breakout turn into a rejection wick",
+        fix: "Use our 'Step +1 Day' replay mode in the Trading Lab to train patience on closed bars.",
+      },
+      {
+        mistake: "Overloading charts with 8 conflicting indicators that hide price",
+        fix: "Keep charts clean: OHLC candles, volume histogram, and at most 1–2 moving averages.",
+      },
+    ],
+    tableTitle: "Key Candlestick Signals Decoded",
+    tableHeaders: ["Visual Footprint", "Buyer vs. Seller Story", "Tactical Meaning"],
+    tableRows: [
+      ["Wide Body, Tiny Wicks", "One side controlled open-to-close", "Strong trend momentum"],
+      ["Long Lower Wick at Support", "Sellers pushed down, buyers snapped back", "Potential bullish reversal / floor"],
+      ["Long Upper Wick at Resistance", "Buyers pushed up, sellers rejected highs", "Supply overhead / exhaustion"],
+      ["Small Body (Doji / Spinning Top)", "Open ≈ Close after tug-of-war", "Indecision / pause before next leg"],
+    ],
+    faqs: [
+      {
+        q: "What timeframe is best for learning candlestick charts?",
+        a: "Daily (1D) charts are the cleanest: they filter out algorithmic noise and align with institutional order flow.",
+      },
+      {
+        q: "Where can I practice reading candlesticks bar-by-bar?",
+        a: "Our Trading Practice Lab replays 6 historical market regimes one daily candle at a time.",
+      },
+    ],
+  },
+  {
+    slug: "risk-management-in-trading",
+    title: "Risk Management in Trading: The Complete Playbook",
+    subtitle: "Position sizing, portfolio heat, correlation limits, and drawdown circuit breakers.",
+    sourceTradition: "Van Tharp & Institutional Risk Desks",
+    readTime: "7 min · visual + worked math",
+    axiom:
+      "You cannot control whether the next trade wins or loses; you have 100% control over how much it can cost you.",
+    diagramType: "drawdown",
+    regimeId: "tech-bubble-2000",
+    regimeLabel: "Test Risk Control in 2000 Bust",
+    deepAnalysis: [
+      "Most traders spend 90% of their energy hunting for a better entry indicator and 10% on risk management—when long-term survival depends on the exact reverse. Two traders with the exact same entry signals can end the year in opposite places: one up +28% with a -6% drawdown, the other blown up from oversizing.",
+      "Complete risk management operates on three layers: trade-level risk (capping any single stop at 0.5%–1% of equity), portfolio heat (capping total combined open risk across all positions at 4%–6%), and equity-curve circuit breakers (halving size whenever drawdown hits -8%).",
+    ],
+    workedExample: {
+      title: "Worked Example: Portfolio Heat Across 4 Open Trades",
+      scenario:
+        "You manage a $100,000 account and want to hold 4 simultaneous swing positions, each risking 1% ($1,000).",
+      steps: [
+        "Total Portfolio Heat = 4 trades × 1% = 4% ($4,000 max loss if every stop triggers).",
+        "If all 4 positions are high-beta tech stocks (QQQ, NVDA, AMD, MSFT), a single Nasdaq gap down can hit all 4 stops at once (-4% in one morning).",
+        "Diversifying across uncorrelated sectors (or capping correlated heat at 2%) keeps single-event risk under control.",
+      ],
+      takeaway:
+        "Risk management is not just per-trade stops—it is controlling total correlated exposure.",
+    },
+    rules: [
+      {
+        heading: "1. Never Risk >1% on Any Single Setup",
+        summary:
+          "Use exact formula: Shares = (Equity × 0.01) ÷ |Entry − Stop|.",
+      },
+      {
+        heading: "2. Cap Total Portfolio Heat at 5%",
+        summary:
+          "Never have more than 5% of total account equity exposed across all active stop-losses combined.",
+      },
+      {
+        heading: "3. Install a Drawdown Circuit Breaker",
+        summary:
+          "If account equity falls 6%–8% from peak, automatically cut risk per trade from 1% to 0.5% until back in rhythm.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Using the same share count on a $20 volatile stock and a $200 low-volatility stock",
+        fix: "Size by dollar stop distance, not arbitrary share counts.",
+      },
+      {
+        mistake: "Stacking 3 leveraged positions in the same sector",
+        fix: "Recognize that correlated assets move as one trade during market panics.",
+      },
+      {
+        mistake: "Skipping stop-losses because 'I'll watch it on my screen'",
+        fix: "Flash spikes and distractions happen; rest an OCO stop order on the exchange.",
+      },
+    ],
+    tableTitle: "Account Survival Odds by Risk Per Trade (50% Win Rate, 1.5:1 R:R)",
+    tableHeaders: ["Risk Per Trade", "10-Loss Streak Impact", "Risk of >30% Drawdown"],
+    tableRows: [
+      ["0.5%", "-4.9% drawdown", "Near zero (<0.1%)"],
+      ["1.0%", "-9.6% drawdown", "Very low (<1%)"],
+      ["2.0%", "-18.3% drawdown", "Moderate (~8%)"],
+      ["5.0%", "-40.1% drawdown", "High (>45%)"],
+    ],
+    faqs: [
+      {
+        q: "What is the Kelly Criterion and should beginners use full Kelly?",
+        a: "The Kelly formula calculates the mathematically optimal bet size for maximum growth, but full Kelly produces gut-wrenching drawdowns. Most pros use quarter-Kelly or a flat 1% rule.",
+      },
+      {
+        q: "How can I audit my own risk management habits?",
+        a: "Our Trading Lab's Quantitative Scorecard automatically grades your Stop-Loss usage, Profit Factor, and Max Drawdown.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-build-passive-income",
+    title: "How to Build Passive Income With Real Capital Math",
+    subtitle: "How much capital it actually takes to generate $1,000 to $5,000/month — without hype.",
+    sourceTradition: "Cash-Flow Investing & Safe Withdrawal Arithmetic",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "True passive income is simply the cash-flow yield of accumulated capital; the asset comes first, the income follows.",
+    diagramType: "compounding",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Practice Capital Preservation",
+    deepAnalysis: [
+      "Social media treats 'passive income' as a magic loophole requiring zero capital. In reality, durable passive income comes from owning productive assets—Treasury bills, broad dividend/index portfolios, or rental equity—that distribute cash flow without your daily labor.",
+      "Understanding the exact math removes false expectations and reveals the real lever: increasing your savings rate today and compounding it in low-cost vehicles until your portfolio's sustainable 4%–5% annual distribution covers your living expenses.",
+    ],
+    workedExample: {
+      title: "Worked Example: Building $2,000/Month ($24,000/Year) in Passive Cash Flow",
+      scenario:
+        "You want $24,000/year in sustainable, inflation-adjusted cash flow using a conservative 4% withdrawal / dividend blend.",
+      steps: [
+        "Required Portfolio = $24,000 ÷ 0.04 = $600,000.",
+        "Saving $1,200/month at an 8.5% annual return reaches ~$600,000 in roughly 18 years (or ~14 years with a $50,000 head start).",
+        "At 4.5% Treasury/dividend yield, $600,000 generates $27,000/year—with principal intact.",
+      ],
+      takeaway:
+        "Focus on growing your principal base first; yield-chasing 12% traps before building capital only delays freedom.",
+    },
+    rules: [
+      {
+        heading: "1. Build Principal Before Chasing High Yield",
+        summary:
+          "A 10% yield on $5,000 is $41/month; focus on career income, savings rate, and compounding growth first.",
+      },
+      {
+        heading: "2. Anchor Sustainability at 4%–5% Real Yield",
+        summary:
+          "Assets paying >8%–10% often erode principal or carry severe default/dividend-cut risk.",
+      },
+      {
+        heading: "3. Reinvest Distributions Until You Need Them",
+        summary:
+          "Turning on DRIP (Dividend Reinvestment) accelerates compounding exponentially during your accumulation years.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying 'yield-trap' stocks paying 11% dividends while their share price falls 15%/year",
+        fix: "Evaluate Total Return (price appreciation + dividends), not dividend yield alone.",
+      },
+      {
+        mistake: "Falling for 'guaranteed 3% per month' trading bots or schemes",
+        fix: "If a return sounds too high to be true without risk, you are the yield.",
+      },
+      {
+        mistake: "Ignoring taxes on ordinary interest vs. qualified dividends",
+        fix: "Hold high-yield bonds/REITs inside tax-advantaged accounts (Roth IRA / 401k) when possible.",
+      },
+    ],
+    tableTitle: "Capital Required by Monthly Passive Income Goal (at 4.5% Sustainable Yield)",
+    tableHeaders: ["Monthly Income Goal", "Annual Income", "Capital Required (@ 4.5%)"],
+    tableRows: [
+      ["$500 / month", "$6,000 / year", "$133,333"],
+      ["$1,000 / month", "$12,000 / year", "$266,667"],
+      ["$2,500 / month", "$30,000 / year", "$666,667"],
+      ["$5,000 / month", "$60,000 / year", "$1,333,333"],
+    ],
+    faqs: [
+      {
+        q: "What is the safest passive income asset in the US right now?",
+        a: "Short-term US Treasury Bills (T-Bills) and FDIC-insured high-yield accounts carry the lowest principal risk, while broad equity index funds offer superior long-term inflation protection.",
+      },
+      {
+        q: "How can I calculate my exact timeline to $2,000/month?",
+        a: "Use our Compounding Engine and Retirement Planner in the Calculators tab to model your exact monthly contribution and 4% safe withdrawal.",
       },
     ],
   },

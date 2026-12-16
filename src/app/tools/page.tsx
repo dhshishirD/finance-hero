@@ -1,10 +1,13 @@
 import { CompoundingCalculator } from "@/components/CompoundingCalculator";
 import { PositionSizeCalculator } from "@/components/PositionSizeCalculator";
+import { RetirementPlanner } from "@/components/RetirementPlanner";
+import { RmdCalculator } from "@/components/RmdCalculator";
+import { DividendCalculator } from "@/components/DividendCalculator";
 
 export const metadata = {
-  title: "Financial Calculators — Finance Hero",
+  title: "Financial Calculators, RMD & Retirement Planner — Finance Hero",
   description:
-    "Model real inflation-adjusted compound interest and institutional position sizing with R-multiple targets.",
+    "Model inflation-adjusted compound interest, 401(k) & Roth IRA retirement income, IRS RMD withdrawals, dividend yield-on-cost, and position sizing.",
 };
 
 export default function ToolsPage() {
@@ -18,12 +21,16 @@ export default function ToolsPage() {
           See the math before you commit capital.
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slateInk">
-          Two foundational instruments: one for long-term compounding power,
-          one for short-term survival.
+          Five foundational instruments: compounding, 401(k)/Roth IRA retirement
+          planning, IRS Required Minimum Distributions, dividend cash flow, and
+          institutional position sizing.
         </p>
       </div>
 
       <CompoundingCalculator />
+      <RetirementPlanner />
+      <RmdCalculator />
+      <DividendCalculator />
       <PositionSizeCalculator />
     </div>
   );

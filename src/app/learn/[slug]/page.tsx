@@ -19,6 +19,11 @@ export function generateMetadata({
   return {
     title: `${entry.title} — Finance Hero`,
     description: `${entry.subtitle} ${entry.axiom}`,
+    openGraph: {
+      title: `${entry.title} — Finance Hero`,
+      description: entry.subtitle,
+      type: "article",
+    },
   };
 }
 
@@ -30,16 +35,30 @@ export default function CompendiumArticlePage({
   const entry = getCompendiumEntry(params.slug);
   if (!entry) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: entry.title,
-    description: entry.subtitle,
-    author: {
-      "@type": "Organization",
-      name: "Finance Hero",
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: entry.title,
+      description: entry.subtitle,
+      author: {
+        "@type": "Organization",
+        name: "Finance Hero",
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: entry.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    },
+  ];
 
   return (
     <article className="mx-auto max-w-4xl px-6 py-12 space-y-12">

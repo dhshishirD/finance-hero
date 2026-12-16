@@ -195,6 +195,38 @@ export const MARKET_REGIMES: MarketRegime[] = [
       { bars: 40, drift: 0.0008, vol: 0.015 },
     ]),
   },
+  {
+    id: "high-beta-boom-bust-2021",
+    symbol: "ARKK",
+    name: "2021 High-Beta Boom & Unwind",
+    era: "2020 – 2022",
+    summary:
+      "Speculative growth mania followed by a 70% multi-quarter drawdown.",
+    lessonFocus: "Taking partial profits into euphoria and never marrying high-beta stories.",
+    warmupCount: 90,
+    bars: generateRegimeBars(202102, 2020, 7, 78, [
+      { bars: 90, drift: 0.0045, vol: 0.021 },
+      { bars: 40, drift: 0.0062, vol: 0.026 },
+      { bars: 65, drift: -0.0062, vol: 0.030 },
+      { bars: 75, drift: -0.0048, vol: 0.027 },
+    ]),
+  },
+  {
+    id: "crypto-cycle-2021",
+    symbol: "IBIT",
+    name: "Digital Asset Volatility Cycle",
+    era: "High-Volatility Regime",
+    summary:
+      "Explosive momentum legs interrupted by 30%–45% mid-cycle shakeouts.",
+    lessonFocus: "Volatility-adjusted position sizing (0.5% risk) when daily ATR doubles.",
+    warmupCount: 90,
+    bars: generateRegimeBars(202401, 2023, 6, 32, [
+      { bars: 90, drift: 0.0032, vol: 0.026 },
+      { bars: 45, drift: 0.0078, vol: 0.034 },
+      { bars: 40, drift: -0.0055, vol: 0.032 },
+      { bars: 85, drift: 0.0046, vol: 0.028 },
+    ]),
+  },
 ];
 
 export function getRegimeById(id?: string | null): MarketRegime {
