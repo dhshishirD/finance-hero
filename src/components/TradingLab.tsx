@@ -31,6 +31,7 @@ import { computeLatestRSI } from "@/engine/indicators";
 import {
   auditTradingSession,
   computeMasteryProgress,
+  detectBehavioralBiases,
   diagnoseTrade,
 } from "@/engine/tradeCoach";
 import { Bar, EngineState, OrderSide, OrderType } from "@/engine/types";
@@ -272,6 +273,10 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const rsi14 = useMemo(() => computeLatestRSI(visibleBars, 14), [visibleBars]);
   const audit = useMemo(
     () => auditTradingSession(engineState, metrics),
+    [engineState, metrics]
+  );
+  const behavioralBiases = useMemo(
+    () => detectBehavioralBiases(engineState, metrics),
     [engineState, metrics]
   );
 
@@ -1253,6 +1258,36 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                     Session Equity Curve
                   </p>
                   <EquitySparkline points={engineState.equityHistory.map((e) => e.equity)} />
+                </div>
+              </div>
+
+              {/* Behavioral Finance Diagnostics */}
+              <div className="rounded-xl border border-hairline bg-paper p-5 space-y-3">
+                <p className="text-[11px] uppercase tracking-wider text-mutedInk">
+                  Behavioral Finance Diagnostics (Odean / Kahneman)
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {behavioralBiases.map((b, i) => (
+                    <div
+                      key={i}
+                      className={`rounded-lg border px-4 py-3 text-xs ${
+                        b.severity === "warning"
+                          ? "border-crimson/30 bg-crimson/5"
+                          : "border-forest/25 bg-forest/5"
+                      }`}
+                    >
+                      <p
+                        className={`font-semibold ${
+                          b.severity === "warning" ? "text-crimson" : "text-forest"
+                        }`}
+                      >
+                        {b.bias}
+                      </p>
+                      <p className="mt-1 text-slateInk leading-relaxed">
+                        {b.explanation}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
 

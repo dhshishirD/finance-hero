@@ -78,16 +78,16 @@
 - [ ] 60. Understanding Bond Duration & Why Bond Funds Drop When Rates Rise
 
 ## Pillar 7: US Homebuying, Mortgages & Real Estate Math
-- [ ] 61. Renting vs. Buying in the US: The 5% Rule & Unrecoverable Cost Math
+- [x] 61. Renting vs. Buying in the US (`/learn/rent-vs-buy-5-percent-rule` + `/tools/rent-vs-buy-calculator`)
 - [ ] 62. The Hidden Costs of Homeownership (Property Tax, HOA, Maintenance, PMI)
-- [ ] 63. How PMI Works and How to Remove It Early
-- [ ] 64. 15-Year vs. 30-Year Mortgage + Investing the Difference
+- [x] 63. How PMI Works and How to Remove It Early (`/learn/how-to-remove-pmi-early`)
+- [x] 64. 15-Year vs. 30-Year Mortgage + Investing the Difference (`/learn/15-year-vs-30-year-mortgage`)
 - [ ] 65. Buying Mortgage Points (Buydowns): Exact Break-Even Month Formula
 - [ ] 66. How Escrow Accounts Work—and Why Mortgage Payments Still Go Up
 - [ ] 67. FHA vs. Conventional Loans: Long-Term Cost Comparison
 - [ ] 68. House Hacking a Duplex/Fourplex Legally With an Owner-Occupied Loan
 - [ ] 69. How a 1031 Like-Kind Exchange Works (45-Day & 180-Day IRS Rules)
-- [ ] 70. Section 121 Home Sale Exclusion ($250k/$500k Tax-Free Gain)
+- [x] 70. Section 121 Home Sale Exclusion (`/learn/section-121-home-sale-exclusion`)
 
 ## Pillar 8: Freelancers, Side Hustles, LLCs & 1099 Strategy
 - [ ] 71. W-2 vs. 1099 Contractor: How Much More You Must Charge to Break Even

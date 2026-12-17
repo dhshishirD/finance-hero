@@ -364,6 +364,31 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "credit-card-minimum-payment-warning",
     relatedLearnLabel: "Read: Credit Card Minimum Payment Warning",
   },
+  {
+    slug: "rent-vs-buy-calculator",
+    title: "Rent vs. Buy 10-Year Net Worth Calculator",
+    metaTitle: "Rent vs. Buy Calculator (10-Year US Net Worth Math) — Finance Hero",
+    metaDescription:
+      "Compare buying a home (mortgage interest, property tax, maintenance, 9% round-trip closing/selling costs) vs. renting and investing the difference.",
+    eyebrow: "Real Estate Math",
+    headline: "Rent vs. Buy 10-Year Net Worth Calculator",
+    intro:
+      "Rent is not always 'throwing money away'—and buying is not always cheaper. Model true unrecoverable costs and opportunity cost over your horizon.",
+    formulaTitle: "The 5% Unrecoverable Cost Rule",
+    formulaText: "Annual Unrecoverable Cost of Owning ≈ Home Price × (Property Tax % + Maintenance % + Cost of Capital %)",
+    faqs: [
+      {
+        q: "Why do short holding periods (under 5 years) usually favor renting?",
+        a: "Transaction costs (~3% buyer closing + ~6% seller agent/closing fees = ~9% of home value) take several years of appreciation and principal paydown to recover.",
+      },
+      {
+        q: "What is the 5% Rule in Rent vs. Buy?",
+        a: "Multiply a home's price by 5% and divide by 12. If comparable rent is well below that monthly number, renting and investing the difference often builds more net worth.",
+      },
+    ],
+    relatedLearnSlug: "rent-vs-buy-5-percent-rule",
+    relatedLearnLabel: "Read: Renting vs. Buying & The 5% Rule",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {

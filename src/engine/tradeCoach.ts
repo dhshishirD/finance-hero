@@ -278,3 +278,75 @@ export function auditTradingSession(
     findings,
   };
 }
+
+export interface BehavioralBiasAlert {
+  bias: string;
+  severity: "warning" | "ok";
+  explanation: string;
+}
+
+/**
+ * Detects classic behavioral finance biases (Kahneman-Tversky / Odean)
+ * from the trader's closed trade sequence and order sizing.
+ */
+export function detectBehavioralBiases(
+  state: EngineState,
+  metrics: PerformanceMetrics
+): BehavioralBiasAlert[] {
+  const alerts: BehavioralBiasAlert[] = [];
+  const trades = state.trades; // newest-first
+
+  if (trades.length < 2) {
+    return [
+      {
+        bias: "Behavioral Telemetry Calibrating",
+        severity: "ok",
+        explanation:
+          "Close 2+ trades to run Disposition Effect and Revenge-Trading diagnostics.",
+      },
+    ];
+  }
+
+  // 1. Disposition Effect (Odean 1998): cutting winners smaller than average losses
+  if (metrics.avgLoss > 0 && metrics.avgWin > 0 && metrics.avgLoss > metrics.avgWin * 1.25) {
+    alerts.push({
+      bias: "Disposition Effect Detected",
+      severity: "warning",
+      explanation: `Your average loss ($${metrics.avgLoss.toFixed(
+        0
+      )}) is larger than your average win ($${metrics.avgWin.toFixed(
+        0
+      )}). You are cutting winners too early and letting losers run.`,
+    });
+  } else if (metrics.avgWin > 0) {
+    alerts.push({
+      bias: "Payoff Skew Healthy",
+      severity: "ok",
+      explanation:
+        "No Disposition Effect: your average winners are keeping pace with or exceeding your average losers.",
+    });
+  }
+
+  // 2. Revenge Trading / Tilt Sizing: increasing notional size >35% right after a loss
+  let revengeCount = 0;
+  for (let i = 0; i < trades.length - 1; i++) {
+    const newer = trades[i];
+    const prior = trades[i + 1];
+    if (
+      prior.realizedPnl < 0 &&
+      newer.entryPrice * newer.qty > prior.entryPrice * prior.qty * 1.35
+    ) {
+      revengeCount++;
+    }
+  }
+
+  if (revengeCount > 0) {
+    alerts.push({
+      bias: "Revenge / Tilt Sizing Alert",
+      severity: "warning",
+      explanation: `Detected ${revengeCount} instance(s) where position size jumped >35% immediately after a losing trade. Halve size after losses instead.`,
+    });
+  }
+
+  return alerts;
+}

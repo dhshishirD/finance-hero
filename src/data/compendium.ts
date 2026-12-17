@@ -3043,6 +3043,309 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "rent-vs-buy-5-percent-rule",
+    title: "Renting vs. Buying in the US: The 5% Rule & True Net Worth Math",
+    subtitle: "Why rent is not 'throwing money away'—and how to calculate unrecoverable housing costs.",
+    sourceTradition: "Ben Felix 5% Rule & Real Estate Opportunity Cost",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Both renting and owning have unrecoverable costs; the winning choice is whichever leaves you with higher net worth after opportunity cost.",
+    diagramType: "capital-ladder",
+    regimeId: "rate-tightening-2022",
+    regimeLabel: "Model Housing in Rent vs. Buy Tool",
+    deepAnalysis: [
+      "The oldest cliché in personal finance claims that paying rent is 'throwing money away' while a mortgage is 'forced savings.' In reality, homeowners pay three large unrecoverable expenses every month: mortgage interest, property taxes, and maintenance/repairs (plus ~9% round-trip closing and agent selling fees).",
+      "The 5% Rule gives you an instant sanity check: multiply a home's purchase price by 5% (roughly 1% property tax + 1% maintenance + ~3% cost of capital/interest) and divide by 12. If you can rent a comparable home for well below that monthly threshold—and diligently invest your down payment and monthly savings in index funds—renting frequently builds higher 10-year net worth.",
+    ],
+    workedExample: {
+      title: "Worked Example: $500,000 Home vs. $2,100/Month Comparable Rent",
+      scenario:
+        "You are choosing between buying a $500,000 home (20% down = $100k + $15k closing) at 6.5% APR vs. renting for $2,100/mo and investing the difference at 8%.",
+      steps: [
+        "5% Rule Break-Even Rent = ($500,000 × 0.05) ÷ 12 = $2,083/month unrecoverable ownership cost.",
+        "Actual buyer monthly outflow ($2,528 P&I + $500 property tax + $417 maintenance = $3,445/mo) exceeds rent ($2,100) by $1,345/month in Year 1.",
+        "Over a 5-year stay, 9% round-trip transaction fees ($45,000) typically keep renting ahead; over a 10+ year stay with rising rents, buying often catches up.",
+      ],
+      takeaway:
+        "Never buy a primary residence for less than a 5-to-7 year horizon unless local rent exceeds the 5% Rule by a wide margin.",
+    },
+    rules: [
+      {
+        heading: "1. Commit to at Least a 5–7 Year Horizon Before Buying",
+        summary:
+          "3% buyer closing + 6% seller commission consumes ~9% of home equity on short moves.",
+      },
+      {
+        heading: "2. Only Count Rent vs. Invest If You Actually Invest the Savings",
+        summary:
+          "Renting only wins financially if you automate the down payment and monthly savings into index ETFs.",
+      },
+      {
+        heading: "3. Budget 1%–1.5% of Home Value Annually for Repairs",
+        summary:
+          "Roofs, HVACs, and plumbing are lumpy—not $0—even in newly renovated homes.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Comparing only a monthly mortgage P&I payment against monthly rent",
+        fix: "Add property taxes, homeowners insurance, HOA, and 1% maintenance to compare true monthly cost.",
+      },
+      {
+        mistake: "Buying at the absolute top of lender pre-approval ('house poor')",
+        fix: "Keep total housing costs (PITI + HOA) ≤ 28%–30% of gross income.",
+      },
+      {
+        mistake: "Assuming home prices always rise 6%–8% per year everywhere",
+        fix: "Model conservative 3%–3.5% long-term appreciation in our Rent vs. Buy Calculator.",
+      },
+    ],
+    tableTitle: "Unrecoverable Costs: Renting vs. Owning",
+    tableHeaders: ["Cost Category", "Renter", "Homeowner"],
+    tableRows: [
+      ["Monthly Base", "100% Rent", "Mortgage Interest (front-loaded)"],
+      ["Taxes & Repairs", "$0", "Property Tax + 1% Maintenance + HOA"],
+      ["Transaction Friction", "Moving truck only", "~3% Buy + ~6% Sell Closing Costs"],
+    ],
+    faqs: [
+      {
+        q: "Does the 5% Rule change when mortgage rates are 7% vs. 3%?",
+        a: "Yes—at 7% mortgage rates, the true unrecoverable cost of owning sits closer to 6%–6.5% of home value per year.",
+      },
+      {
+        q: "Where can I run my exact numbers?",
+        a: "Use our interactive Rent vs. Buy 10-Year Net Worth Calculator under Calculators.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-remove-pmi-early",
+    title: "How PMI Works and How to Remove It Early",
+    subtitle: "Using the federal Homeowners Protection Act to cancel Private Mortgage Insurance years ahead of schedule.",
+    sourceTradition: "CFPB.gov Homeowners Protection Act (HPA)",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "Once your loan-to-value drops to 80%, you have the legal right to request PMI cancellation—don't wait for automatic 78% removal.",
+    diagramType: "margin",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Model Equity & Debt Paydown",
+    deepAnalysis: [
+      "Conventional mortgage borrowers who put less than 20% down pay Private Mortgage Insurance (PMI)—typically 0.4% to 1.2% of the original loan amount per year—which protects the LENDER, not you. On a $400,000 loan, 0.8% PMI costs $267/month ($3,200/year) with zero equity benefit.",
+      "Under the federal Homeowners Protection Act (HPA), conventional borrowers have two milestones: you may request PMI cancellation in writing once your principal balance reaches 80% of the original purchase price (LTV = 80%), or lenders must terminate it automatically at 78% LTV. If your home appreciated significantly, many servicers also allow early removal based on a new appraisal after 2 years.",
+    ],
+    workedExample: {
+      title: "Worked Example: Saving $4,800 by Requesting Cancellation at 80% LTV",
+      scenario:
+        "You bought a $400,000 home with 10% down ($360,000 loan) and pay $240/month in PMI.",
+      steps: [
+        "80% of original $400,000 value = $320,000 loan balance (requiring $40,000 principal paydown).",
+        "Instead of waiting ~5.5 years for automatic 78% termination ($312,000), paying extra principal or proving appreciation hits 80% LTV 20 months earlier.",
+        "20 months × $240/month PMI = $4,800 saved cash (minus a ~$500 appraisal if appreciation-based).",
+      ],
+      takeaway:
+        "Check your loan statement today—if your balance is near 80% of original value (or 75%–80% of current market value), email your servicer's PMI department.",
+    },
+    rules: [
+      {
+        heading: "1. Request Cancellation in Writing at 80% Original LTV",
+        summary:
+          "You must have a clean 12–24 month payment history and no second liens.",
+      },
+      {
+        heading: "2. Distinguish Conventional PMI From FHA MIP",
+        summary:
+          "FHA loans with <10% down carry Mortgage Insurance Premium (MIP) for the LIFE of the loan—requiring a conventional refinance to remove.",
+      },
+      {
+        heading: "3. Check Your Servicer's Appraisal Rule After Year 2",
+        summary:
+          "Fannie Mae/Freddie Mac rules often allow PMI removal at 75% current LTV (years 2–5) or 80% current LTV (after 5 years).",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Waiting silently for the lender to cancel PMI at 80%",
+        fix: "Automatic termination only triggers at 78%—you must proactively request cancellation at 80%.",
+      },
+      {
+        mistake: "Ordering an independent appraisal yourself before asking the servicer",
+        fix: "Lenders only accept an appraisal ordered through their approved AMC.",
+      },
+      {
+        mistake: "Assuming FHA mortgage insurance falls off at 20% equity",
+        fix: "Compare total FHA MIP cost vs. conventional 5% down before choosing your loan.",
+      },
+    ],
+    tableTitle: "PMI Removal Rules (Conventional Loans)",
+    tableHeaders: ["Milestone", "LTV Threshold", "How It Triggers"],
+    tableRows: [
+      ["Borrower Request (Original Value)", "80% LTV", "Written request + good payment history"],
+      ["Automatic Termination", "78% LTV", "Mandatory by federal law (HPA)"],
+      ["Appreciation-Based (Yr 2–5)", "75% Current Value", "Servicer-ordered appraisal (~$500)"],
+    ],
+    faqs: [
+      {
+        q: "Does removing PMI lower my interest rate?",
+        a: "No—your mortgage rate stays identical, but your total monthly payment drops immediately by the PMI amount.",
+      },
+      {
+        q: "Can I put 5% down and remove PMI in 2 years?",
+        a: "Yes, if principal paydown plus home price appreciation (or renovations) pushes equity to your servicer's threshold.",
+      },
+    ],
+  },
+  {
+    slug: "15-year-vs-30-year-mortgage",
+    title: "15-Year vs. 30-Year Mortgage + Investing the Difference",
+    subtitle: "Why locking a 30-year mortgage and investing the payment gap often beats a 15-year note.",
+    sourceTradition: "Amortization & Liquidity Arbitrage",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "You can always pay a 30-year mortgage on a 15-year schedule—but you can never turn a required 15-year payment down during a layoff.",
+    diagramType: "compounding",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Compare Compounding vs. Debt Paydown",
+    deepAnalysis: [
+      "A 15-year fixed mortgage typically carries a 0.50%–0.75% lower interest rate than a 30-year fixed mortgage and saves hundreds of thousands in lifetime interest. For buyers prioritizing being completely debt-free fast, a 15-year note looks unbeatable on paper.",
+      "However, there is a hidden tradeoff: liquidity and opportunity cost. The 15-year mortgage locks you into a mandatory ~40%–50% higher monthly payment for 180 months. Taking a 30-year mortgage keeps your required obligation low during emergencies while letting you invest the monthly cash-flow difference into diversified equities (or make voluntary extra principal payments whenever cash flow is strong).",
+    ],
+    workedExample: {
+      title: "Worked Example: $400,000 Loan — 15-Yr (5.75%) vs. 30-Yr (6.50%)",
+      scenario:
+        "Compare a $400,000 15-year note at 5.75% vs. a 30-year note at 6.50%, investing the $793/month difference at 8.5%.",
+      steps: [
+        "15-Year Monthly P&I = $3,322/mo (Total Interest = $197,900; paid off at Year 15).",
+        "30-Year Monthly P&I = $2,528/mo (Difference = $794/mo available to invest or save).",
+        "At Year 15, $794/month invested at 8.5% grows to ~$284,000—while remaining 30-year loan balance is ~$282,000, leaving you effectively able to pay off the house in cash OR keep compounding!",
+      ],
+      takeaway:
+        "Take the 30-year for flexibility and liquidity—unless the 15-year payment fits easily below 20% of gross income.",
+    },
+    rules: [
+      {
+        heading: "1. Value Mandatory Payment Flexibility",
+        summary:
+          "During a job loss or business downturn, a lower required 30-year payment dramatically lowers default risk.",
+      },
+      {
+        heading: "2. Max 401(k) Match, HSA & Roth IRA Before Extra Mortgage Principal",
+        summary:
+          "Tax-advantaged equity compounding usually beats paying down a 6% mortgage.",
+      },
+      {
+        heading: "3. Make Voluntary Principal-Only Payments When Desired",
+        summary:
+          "Confirm your US mortgage has zero prepayment penalty (standard on conventional/FHA loans).",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Spending the 30-year monthly difference on lifestyle instead of investing it",
+        fix: "Automate the monthly difference into your brokerage or 401(k) on payday.",
+      },
+      {
+        mistake: "Assuming home equity is liquid during an emergency",
+        fix: "You cannot sell a bedroom to buy groceries—cash and brokerage ETFs are liquid; home equity requires selling or borrowing.",
+      },
+      {
+        mistake: "Paying extra principal on a locked 2.75%–3.5% legacy mortgage",
+        fix: "Keep that cheap fixed debt and earn 4.5%+ in T-Bills or invest long-term.",
+      },
+    ],
+    tableTitle: "15-Year vs. 30-Year Mortgage ($400,000 Loan)",
+    tableHeaders: ["Dimension", "15-Year Fixed (5.75%)", "30-Year Fixed (6.50%)"],
+    tableRows: [
+      ["Monthly P&I", "$3,322", "$2,528"],
+      ["Total Interest (Full Term)", "~$197,900", "~$510,200"],
+      ["Required Obligation Risk", "High", "Low (optional extra paydown)"],
+    ],
+    faqs: [
+      {
+        q: "How fast does one extra mortgage payment per year pay off a 30-year loan?",
+        a: "Making 13 payments a year (or bi-weekly half-payments) typically shaves ~4 to 5 years off a 30-year mortgage.",
+      },
+      {
+        q: "Can I refinance from a 30-year to a 15-year later?",
+        a: "Yes, if rates drop enough to justify closing costs.",
+      },
+    ],
+  },
+  {
+    slug: "section-121-home-sale-exclusion",
+    title: "Section 121 Home Sale Exclusion: $250k / $500k Tax-Free Gain",
+    subtitle: "How the IRS 2-out-of-5-year residency rule lets US homeowners keep up to $500,000 in profit tax-free.",
+    sourceTradition: "IRS.gov Publication 523 · Selling Your Home",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "Owning and living in your primary home for 2 of the last 5 years lets you exclude up to $250,000 ($500,000 married) of capital gain legally.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Model Capital Preservation",
+    deepAnalysis: [
+      "Under Internal Revenue Code Section 121 (IRS Publication 523), profits on the sale of your primary residence receive one of the most generous tax breaks in US law. If you owned AND lived in the home as your main residence for at least 24 months out of the 5 years prior to the sale date, you can exclude up to $250,000 of capital gain (Single) or $500,000 (Married Filing Jointly) from federal capital gains tax.",
+      "Better yet, you can raise your home's cost basis by adding documented capital improvements (new roof, kitchen remodel, room addition—not routine repairs like painting) and subtracting agent commissions/closing costs when calculating your net gain.",
+    ],
+    workedExample: {
+      title: "Worked Example: Married Couple Selling a Home Bought for $350,000",
+      scenario:
+        "A married couple bought a house for $350,000, spent $50,000 on a documented roof/kitchen remodel, lived there 4 years, and sells for $850,000 ($51,000 selling costs).",
+      steps: [
+        "Amount Realized = $850,000 − $51,000 selling costs = $799,000.",
+        "Adjusted Cost Basis = $350,000 purchase + $50,000 improvements = $400,000.",
+        "Net Capital Gain = $799,000 − $400,000 = $399,000 — completely covered under the $500,000 Married exclusion ($0 federal tax owed).",
+      ],
+      takeaway:
+        "Keep a permanent folder of every major home-improvement receipt—every documented $10,000 in improvements shields $10,000 of future gain.",
+    },
+    rules: [
+      {
+        heading: "1. Verify Both the 2-Year Ownership AND 2-Year Residency Tests",
+        summary:
+          "The 24 months do not even have to be consecutive within the 5-year lookback window.",
+      },
+      {
+        heading: "2. Track Capital Improvements vs. Routine Maintenance",
+        summary:
+          "New HVAC, roof, or additions increase cost basis; lawn care or repainting does not.",
+      },
+      {
+        heading: "3. Watch Depreciation Recapture If You Ever Rented It Out",
+        summary:
+          "Section 121 does not exclude prior rental depreciation recapture—consult IRS Pub 523 if converting a rental.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Selling at Month 22 instead of waiting 2 months for Month 24",
+        fix: "Selling before 24 months can forfeit the full exclusion (unless you qualify for a partial job/health exception).",
+      },
+      {
+        mistake: "Throwing away remodeling invoices before selling",
+        fix: "Save contractor invoices and permits digitally—they directly lower taxable gain above $250k/$500k.",
+      },
+      {
+        mistake: "Thinking you must 'buy a more expensive house' to avoid tax (repealed in 1997)",
+        fix: "You do NOT need to reinvest proceeds into another home to claim Section 121.",
+      },
+    ],
+    tableTitle: "Section 121 Exclusion Limits (Primary Source: IRS.gov Pub 523)",
+    tableHeaders: ["Filing Status", "Tax-Free Gain Cap", "Use Frequency"],
+    tableRows: [
+      ["Single", "Up to $250,000", "Once every 2 years"],
+      ["Married Filing Jointly", "Up to $500,000", "Once every 2 years"],
+    ],
+    faqs: [
+      {
+        q: "Can I use Section 121 more than once in my life?",
+        a: "Yes—you can use it repeatedly as long as you haven't claimed it on another home sale within the prior 2 years.",
+      },
+      {
+        q: "What if I move for a new job before 2 years?",
+        a: "IRS Publication 523 allows a prorated partial exclusion for qualifying work relocations, health events, or unforeseen circumstances.",
+      },
+    ],
+  },
 ];
 
 export interface AcademyStage {
@@ -3099,6 +3402,10 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "how-to-read-brokerage-1099-b": 3,
   "how-capital-gains-tax-works": 3,
   "irs-30-day-wash-sale-rule": 3,
+  "rent-vs-buy-5-percent-rule": 3,
+  "how-to-remove-pmi-early": 3,
+  "15-year-vs-30-year-mortgage": 3,
+  "section-121-home-sale-exclusion": 3,
   "how-to-invest-in-stocks": 3,
   "how-to-invest-in-sp500": 3,
   "margin-of-safety": 3,

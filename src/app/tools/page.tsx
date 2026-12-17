@@ -14,6 +14,7 @@ import { TaxBracketCalculator } from "@/components/TaxBracketCalculator";
 import { SequenceRiskCalculator } from "@/components/SequenceRiskCalculator";
 import { KellyCalculator } from "@/components/KellyCalculator";
 import { DebtAvalancheCalculator } from "@/components/DebtAvalancheCalculator";
+import { RentVsBuyCalculator } from "@/components/RentVsBuyCalculator";
 
 export const metadata = {
   title: "Financial Calculators, RMD & Retirement Planner — Finance Hero",
@@ -59,6 +60,7 @@ export default function ToolsPage() {
       <RothVsTraditionalCalculator />
       <DebtVsInvestCalculator />
       <DebtAvalancheCalculator />
+      <RentVsBuyCalculator />
       <FeeKillerCalculator />
       <SequenceRiskCalculator />
       <KellyCalculator />
