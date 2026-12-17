@@ -2738,6 +2738,311 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "fica-taxes-explained",
+    title: "FICA Taxes Explained: 7.65% W-2 vs. 15.3% Self-Employed",
+    subtitle: "Why Social Security and Medicare taxes start at dollar one—with no standard deduction.",
+    sourceTradition: "IRS.gov Topic No. 751 & SSA.gov Payroll Rules",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Unlike federal income tax, FICA payroll taxes have no standard deduction and apply from your very first dollar of earned income.",
+    diagramType: "w2-anatomy",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Model FICA in Paycheck Estimator",
+    deepAnalysis: [
+      "Every US worker sees FICA (Federal Insurance Contributions Act) deducted from every paycheck: 6.2% for Social Security (up to the annual wage cap) plus 1.45% for Medicare (on all earned wages, plus an extra 0.9% Additional Medicare Tax above $200,000 Single / $250,000 Married). Your W-2 employer pays a matching 7.65% behind the scenes.",
+      "When you work as a 1099 freelancer or sole proprietor, you act as both employer and employee—meaning you owe the combined 15.3% Self-Employment (SE) tax on 92.35% of your net business profit. The IRS softens this slightly by letting you deduct half of your SE tax as an above-the-line adjustment on Schedule 1.",
+    ],
+    workedExample: {
+      title: "Worked Example: $70,000 W-2 Employee vs. $70,000 Net 1099 Contractor",
+      scenario:
+        "Compare payroll/SE taxes alone on $70,000 of W-2 salary vs. $70,000 of net Schedule C freelance profit.",
+      steps: [
+        "W-2 Employee: Pays 7.65% × $70,000 = $5,355 FICA (employer pays the other $5,355).",
+        "1099 Contractor: SE taxable base = $70,000 × 92.35% = $64,645. Combined 15.3% SE tax = $9,891.",
+        "The 1099 contractor deducts half ($4,945) from federal AGI—saving ~$1,088 in 22% income tax, leaving a ~$3,448 net payroll-tax disadvantage that 1099 rates must price in.",
+      ],
+      takeaway:
+        "Never quote a 1099 hourly rate equal to a W-2 salary—build at least 15%–25% extra into 1099 rates for SE tax and benefits.",
+    },
+    rules: [
+      {
+        heading: "1. Use Payroll HSA Deductions to Save 7.65% FICA",
+        summary:
+          "HSA contributions through employer Section 125 payroll avoid both federal income tax AND FICA.",
+      },
+      {
+        heading: "2. Remember Investment Income Is Exempt From FICA",
+        summary:
+          "Dividends, capital gains, and rental income do not trigger Social Security or Medicare payroll taxes.",
+      },
+      {
+        heading: "3. Track the Social Security Wage Cap Across Two Jobs",
+        summary:
+          "If you switch W-2 jobs mid-year and combined wages exceed the SS cap, claim the excess SS withholding credit on Schedule 3.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Thinking 401(k) contributions reduce Social Security and Medicare taxes",
+        fix: "Traditional 401(k)s reduce Box 1 federal income tax only—not Boxes 3 & 5 FICA.",
+      },
+      {
+        mistake: "Forgetting quarterly 1040-ES payments for 15.3% SE tax",
+        fix: "Even if your income tax is $0 after deductions, you still owe 15.3% SE tax on $400+ of net 1099 profit.",
+      },
+      {
+        mistake: "Ignoring Additional 0.9% Medicare Tax when two spouses combine above $250k",
+        fix: "Each employer withholds 0.9% only above $200k individually—adjust W-4 Step 4(c) if joint income crosses $250k.",
+      },
+    ],
+    tableTitle: "FICA vs. SECA Rates (Primary Source: IRS.gov / SSA.gov)",
+    tableHeaders: ["Worker Type", "Social Security", "Medicare", "Combined Rate"],
+    tableRows: [
+      ["W-2 Employee", "6.2% (up to annual cap)", "1.45% (all wages)", "7.65% (+employer 7.65%)"],
+      ["1099 Self-Employed", "12.4% (on 92.35% net)", "2.90% (on 92.35% net)", "15.30% (50% deductible)"],
+      ["High Earner Surtax", "N/A above cap", "+0.9% above $200k/$250k", "2.35% Medicare marginal"],
+    ],
+    faqs: [
+      {
+        q: "Do retirees still pay FICA tax on 401(k) or IRA withdrawals?",
+        a: "No—FICA applies only to active earned wages and self-employment income, never to retirement distributions or Social Security benefits.",
+      },
+      {
+        q: "Why does 1099 SE tax multiply net profit by 92.35%?",
+        a: "It mirrors the W-2 rule where employees aren't taxed on the employer's 7.65% half of FICA (1 − 0.0765 = 0.9235).",
+      },
+    ],
+  },
+  {
+    slug: "standard-deduction-vs-itemizing",
+    title: "Standard Deduction vs. Itemizing: Exact US Math",
+    subtitle: "Why ~90% of US households take the Standard Deduction—and when Schedule A actually wins.",
+    sourceTradition: "IRS.gov Schedule A & Publication 17",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "You only itemize on Schedule A when your qualifying deductions exceed your filing status's Standard Deduction.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Test Standard Deduction in Tax Tool",
+    deepAnalysis: [
+      "Every US filer chooses the larger of two tax reducers: the flat Standard Deduction ($15,750 Single / $31,500 Married Filing Jointly for 2026-era baselines) or the sum of itemized deductions on Schedule A. Because the Standard Deduction nearly doubled under modern tax law—and state/local tax (SALT) deductions were capped—roughly 9 out of 10 Americans come out ahead taking the Standard Deduction.",
+      "Itemizing only wins when the sum of your mortgage interest, charitable gifts, SALT (subject to IRS cap), and qualifying medical expenses above 7.5% of AGI beats your Standard Deduction threshold.",
+    ],
+    workedExample: {
+      title: "Worked Example: Married Homeowners With $18,000 Mortgage Interest",
+      scenario:
+        "A married couple filing jointly pays $18,000 in mortgage interest, $12,000 in state/property taxes (capped at $10,000 SALT), and $2,000 to charity.",
+      steps: [
+        "Total Itemized Deductions (Schedule A) = $18,000 + $10,000 (SALT cap) + $2,000 = $30,000.",
+        "Married Standard Deduction = $31,500.",
+        "Taking the Standard Deduction beats itemizing by $1,500—saving ~$330 extra in the 22% bracket with zero receipt tracking.",
+      ],
+      takeaway:
+        "Don't buy a house 'for the mortgage tax deduction' without running Schedule A vs. the Standard Deduction first.",
+    },
+    rules: [
+      {
+        heading: "1. Compare Total Schedule A Against Your Standard Deduction",
+        summary:
+          "Only the excess above the Standard Deduction saves incremental tax.",
+      },
+      {
+        heading: "2. Use 'Charitable Bunching' With a Donor-Advised Fund",
+        summary:
+          "Combine 3 years of charitable giving into 1 tax year to cross the itemizing threshold, then take the Standard Deduction the next 2 years.",
+      },
+      {
+        heading: "3. Keep 401(k), HSA & Student Loan Interest Separate",
+        summary:
+          "Above-the-line adjustments work IN ADDITION to the Standard Deduction.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Thinking a $10,000 mortgage interest bill saves $10,000 in taxes",
+        fix: "First, deductions reduce taxable income (not tax dollar-for-dollar); second, it only helps above the Standard Deduction.",
+      },
+      {
+        mistake: "Forgetting that 1099 business expenses go on Schedule C, not Schedule A",
+        fix: "Self-employed filers deduct business expenses on Schedule C AND still claim the full Standard Deduction.",
+      },
+      {
+        mistake: "Ignoring state-level itemizing rules",
+        fix: "Some states (like California or New York) have much lower state standard deductions where itemizing state-only still saves money.",
+      },
+    ],
+    tableTitle: "Standard Deduction vs. Schedule A Comparison",
+    tableHeaders: ["Item", "Standard Deduction", "Itemized (Schedule A)"],
+    tableRows: [
+      ["Documentation Needed", "None", "Receipts, 1098, charity letters"],
+      ["SALT (State & Property Tax)", "Included flat", "Capped under federal Schedule A"],
+      ["Above-the-Line (401k / HSA)", "Still allowed", "Still allowed"],
+    ],
+    faqs: [
+      {
+        q: "Can I take the Standard Deduction AND contribute to an IRA or HSA?",
+        a: "Yes—IRA, HSA, and 401(k) deductions are completely separate from the Standard Deduction.",
+      },
+      {
+        q: "Do seniors 65+ get a higher Standard Deduction?",
+        a: "Yes—the IRS grants an additional standard deduction amount for filers age 65 or older or blind.",
+      },
+    ],
+  },
+  {
+    slug: "backdoor-roth-ira-pro-rata-rule",
+    title: "Backdoor Roth IRA Step-by-Step (and the Pro-Rata Trap)",
+    subtitle: "How high earners legally fund a Roth IRA above IRS income limits—without Form 8606 surprises.",
+    sourceTradition: "IRS.gov Form 8606 & Roth Conversion Rules",
+    readTime: "7 min · visual + worked math",
+    axiom:
+      "The Backdoor Roth works cleanly only when your combined Traditional, SEP, and SIMPLE IRA balances are $0 on December 31.",
+    diagramType: "capital-ladder",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Model Long-Term Roth Compounding",
+    deepAnalysis: [
+      "Direct Roth IRA contributions phase out for high-income US earners. However, Congress removed the income cap on Roth conversions in 2010, creating the legal 'Backdoor Roth IRA': (1) contribute after-tax (nondeductible) dollars to a Traditional IRA, then (2) convert that Traditional IRA balance to a Roth IRA, and (3) report the steps on IRS Form 8606.",
+      "The #1 trap is the IRS Pro-Rata Rule. The IRS treats ALL of your non-Roth IRAs (Traditional, Rollover, SEP, and SIMPLE IRAs) as one giant combined bucket on December 31 of the conversion year. If you hold $93,000 in an old pre-tax Rollover IRA and convert $7,000 of new after-tax money, 93% of your conversion is taxed as ordinary income.",
+    ],
+    workedExample: {
+      title: "Worked Example: Clean Backdoor ($0 Pre-Tax IRA) vs. Pro-Rata Trap ($93,000 Rollover IRA)",
+      scenario:
+        "A high earner contributes $7,000 nondeductible to a Traditional IRA and converts $7,000 to Roth.",
+      steps: [
+        "Scenario A ($0 pre-tax IRA balance on Dec 31): 100% of the $7,000 conversion is tax-free basis recovery ($0 tax owed).",
+        "Scenario B ($93,000 Rollover IRA sits at another broker on Dec 31): Total IRA pool = $100,000 ($7,000 after-tax = 7%).",
+        "Under Form 8606 Pro-Rata math, only 7% ($490) is tax-free—and 93% ($6,510) is taxed as ordinary income right away.",
+      ],
+      takeaway:
+        "Before doing a Backdoor Roth, roll any pre-tax Traditional/Rollover IRA balances into your current employer's 401(k) so your Dec 31 pre-tax IRA balance is $0.",
+    },
+    rules: [
+      {
+        heading: "1. Zero Out Pre-Tax IRAs Before December 31",
+        summary:
+          "401(k) and 403(b) balances do NOT count toward the IRA Pro-Rata Rule—rolling old IRAs into a 401(k) clears the path.",
+      },
+      {
+        heading: "2. Convert Shortly After Contributing",
+        summary:
+          "Leave the contribution in a money market fund for 1–3 days until settled, then convert so minimal taxable earnings accrue.",
+      },
+      {
+        heading: "3. File IRS Form 8606 Every Year You Do It",
+        summary:
+          "Form 8606 proves to the IRS that your contribution was already taxed so you aren't double-taxed.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Forgetting a $40,000 SEP IRA or old Rollover IRA exists at another brokerage",
+        fix: "Check every IRA in your name (spouse's IRAs are separate and do NOT trigger your Pro-Rata).",
+      },
+      {
+        mistake: "Leaving $50 of earned interest behind in the Traditional IRA after converting",
+        fix: "Convert the full balance including pennies of interest; small residual gains are negligible to pay tax on.",
+      },
+      {
+        mistake: "Accidentally clicking 'Withhold Taxes' during the Roth conversion",
+        fix: "Select 0% tax withholding when converting—otherwise withheld dollars count as an early withdrawal penalty.",
+      },
+    ],
+    tableTitle: "Backdoor Roth IRA Checklist (IRS Form 8606)",
+    tableHeaders: ["Step", "Action", "Critical Check"],
+    tableRows: [
+      ["1", "Clear pre-tax Traditional/SEP/SIMPLE IRAs", "Balance = $0 on Dec 31"],
+      ["2", "Contribute nondeductible to Traditional IRA", "Stay within annual IRA cap"],
+      ["3", "Convert full balance to Roth IRA", "Select 0% tax withholding"],
+      ["4", "File Form 8606 with Form 1040", "Records after-tax basis"],
+    ],
+    faqs: [
+      {
+        q: "Does my spouse's Traditional IRA trigger the Pro-Rata Rule on my Backdoor Roth?",
+        a: "No—the 'I' in IRA stands for Individual; only IRAs in your own SSN count toward your Pro-Rata calculation.",
+      },
+      {
+        q: "Is there a waiting period between contributing and converting?",
+        a: "There is no statutory waiting period—most investors wait 1–5 business days only for the deposit to settle at the brokerage.",
+      },
+    ],
+  },
+  {
+    slug: "hsa-stealth-retirement-account",
+    title: "Using an HSA as a Stealth Retirement Account (Shoebox Strategy)",
+    subtitle: "How the US Health Savings Account delivers a triple tax advantage nobody else matches.",
+    sourceTradition: "IRS.gov Publication 969 · Health Savings Accounts",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "An HSA is the only US account that is tax-deductible going in, tax-free while compounding, and tax-free coming out for medical costs.",
+    diagramType: "compounding",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Model Triple-Tax Compounding",
+    deepAnalysis: [
+      "If you are enrolled in an eligible High-Deductible Health Plan (HDHP), the Health Savings Account (HSA) beats both a 401(k) and a Roth IRA in pure tax math. Payroll HSA contributions skip federal income tax, state income tax (in 48 states), AND 7.65% FICA payroll tax. Inside the account, investments grow tax-free; withdrawals for qualified medical expenses are 100% tax-free.",
+      "The 'Shoebox Strategy' takes this one step further: instead of swiping your HSA debit card for a $200 doctor visit today, pay out-of-pocket from checking, scan the EOB/receipt into cloud storage, and leave your HSA invested in a low-cost S&P 500 ETF for 20 years. Under current IRS rules, there is no deadline to reimburse yourself—allowing decades of tax-free compounding before pulling the cash out tax-free.",
+    ],
+    workedExample: {
+      title: "Worked Example: Investing $4,000/Year in an HSA for 25 Years at 8%",
+      scenario:
+        "An earner contributes $4,000/year via payroll (saving 22% federal + 7.65% FICA + 5% state = 34.65% upfront tax) and invests it rather than spending it.",
+      steps: [
+        "Upfront tax savings = $1,386/year ($34,650 saved over 25 years).",
+        "Invested balance at 8% over 25 years grows to ~$292,424 (100% tax-free for medical or saved receipts).",
+        "Even after age 65, if you somehow lack medical receipts, non-medical HSA withdrawals act just like a Traditional IRA (no penalty, ordinary income tax only).",
+      ],
+      takeaway:
+        "Move idle HSA cash above your bank minimum into low-cost index ETFs—don't leave $20,000 sitting in a 0.10% HSA checking account.",
+    },
+    rules: [
+      {
+        heading: "1. Invest Your HSA Balance in Low-Cost Index Funds",
+        summary:
+          "Transfer or invest inside a zero-fee HSA custodian (e.g., Fidelity HSA) if your employer HSA charges high monthly fees.",
+      },
+      {
+        heading: "2. Contribute via Payroll for the Extra 7.65% FICA Break",
+        summary:
+          "Direct bank transfers still save income tax, but payroll Section 125 deductions save FICA too.",
+      },
+      {
+        heading: "3. Archive Every Final EOB & Receipt Digitally",
+        summary:
+          "Store PDFs by year so any future tax-free reimbursement is 100% audit-ready.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Thinking an HSA is 'use it or lose it' like an FSA",
+        fix: "HSA dollars roll over forever, stay yours if you leave your job, and compound for life.",
+      },
+      {
+        mistake: "Reimbursing a receipt you already paid with HSA funds or deducted on Schedule A",
+        fix: "Never double-dip: track reimbursed vs. unreimbursed receipts cleanly in a spreadsheet.",
+      },
+      {
+        mistake: "Living in California or New Jersey and forgetting state HSA rules",
+        fix: "CA and NJ do not recognize federal HSA tax breaks at the state level—track cost basis for state returns.",
+      },
+    ],
+    tableTitle: "Tax Shield Comparison: HSA vs. 401(k) vs. Roth IRA",
+    tableHeaders: ["Account", "Tax Break In", "Tax-Free Growth", "Tax-Free Out"],
+    tableRows: [
+      ["HSA (Medical / Receipts)", "Yes (+FICA via payroll)", "Yes", "Yes (100% tax-free)"],
+      ["Traditional 401(k) / IRA", "Yes (Income tax only)", "Yes", "No (taxed at withdrawal)"],
+      ["Roth IRA / 401(k)", "No (After-tax)", "Yes", "Yes (100% tax-free)"],
+    ],
+    faqs: [
+      {
+        q: "Can I keep using my HSA if I switch off an HDHP health plan later?",
+        a: "You cannot make new contributions once off an HDHP, but existing funds stay invested and spendable tax-free forever.",
+      },
+      {
+        q: "What happens to an HSA after age 65?",
+        a: "The 20% non-medical penalty disappears at 65; medical/Medicare Part B & D withdrawals stay 100% tax-free, and non-medical withdrawals are taxed like a Traditional IRA.",
+      },
+    ],
+  },
 ];
 
 export interface AcademyStage {
@@ -2780,6 +3085,10 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "form-1099-nec-vs-1099-k": 2,
   "how-to-read-401k-fee-disclosure": 2,
   "marginal-vs-effective-tax-rate": 2,
+  "fica-taxes-explained": 2,
+  "standard-deduction-vs-itemizing": 2,
+  "backdoor-roth-ira-pro-rata-rule": 2,
+  "hsa-stealth-retirement-account": 2,
   "hysa-vs-money-market-cd-tbills": 2,
   "us-dollar-waterfall": 2,
   "treasury-bills-state-tax-edge": 2,

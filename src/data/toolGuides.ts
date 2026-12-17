@@ -339,6 +339,31 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "risk-management-in-trading",
     relatedLearnLabel: "Read: Risk Management Playbook",
   },
+  {
+    slug: "debt-avalanche-calculator",
+    title: "Debt Avalanche vs. Debt Snowball Calculator",
+    metaTitle: "Debt Avalanche vs. Debt Snowball Calculator — Finance Hero",
+    metaDescription:
+      "Compare exact months to debt-free and total interest paid under Debt Avalanche (highest APR first) vs. Debt Snowball (smallest balance first).",
+    eyebrow: "Debt Elimination Tool",
+    headline: "Debt Avalanche vs. Debt Snowball Calculator",
+    intro:
+      "Avalanche minimizes total interest paid mathematically; Snowball scores quick psychological wins. Compare both on your exact balances.",
+    formulaTitle: "Avalanche Priority Rule",
+    formulaText: "Pay minimums on all debts → Direct 100% of extra cash to highest APR",
+    faqs: [
+      {
+        q: "Which saves more money: Debt Avalanche or Debt Snowball?",
+        a: "Debt Avalanche always equals or beats Snowball in total interest saved because it eliminates your highest-APR debt first.",
+      },
+      {
+        q: "When is Debt Snowball useful?",
+        a: "If you have several small balances under $1,000, clearing one quickly frees up monthly cash flow and builds momentum.",
+      },
+    ],
+    relatedLearnSlug: "credit-card-minimum-payment-warning",
+    relatedLearnLabel: "Read: Credit Card Minimum Payment Warning",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {

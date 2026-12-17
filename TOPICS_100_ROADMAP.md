@@ -20,8 +20,8 @@
 ## Pillar 2: Paycheck, Tax Brackets & Legal Tax Math
 - [x] 11. Marginal vs. Effective Tax Rate (`/learn/marginal-vs-effective-tax-rate` + `/tools/tax-bracket-calculator`)
 - [ ] 12. How Pre-Tax 401(k) and HSA Contributions Actually Lower Your Federal Tax Bill
-- [ ] 13. FICA Taxes Explained: Why You Pay 7.65% (or 15.3% Self-Employed) From Dollar One
-- [ ] 14. Standard Deduction vs. Itemizing: Exact Math for Single & Married US Filers
+- [x] 13. FICA Taxes Explained (`/learn/fica-taxes-explained`)
+- [x] 14. Standard Deduction vs. Itemizing (`/learn/standard-deduction-vs-itemizing`)
 - [x] 15. How Capital Gains Tax Works (`/learn/how-capital-gains-tax-works`)
 - [x] 16. The IRS 30-Day Wash-Sale Rule (`/learn/irs-30-day-wash-sale-rule`)
 - [ ] 17. Tax-Loss Harvesting Step-by-Step Without Violating IRS Rules
@@ -45,7 +45,7 @@
 - [ ] 31. FICO 8 vs. FICO 10T vs. VantageScore: Which Score Lenders Actually Pull
 - [ ] 32. Credit Utilization Myths: Why Paying Before Statement Closing Boosts FICO
 - [ ] 33. Why Closing Your Oldest Credit Card Hurts Your Credit
-- [x] 34. Pay Debt vs. Invest Math (`/tools/debt-vs-invest-calculator`)
+- [x] 34. Debt Avalanche vs. Snowball & Pay vs. Invest (`/tools/debt-avalanche-calculator` + `/tools/debt-vs-invest-calculator`)
 - [ ] 35. The 84-Month Auto Loan Trap: Total Interest + Negative Equity Math
 - [ ] 36. Leasing vs. Buying a Car & Driving It 10 Years: 10-Year US Net Worth Math
 - [ ] 37. Buy Now, Pay Later (BNPL) Hidden Risks on Mortgage & Credit Applications
@@ -57,9 +57,9 @@
 - [x] 41. The Exact US Financial Order of Operations (`/learn/us-dollar-waterfall`)
 - [ ] 42. 401(k) Vesting Schedules Explained: What You Lose If You Quit Too Early
 - [x] 43. Roth vs. Traditional IRA Break-Even Math (`/tools/roth-vs-traditional-ira-calculator`)
-- [ ] 44. How to Do a Backdoor Roth IRA Step-by-Step (and Avoid the Pro-Rata Rule)
+- [x] 44. How to Do a Backdoor Roth IRA & Pro-Rata Rule (`/learn/backdoor-roth-ira-pro-rata-rule`)
 - [ ] 45. What Is a Mega Backdoor Roth 401(k) and Which Employers Allow It?
-- [ ] 46. Using an HSA as a Stealth Retirement Account (Shoebox Receipt Strategy)
+- [x] 46. Using an HSA as a Stealth Retirement Account (`/learn/hsa-stealth-retirement-account`)
 - [ ] 47. How to Roll Over an Old 401(k) Without Triggering Taxes or Penalties
 - [ ] 48. Roth IRA 5-Year Rules Explained: Contributions vs. Conversions vs. Earnings
 - [ ] 49. Spousal IRA Rules: How a Stay-at-Home Partner Can Legally Fund a Roth IRA
