@@ -3727,6 +3727,311 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "rsus-explained-22-percent-withholding-trap",
+    title: "RSUs Explained: The 22% Supplemental Withholding Trap",
+    subtitle: "Why vested Restricted Stock Units trigger surprise April tax bills—and the 'Sell-to-Diversify' rule.",
+    sourceTradition: "IRS.gov Publication 15 · Supplemental Wages",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "At vest, RSUs are taxed as ordinary W-2 cash—so ask yourself: if someone handed you $60,000 cash today, would you buy 100% of your employer's stock?",
+    diagramType: "w2-anatomy",
+    regimeId: "momentum-breakout-2023",
+    regimeLabel: "Model RSU Gap in RSU Tax Estimator",
+    deepAnalysis: [
+      "Restricted Stock Units (RSUs) are taxed as ordinary W-2 income on the exact day they vest—based on the market value of the shares delivered. Most employers sell a portion of shares automatically ('sell-to-cover') to satisfy tax withholding. The trap is that IRS Publication 15 allows employers to withhold a flat 22% federal rate on supplemental wages under $1,000,000.",
+      "If your combined household income puts you in the 32% or 35% federal bracket, a 22% withholding leaves a 10%–13% federal tax shortfall due next April. Meanwhile, holding vested company stock concentrates both your paycheck and your net worth in the exact same company.",
+    ],
+    workedExample: {
+      title: "Worked Example: $60,000 RSU Vest in the 32% Federal + 9.3% State Bracket",
+      scenario:
+        "You vest $60,000 in RSUs (under $1M supplemental cap) while your marginal federal rate is 32% and state rate is 9.3%.",
+      steps: [
+        "Employer sell-to-cover withholds only 22% federal ($13,200) + state + Medicare/FICA.",
+        "Actual federal tax owed on $60,000 at 32% = $19,200 → leaving a -$6,000 April federal shortfall.",
+        "Selling vested shares immediately at vest (for ~$0 capital gain), setting aside $6,000 in T-Bills for April, and investing the rest in a broad index ETF eliminates both tax shock and single-stock risk.",
+      ],
+      takeaway:
+        "Treat every RSU vest like a cash bonus: cover the 22%→32%+ tax gap immediately and diversify.",
+    },
+    rules: [
+      {
+        heading: "1. Calculate Your Marginal Shortfall on Every Vest Date",
+        summary:
+          "Use our RSU 22% Withholding Gap Estimator to set aside the difference or raise W-4 Step 4(c).",
+      },
+      {
+        heading: "2. Remember RSUs Reset Cost Basis at Vest",
+        summary:
+          "Selling on vest day triggers ~$0 extra capital gain—holding past vest exposes you to wash sales or downside loss.",
+      },
+      {
+        heading: "3. Watch Form 1099-B Cost Basis Reporting",
+        summary:
+          "Verify Box 1e on Form 1099-B includes the vest-date value already taxed on your W-2 so you aren't double-taxed.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Assuming 'sell-to-cover' paid 100% of your RSU tax bill",
+        fix: "Flat 22% withholding is almost always short if your marginal bracket is 24%–37%.",
+      },
+      {
+        mistake: "Holding 100% of vested RSUs for '1 year for lower taxes'",
+        fix: "You ALREADY paid ordinary income tax at vest—waiting 1 year only affects gains/losses AFTER vest.",
+      },
+      {
+        mistake: "Paying double tax on Form 1099-B when Box 1e reports $0 basis",
+        fix: "Adjust cost basis on Form 8949 using your broker's Supplemental Stock Plan statement.",
+      },
+    ],
+    tableTitle: "RSU Federal Withholding vs. Actual Bracket",
+    tableHeaders: ["Your Marginal Bracket", "Employer Withholds", "April Shortfall per $50k Vest"],
+    tableRows: [
+      ["22%", "22%", "$0"],
+      ["24%", "22%", "$1,000 owed"],
+      ["32%", "22%", "$5,000 owed"],
+      ["35%", "22%", "$6,500 owed"],
+    ],
+    faqs: [
+      {
+        q: "Can I ask my employer to withhold more than 22% on RSUs?",
+        a: "Some tech employers allow raising supplemental withholding to 32%–37% in your equity portal; otherwise adjust Form W-4 Step 4(c) or pay 1040-ES.",
+      },
+      {
+        q: "Do unvested RSUs trigger any tax?",
+        a: "No—RSUs are only taxed when they vest and settle.",
+      },
+    ],
+  },
+  {
+    slug: "isos-and-amt-tax-trap",
+    title: "ISOs (Incentive Stock Options) & The AMT Tax Trap",
+    subtitle: "How exercising startup ISOs without a plan can trigger a massive Alternative Minimum Tax bill on paper gains.",
+    sourceTradition: "IRS.gov Form 6251 & Section 422 Rules",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Exercising ISOs creates zero regular tax—but the bargain element counts as income under the Alternative Minimum Tax (AMT).",
+    diagramType: "options-payoff",
+    regimeId: "tech-bubble-2000",
+    regimeLabel: "Study Boom-Bust Concentration Risk",
+    deepAnalysis: [
+      "Incentive Stock Options (ISOs) allow startup and public-company employees to buy shares at a locked strike price. If you hold the shares > 2 years from grant AND > 1 year from exercise (a Qualifying Disposition), the entire gain above your strike price is taxed at favorable long-term capital gains rates.",
+      "The catch is the Alternative Minimum Tax (Form 6251). When you exercise ISOs and hold the shares past December 31, the 'bargain element' (Fair Market Value minus Strike Price) is added to your AMT income. In a private startup or volatile tech stock, employees have famously owed $100,000+ in real cash AMT on illiquid paper stock that later dropped 80%.",
+    ],
+    workedExample: {
+      title: "Worked Example: Exercising 10,000 ISOs ($2 Strike, $22 FMV)",
+      scenario:
+        "You exercise 10,000 ISOs at a $2 strike when the 409A/market value is $22/share and hold past Dec 31.",
+      steps: [
+        "Cash needed to exercise = 10,000 × $2 = $20,000.",
+        "Bargain Element = 10,000 × ($22 − $2) = $200,000 added to your AMT income on Form 6251.",
+        "At the 28% AMT rate (above exemption), you could owe ~$45,000+ in cash tax next April—even though you haven't sold a single share!",
+      ],
+      takeaway:
+        "Never exercise large ISO blocks without running an AMT projection—or exercise early when 409A FMV is close to your strike price.",
+    },
+    rules: [
+      {
+        heading: "1. Exercise Up to Your Annual AMT Cushion Only",
+        summary:
+          "Model Form 6251 each fall so you stay just below the AMT crossover point.",
+      },
+      {
+        heading: "2. Watch the Dec 31 Calendar (Disqualifying Same-Year Sale)",
+        summary:
+          "Selling ISO shares in the same calendar year you exercised eliminates the AMT adjustment (taxed as ordinary income on the actual sale).",
+      },
+      {
+        heading: "3. Track AMT Credit Carryforwards (Form 8801)",
+        summary:
+          "AMT paid on ISOs generates an AMT credit you can reclaim in future non-AMT years.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Exercising $300k of bargain-element ISOs in December without checking AMT",
+        fix: "Wait until January so you have a full 15 months before taxes are due—and can sell if the stock drops.",
+      },
+      {
+        mistake: "Forgetting the 90-day post-termination exercise window when leaving a job",
+        fix: "Most ISOs expire 90 days after leaving your employer unless exercised or converted.",
+      },
+      {
+        mistake: "Missing Form 3921 from your employer at tax time",
+        fix: "Save every Form 3921—it contains the exact grant/exercise dates and FMV needed for Form 6251.",
+      },
+    ],
+    tableTitle: "ISO Exercise vs. NSO Exercise Comparison",
+    tableHeaders: ["Feature", "ISOs (Incentive)", "NSOs (Non-Qualified)"],
+    tableRows: [
+      ["Regular Tax at Exercise", "$0 (if held)", "Ordinary income + FICA on spread"],
+      ["Triggers AMT (Form 6251)?", "Yes (on bargain element)", "No"],
+      ["Qualifying Long-Term Cap Gain", "2 yrs grant + 1 yr exercise", "1 yr after exercise"],
+    ],
+    faqs: [
+      {
+        q: "What is a Section 83(b) election on early-exercised ISOs?",
+        a: "If your plan allows early exercise of unvested options, filing an 83(b) within 30 days locks in the low spread today—always verify with a CPA.",
+      },
+      {
+        q: "Where is ISO exercise data reported?",
+        a: "On IRS Form 3921, issued by your employer by January 31 following exercise.",
+      },
+    ],
+  },
+  {
+    slug: "espp-15-percent-discount-lookback",
+    title: "ESPP (Employee Stock Purchase Plan): 15% Discount & Lookback Math",
+    subtitle: "Why an immediate-sell ESPP with a lookback delivers an unbeatable, low-risk annualized return.",
+    sourceTradition: "IRS.gov Section 423 Employee Stock Purchase Plans",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "A 15% ESPP discount on a 6-month payroll contribution equals an immediate +17.6% gain—and far more with a lookback.",
+    diagramType: "asymmetry",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Practice Disciplined Exit Execution",
+    deepAnalysis: [
+      "A Section 423 Employee Stock Purchase Plan (ESPP) lets employees deduct 1%–15% of after-tax pay over a 6-month offering period to buy company stock at up to a 15% discount. The superpower is a 'Lookback' provision: the 15% discount applies to the LOWER of the stock price at the start OR end of the 6-month period.",
+      "Many employees skip their ESPP because they don't want more company stock risk—missing one of the highest-return perks in corporate compensation. If your plan has no mandatory holding period, enrolling at the max and selling immediately on purchase day captures the 17.6%+ risk-free discount in cash, which you can move straight into your diversified index portfolio.",
+    ],
+    workedExample: {
+      title: "Worked Example: 15% Discount + Lookback Over 6 Months",
+      scenario:
+        "You contribute $5,000 over 6 months. Start-of-period stock price = $100; end-of-period price = $120.",
+      steps: [
+        "With Lookback, your 15% discount applies to the lower $100 price → Purchase price = $85.00/share.",
+        "Your $5,000 buys 58.82 shares, immediately worth 58.82 × $120 = $7,058.",
+        "Selling immediately locks in +$2,058 profit (+41.2% return in 6 months, taxed as ordinary W-2 income with zero single-stock holding risk).",
+      ],
+      takeaway:
+        "Max out any 15% discount ESPP if cash flow allows—and sell immediately on purchase day to diversify.",
+    },
+    rules: [
+      {
+        heading: "1. Check Whether Your Plan Has a Mandatory Holding Period",
+        summary:
+          "Plans with zero holding lock let you sell on purchase day for near-guaranteed profit.",
+      },
+      {
+        heading: "2. Know the $25,000 Annual IRS Section 423 Cap",
+        summary:
+          "Total undiscounted FMV of stock purchased in an ESPP cannot exceed $25,000 per calendar year.",
+      },
+      {
+        heading: "3. Adjust Form 8949 Basis on Disqualifying Dispositions",
+        summary:
+          "The discount taxed on your W-2 must be added to your 1099-B basis so you don't pay tax twice.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Holding ESPP shares for 2 years just for 'Qualifying Disposition' tax treatment while the stock drops 40%",
+        fix: "Don't let the tax tail wag the investment dog—capturing a guaranteed 17.6%+ and diversifying beats concentrated stock risk.",
+      },
+      {
+        mistake: "Skipping ESPP while sitting on cash in a 4.5% savings account",
+        fix: "Even at minimum 15% discount (zero price rise), 17.6% over an average 3-month cash hold is >70% annualized.",
+      },
+      {
+        mistake: "Ignoring trading blackout windows",
+        fix: "If you are subject to insider blackouts, check if your broker supports an automatic 10b5-1 ESPP sale.",
+      },
+    ],
+    tableTitle: "ESPP Immediate-Sell Return Math (15% Discount)",
+    tableHeaders: ["6-Month Stock Move", "Purchase Price (Lookback)", "Immediate Profit on Cash"],
+    tableRows: [
+      ["Flat ($100 → $100)", "$85.00", "+17.6%"],
+      ["Down 20% ($100 → $80)", "$68.00", "+17.6%"],
+      ["Up 20% ($100 → $120)", "$85.00", "+41.2%"],
+    ],
+    faqs: [
+      {
+        q: "How is an immediate ESPP sale taxed?",
+        a: "The spread between your discounted purchase price and purchase-day market value is taxed as ordinary income on your W-2 (typically with no FICA tax under Section 423).",
+      },
+      {
+        q: "What if the stock falls during the 6-month offering period?",
+        a: "You still get 15% off the lower ending price—so an immediate sale still locks in +17.6% gross profit.",
+      },
+    ],
+  },
+  {
+    slug: "implied-volatility-and-iv-crush",
+    title: "Implied Volatility (IV) & IV Crush Explained",
+    subtitle: "Why option buyers lose money after earnings even when they guess the stock's direction right.",
+    sourceTradition: "Black-Scholes Pricing & Volatility Risk Premium",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Buying options before earnings requires beating BOTH the direction AND the implied move already priced into the premium.",
+    diagramType: "options-payoff",
+    regimeId: "high-beta-boom-bust-2021",
+    regimeLabel: "Observe High-Beta Volatility Cycles",
+    deepAnalysis: [
+      "Every option's price has two components: Intrinsic Value (how much it is in-the-money right now) and Extrinsic Value (time + Implied Volatility). Implied Volatility (IV) reflects the market's consensus forecast of how violently the stock might move before expiration. Right before quarterly earnings or FDA announcements, uncertainty spikes—driving IV to extreme levels and inflating option premiums.",
+      "The morning after earnings are released, uncertainty vanishes instantly. Even if the stock jumps +4%, Implied Volatility can collapse from 95% down to 35% in one minute ('IV Crush'). Because Vega (sensitivity to volatility) drops out of the option price, out-of-the-money call buyers frequently watch their contracts lose 40%–70% of value despite being right on direction.",
+    ],
+    workedExample: {
+      title: "Worked Example: Buying a $100 Call Before Earnings ($6.50 Cost)",
+      scenario:
+        "A stock trades at $100 before earnings. Options price in a ±8% move, pushing the 7-day $100 Call to $6.50 ($650) at 110% IV.",
+      steps: [
+        "Break-even price at expiration = $100 + $6.50 = $106.50 (+6.5% required just to break even).",
+        "Earnings come out good and the stock opens +4.5% higher at $104.50—but IV crushes from 110% to 35%.",
+        "With 4 days left, the $100 Call has $4.50 intrinsic + ~$0.40 extrinsic = $4.90 ($490) → a -$160 (-24.6%) LOSS despite guessing UP correctly!",
+      ],
+      takeaway:
+        "Check IV Rank and the 'Expected Move' before buying any option—or use defined-risk vertical spreads to neutralize Vega crush.",
+    },
+    rules: [
+      {
+        heading: "1. Compare Option Cost Against the Implied Expected Move",
+        summary:
+          "Add the at-the-money Call + Put price to see the exact ±% swing the market already priced in.",
+      },
+      {
+        heading: "2. Use Vertical Spreads During High IV",
+        summary:
+          "Buying one call and selling a higher-strike call offsets most IV Crush while capping risk.",
+      },
+      {
+        heading: "3. Buy Time (45+ DTE) When Directional",
+        summary:
+          "Longer-dated options suffer far gentler daily Theta and post-event IV collapse than weekly contracts.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Buying cheap weekly out-of-the-money calls the afternoon before earnings",
+        fix: "You are buying peak Vega and peak Theta at the exact worst statistical moment.",
+      },
+      {
+        mistake: "Ignoring Vega when comparing two expirations",
+        fix: "Short-dated options have explosive Gamma; longer-dated options have higher Vega.",
+      },
+      {
+        mistake: "Selling naked straddles without capped risk",
+        fix: "A +20% earnings gap can wipe out months of small option-selling credits in one morning.",
+      },
+    ],
+    tableTitle: "Option Greeks & IV Crush Quick Reference",
+    tableHeaders: ["Greek", "Measures", "Impact During IV Crush"],
+    tableRows: [
+      ["Delta", "Price move per $1 stock move", "Rises/falls with underlying"],
+      ["Theta", "Daily time decay", "Erodes extrinsic value daily"],
+      ["Vega", "Price change per 1% IV change", "Causes instant -30% to -70% crush post-event"],
+    ],
+    faqs: [
+      {
+        q: "Does IV Crush hurt option sellers?",
+        a: "No—option sellers (covered calls, credit spreads) benefit when IV drops after an event, provided the stock stays within their range.",
+      },
+      {
+        q: "What is IV Rank (IVR)?",
+        a: "IV Rank shows where current Implied Volatility sits relative to its 52-week high and low (0% = lowest volatility of the year, 100% = highest).",
+      },
+    ],
+  },
 ];
 
 export interface AcademyStage {
@@ -3783,6 +4088,10 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "quarterly-estimated-taxes-1040-es": 2,
   "llc-vs-scorp-tax-breakeven": 3,
   "section-199a-qbi-deduction": 3,
+  "rsus-explained-22-percent-withholding-trap": 2,
+  "espp-15-percent-discount-lookback": 2,
+  "isos-and-amt-tax-trap": 3,
+  "implied-volatility-and-iv-crush": 4,
   "how-to-read-mortgage-loan-estimate": 3,
   "how-to-read-closing-disclosure": 3,
   "how-to-read-brokerage-1099-b": 3,

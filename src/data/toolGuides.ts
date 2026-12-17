@@ -414,6 +414,31 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "w2-vs-1099-contractor-breakeven",
     relatedLearnLabel: "Read: W-2 vs. 1099 Contractor Guide",
   },
+  {
+    slug: "rsu-tax-calculator",
+    title: "RSU 22% Withholding Gap Estimator",
+    metaTitle: "RSU Tax & 22% Supplemental Withholding Calculator — Finance Hero",
+    metaDescription:
+      "Calculate your exact April federal tax shortfall on vested RSUs when employer 22% supplemental withholding falls short of your 24%–37% marginal bracket.",
+    eyebrow: "Equity Compensation",
+    headline: "RSU 22% Supplemental Withholding Gap Estimator",
+    intro:
+      "Vested RSUs are taxed as ordinary W-2 wages, yet most employers withhold only a flat 22% federal rate. Calculate your exact April shortfall before holding or spending vested shares.",
+    formulaTitle: "Supplemental Withholding Gap",
+    formulaText: "April Shortfall = Vested RSU Value × (Your Marginal Federal Rate − 22%)",
+    faqs: [
+      {
+        q: "Why do employers withhold 22% on RSUs if my tax bracket is 32% or 35%?",
+        a: "IRS Publication 15 sets 22% as the optional flat federal withholding rate on supplemental wages under $1M—leaving high earners to settle the remaining 2%–15% via Form 1040-ES or W-4 Step 4(c).",
+      },
+      {
+        q: "Do I get taxed again if I sell vested RSUs immediately?",
+        a: "Because your cost basis resets to fair market value on the vest date, selling immediately results in ~$0 capital gain or loss.",
+      },
+    ],
+    relatedLearnSlug: "rsus-explained-22-percent-withholding-trap",
+    relatedLearnLabel: "Read: RSUs & The 22% Withholding Trap",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {
