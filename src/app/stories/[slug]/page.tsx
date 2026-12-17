@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FINANCE_STORIES, getFinanceStory } from "@/data/stories";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return FINANCE_STORIES.map((s) => ({ slug: s.slug }));
@@ -18,6 +19,9 @@ export function generateMetadata({
   return {
     title: `${story.title} — Finance Hero`,
     description: story.subtitle,
+    alternates: {
+      canonical: `/stories/${story.slug}`,
+    },
     openGraph: {
       title: `${story.title} — Finance Hero`,
       description: story.subtitle,
@@ -34,8 +38,7 @@ export default function StoryDetailPage({
   const story = getFinanceStory(params.slug);
   if (!story) notFound();
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://finance-hero-6mvv.vercel.app";
+  const baseUrl = SITE_URL;
 
   const jsonLd = {
     "@context": "https://schema.org",

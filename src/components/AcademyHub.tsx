@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import {
   ACADEMY_STAGES,
   COMPENDIUM_ENTRIES,
@@ -12,19 +12,29 @@ import { ArticleCover } from "./ArticleCover";
 
 export function AcademyHub() {
   const [selectedLevel, setSelectedLevel] = useState<0 | 1 | 2 | 3 | 4>(0);
+  const [query, setQuery] = useState("");
 
+  const q = query.trim().toLowerCase();
   const filtered = COMPENDIUM_ENTRIES.filter((entry) => {
-    if (selectedLevel === 0) return true;
-    return (ENTRY_LEVEL_MAP[entry.slug] ?? 3) === selectedLevel;
+    const levelMatch =
+      selectedLevel === 0 || (ENTRY_LEVEL_MAP[entry.slug] ?? 3) === selectedLevel;
+    if (!levelMatch) return false;
+    if (!q) return true;
+    return (
+      entry.title.toLowerCase().includes(q) ||
+      entry.subtitle.toLowerCase().includes(q) ||
+      entry.sourceTradition.toLowerCase().includes(q)
+    );
   });
 
   const activeStage = ACADEMY_STAGES.find((s) => s.level === selectedLevel);
 
   return (
     <div className="space-y-8">
-      {/* 4-Stage Academy Filter Tabs */}
+      {/* 4-Stage Academy Filter Tabs + Search */}
       <div className="space-y-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSelectedLevel(0)}
@@ -55,6 +65,18 @@ export function AcademyHub() {
               </button>
             );
           })}
+          </div>
+
+          <div className="relative w-full sm:w-64 shrink-0">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mutedInk" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search 48 guides (e.g. W-2, Roth)"
+              className="w-full rounded-lg border border-hairline bg-paper py-2 pl-8 pr-3 text-xs text-ink placeholder:text-mutedInk focus:border-navy focus:outline-none"
+            />
+          </div>
         </div>
 
         {activeStage && (

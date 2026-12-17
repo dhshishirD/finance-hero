@@ -10,6 +10,7 @@ import {
 import { ConceptDiagram } from "@/components/ConceptDiagram";
 import { ArticleCover } from "@/components/ArticleCover";
 import usConstants from "@/data/us-constants.json";
+import { SITE_URL } from "@/lib/site";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -26,6 +27,9 @@ export function generateMetadata({
   return {
     title: `${entry.title} — Finance Hero`,
     description: `${entry.subtitle} ${entry.axiom}`,
+    alternates: {
+      canonical: `/learn/${entry.slug}`,
+    },
     openGraph: {
       title: `${entry.title} — Finance Hero`,
       description: entry.subtitle,
@@ -42,8 +46,7 @@ export default function CompendiumArticlePage({
   const entry = getCompendiumEntry(params.slug);
   if (!entry) notFound();
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://finance-hero-6mvv.vercel.app";
+  const baseUrl = SITE_URL;
 
   const jsonLd = [
     {

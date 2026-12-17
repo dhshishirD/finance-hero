@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { COMPENDIUM_ENTRIES } from "@/data/compendium";
 import { TOOL_GUIDES } from "@/data/toolGuides";
 import { FINANCE_STORIES } from "@/data/stories";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://finance-hero.vercel.app";
+const BASE_URL = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,6 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Finance Hero — Classical Knowledge Hub & Trading Practice Lab",
   description:
     "Master timeless financial principles, model compound wealth, and practice risk-free execution in a deterministic light-mode trading simulator.",

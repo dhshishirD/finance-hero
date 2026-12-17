@@ -18,6 +18,7 @@ import { KellyCalculator } from "@/components/KellyCalculator";
 import { DebtAvalancheCalculator } from "@/components/DebtAvalancheCalculator";
 import { RentVsBuyCalculator } from "@/components/RentVsBuyCalculator";
 import { W2Vs1099Calculator } from "@/components/W2Vs1099Calculator";
+import { SITE_URL } from "@/lib/site";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -34,6 +35,14 @@ export function generateMetadata({
   return {
     title: guide.metaTitle,
     description: guide.metaDescription,
+    alternates: {
+      canonical: `/tools/${guide.slug}`,
+    },
+    openGraph: {
+      title: guide.metaTitle,
+      description: guide.metaDescription,
+      type: "website",
+    },
   };
 }
 
@@ -45,21 +54,37 @@ export default function ToolDetailPage({
   const guide = getToolGuide(params.slug);
   if (!guide) notFound();
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: guide.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: guide.headline,
+      description: guide.metaDescription,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Any",
+      url: `${SITE_URL}/tools/${guide.slug}`,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: guide.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-6 py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <div className="max-w-3xl">
