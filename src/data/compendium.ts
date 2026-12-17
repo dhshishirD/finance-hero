@@ -10,7 +10,10 @@ export type DiagramType =
   | "systematic-edge"
   | "credit-yield-risk"
   | "options-payoff"
-  | "candlestick-anatomy";
+  | "candlestick-anatomy"
+  | "w2-anatomy"
+  | "loan-estimate-junk-fees"
+  | "tax-form-1099b";
 
 export interface CompendiumEntry {
   slug: string;
@@ -1727,6 +1730,700 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "how-to-fill-out-form-w4",
+    title: "How to Fill Out a Form W-4 Correctly",
+    subtitle: "Setting IRS payroll withholding accurately so you neither owe a surprise bill nor give an interest-free loan.",
+    sourceTradition: "IRS.gov Form W-4 & Withholding Framework",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Form W-4 does not change how much tax you owe for the year—it only controls how much of your paycheck is sent to the IRS early.",
+    diagramType: "w2-anatomy",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Model Cash Flow in Paycheck Tool",
+    deepAnalysis: [
+      "Since the IRS redesigned Form W-4 in 2020, old 'allowances' (0, 1, 2) no longer exist. Instead, Form W-4 uses five direct dollar steps: Step 1 (Filing Status), Step 2 (Multiple Jobs or Working Spouse), Step 3 (Child/Dependent Tax Credits), Step 4 (Other Income, Deductions above Standard Deduction, or Extra Withholding), and Step 5 (Signature).",
+      "The #1 reason dual-income married couples get hit with an unexpected April tax bill is checking 'Married Filing Jointly' in Step 1 while skipping Step 2. When both spouses' employers withhold as if each earns the entire household's standard deduction, too little tax is withheld.",
+    ],
+    workedExample: {
+      title: "Worked Example: Dual-Income Couple Fixing a $2,400 April Tax Bill",
+      scenario:
+        "Two spouses each earn $75,000 ($150,000 combined) and both select Married Filing Jointly without completing Step 2.",
+      steps: [
+        "Each payroll system assumes a full $31,500 married standard deduction—effectively double-counting the deduction.",
+        "Checking the Step 2(c) 'Two Jobs' box on both W-4s splits the brackets cleanly in half across both paychecks.",
+        "Alternatively, entering an exact dollar amount in Step 4(c) ($2,400 ÷ 26 paychecks = $92/check) eliminates the April surprise.",
+      ],
+      takeaway:
+        "Use the IRS Tax Withholding Estimator every January or after any job change, marriage, or side-income jump.",
+    },
+    rules: [
+      {
+        heading: "1. Use Step 2(c) If Both Spouses Work Similar Pay",
+        summary:
+          "Checking the box in Step 2(c) on both W-4s prevents under-withholding on dual-income households.",
+      },
+      {
+        heading: "2. Put 1099 Side-Hustle Tax in Step 4(c)",
+        summary:
+          "Adding extra W-2 withholding via Step 4(c) counts as paid evenly all year, avoiding quarterly 1040-ES penalties.",
+      },
+      {
+        heading: "3. Aim for a Near-Zero April Balance",
+        summary:
+          "A $4,000 tax refund means you lent the IRS $333/month at 0% interest instead of earning 4.5% in T-Bills.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Checking 'Married Filing Jointly' when both spouses work and ignoring Step 2",
+        fix: "Check Step 2(c) or use the IRS Multiple Jobs Worksheet.",
+      },
+      {
+        mistake: "Forgetting to remove Step 3 child credits once a dependent turns 17",
+        fix: "Review Step 3 before the year your child turns 17 (credit drops from $2,000 to $500).",
+      },
+      {
+        mistake: "Claiming 'Exempt' on W-4 to get a bigger paycheck temporarily",
+        fix: "Only claim Exempt if you had zero tax liability last year AND expect zero this year; penalties apply otherwise.",
+      },
+    ],
+    tableTitle: "Form W-4 Five-Step Map (Primary Source: IRS.gov)",
+    tableHeaders: ["W-4 Step", "Who Needs It", "What It Does"],
+    tableRows: [
+      ["Step 1 · Personal Info", "Everyone", "Sets filing status & standard deduction"],
+      ["Step 2 · Multiple Jobs", "2+ jobs or working spouse", "Prevents bracket double-counting"],
+      ["Step 3 · Dependents", "Parents / caregivers", "Reduces withholding by tax credits"],
+      ["Step 4 · Adjustments", "1099 income / itemizers", "Adds extra tax (4c) or deductions (4b)"],
+      ["Step 5 · Signature", "Everyone", "Makes W-4 valid with payroll"],
+    ],
+    faqs: [
+      {
+        q: "How often can I update my Form W-4?",
+        a: "As often as you like—most US employers let you update W-4 withholding online in your HR portal at any time.",
+      },
+      {
+        q: "Does a new W-4 affect my prior paychecks?",
+        a: "No, changes apply prospectively to upcoming paychecks (usually within 1–2 pay cycles).",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-w2-box-by-box",
+    title: "How to Read Your W-2 Box by Box",
+    subtitle: "Why Box 1 differs from Boxes 3 & 5, and what Box 12 codes D, W, and DD mean.",
+    sourceTradition: "IRS.gov Form W-2 Instructions",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Box 1 shows what the IRS taxes for income; Boxes 3 and 5 show what the IRS taxes for Social Security and Medicare.",
+    diagramType: "w2-anatomy",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Verify Numbers in Paycheck Tool",
+    deepAnalysis: [
+      "Every January, US employers issue Form W-2 summarizing your annual wages and taxes withheld. The single biggest source of confusion is why Box 1 (Federal taxable wages) is almost always lower than Box 3 (Social Security wages) and Box 5 (Medicare wages).",
+      "Here is why: Traditional 401(k) contributions reduce Box 1 federal taxable income, but they are still subject to FICA payroll taxes—so they remain inside Boxes 3 and 5. Meanwhile, Section 125 deductions (employer health premiums and payroll HSA contributions) reduce all three boxes (1, 3, and 5).",
+    ],
+    workedExample: {
+      title: "Worked Example: Reconciling an $80,000 Salary on Form W-2",
+      scenario:
+        "An employee earns $80,000 gross, contributes $4,800 to a Traditional 401(k), $2,000 to an HSA, and pays $2,400 for health insurance.",
+      steps: [
+        "Section 125 deductions ($2,000 HSA + $2,400 health = $4,400) come out of all wage boxes: Boxes 3 & 5 = $80,000 − $4,400 = $75,600.",
+        "Traditional 401(k) ($4,800) comes out of Box 1 only: Box 1 = $75,600 − $4,800 = $70,800.",
+        "Box 12 lists Code D ($4,800) and Code W ($2,000 + any employer HSA contribution) so the IRS verifies you stayed under annual limits.",
+      ],
+      takeaway:
+        "If Box 1 equals your full gross salary even though you contributed to a Traditional 401(k), notify HR immediately before filing.",
+    },
+    rules: [
+      {
+        heading: "1. Verify Box 1 = Gross − 401(k) − HSA − Health",
+        summary:
+          "Compare your final December paystub YTD totals against Box 1 before submitting your return.",
+      },
+      {
+        heading: "2. Check Box 12 Code W Before Contributing More to HSA",
+        summary:
+          "Code W includes BOTH your payroll HSA deposits and your employer's contribution toward the annual IRS cap.",
+      },
+      {
+        heading: "3. Ignore Box 12 Code DD for Tax Calculation",
+        summary:
+          "Code DD reports the total cost of employer-sponsored health coverage—it is purely informational and not taxable.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Adding Box 12 Code D or DD as extra income on your tax return",
+        fix: "Tax software uses Box 12 for limit checks and Form 8889 (HSA); never add it manually to wages.",
+      },
+      {
+        mistake: "Over-contributing to 401(k) across two employers in one year",
+        fix: "Sum Box 12 Code D across all W-2s; if above the annual limit, request a corrective distribution before April 15.",
+      },
+      {
+        mistake: "Overlooking Box 2 + Box 17 withholding errors",
+        fix: "Confirm federal (Box 2) and state (Box 17) withholding match your YTD paystub.",
+      },
+    ],
+    tableTitle: "Essential W-2 Boxes & Codes Decoded",
+    tableHeaders: ["W-2 Box / Code", "Official Meaning", "Tax Impact"],
+    tableRows: [
+      ["Box 1", "Federal taxable wages", "Reduced by 401(k), HSA, health"],
+      ["Box 3 & 5", "Social Security & Medicare wages", "Reduced by HSA/health, NOT 401(k)"],
+      ["Box 12 · Code D", "Traditional 401(k) deferrals", "Already excluded from Box 1"],
+      ["Box 12 · Code W", "Total HSA contributions (you + employer)", "Counts toward annual IRS HSA cap"],
+      ["Box 12 · Code DD", "Total health plan cost", "Informational only (non-taxable)"],
+    ],
+    faqs: [
+      {
+        q: "What if my W-2 has a wrong number or SSN?",
+        a: "Ask your employer's payroll department for a corrected Form W-2c before filing—do not file with known errors.",
+      },
+      {
+        q: "Why is Box 5 higher than Box 3 for high earners?",
+        a: "Social Security (Box 3) stops at the annual wage cap, whereas Medicare (Box 5) applies to all covered wages with no cap.",
+      },
+    ],
+  },
+  {
+    slug: "form-1099-nec-vs-1099-k",
+    title: "Form 1099-NEC vs. 1099-K Without Overpaying Taxes",
+    subtitle: "How freelance, gig, and payment-app forms work—and how to avoid double-reporting income.",
+    sourceTradition: "IRS.gov Self-Employment & Payment Settlement Rules",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "You only pay tax on net business profit—not gross 1099 receipts, and never twice if a client pays via Stripe or PayPal.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Explore Capital Management",
+    deepAnalysis: [
+      "Side-hustlers and 1099 contractors frequently receive Form 1099-NEC (for non-employee compensation of $600+ paid by a business client) and/or Form 1099-K (from third-party payment networks like PayPal, Stripe, Venmo, or Etsy). Because both forms report gross payments to the IRS, beginners often panic—or worse, report the exact same revenue twice.",
+      "Every dollar of legitimate 1099 business income flows onto Schedule C, where you subtract ordinary and necessary business expenses (software, mileage, equipment, home office) before calculating income tax and 15.3% self-employment tax. Even more importantly, selling personal items at a loss (like a used $800 sofa sold for $400) on a 1099-K is not taxable profit.",
+    ],
+    workedExample: {
+      title: "Worked Example: Avoiding Double-Counting $12,000 Paid via PayPal",
+      scenario:
+        "A freelance designer bills a client $12,000 via PayPal and has $2,000 in deductible software/hardware expenses.",
+      steps: [
+        "If PayPal issues a 1099-K for $12,000, the client is NOT supposed to also issue a 1099-NEC for that same $12,000—but mistakes happen.",
+        "If both forms arrive, report total gross receipts once ($12,000) on Schedule C and keep invoices proving it was one revenue stream.",
+        "Deduct $2,000 business expenses → Net Profit = $10,000. Self-employment tax applies to 92.35% of $10,000 ($9,235 × 15.3% = $1,413), plus half ($707) is deductible above the line.",
+      ],
+      takeaway:
+        "Track every invoice and expense in a separate business checking account so 1099 forms are simple verification, not guesswork.",
+    },
+    rules: [
+      {
+        heading: "1. Never Report the Same Dollar on Both 1099-NEC and 1099-K",
+        summary:
+          "Request a corrected 1099-NEC ($0) from any client who paid you via credit card/PayPal and also issued a 1099-NEC.",
+      },
+      {
+        heading: "2. Deduct Every Legitimate Business Expense on Schedule C",
+        summary:
+          "Each $1,000 of valid expenses saves both your marginal income tax rate AND ~14.1% effective self-employment tax.",
+      },
+      {
+        heading: "3. Set Aside 25%–30% of Net Profit for Taxes",
+        summary:
+          "Transfer 25%–30% of every 1099 payment into a dedicated T-Bill or HYSA reserve for quarterly Form 1040-ES payments.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Paying income tax on personal items sold at a loss on a 1099-K",
+        fix: "Report personal-item 1099-K amounts on Schedule 1 as zero-gain/loss per IRS instructions so you owe $0.",
+      },
+      {
+        mistake: "Forgetting you still owe tax on freelance income even if under $600 (no 1099 issued)",
+        fix: "All net self-employment earnings of $400+ must be reported regardless of whether a form arrived.",
+      },
+      {
+        mistake: "Mixing personal Venmo reimbursements with business payments",
+        fix: "Use a dedicated business account and label business transactions clearly.",
+      },
+    ],
+    tableTitle: "1099-NEC vs. 1099-K Comparison (Primary Source: IRS.gov)",
+    tableHeaders: ["Form", "Who Issues It", "What It Covers", "Where It Goes"],
+    tableRows: [
+      ["Form 1099-NEC", "Business client", "Direct check/ACH contractor pay ($600+)", "Schedule C"],
+      ["Form 1099-K", "Payment app / marketplace", "Card & third-party network gross volume", "Schedule C (biz) or Sched 1 (personal)"],
+      ["Form 1099-INT", "Bank / Brokerage", "Interest earned ($10+)", "Schedule B / Form 1040"],
+    ],
+    faqs: [
+      {
+        q: "Can I deduct the half of self-employment tax I pay?",
+        a: "Yes—50% of your 15.3% self-employment tax is an automatic 'above-the-line' deduction on Schedule 1, even if you take the Standard Deduction.",
+      },
+      {
+        q: "Do 1099 workers qualify for a retirement plan?",
+        a: "Yes—a Solo 401(k) or SEP IRA lets 1099 earners shelter far more than a standard IRA.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-mortgage-loan-estimate",
+    title: "How to Read a Mortgage Loan Estimate & Spot Junk Fees",
+    subtitle: "Comparing Page 2 Box A lender fees vs. third-party costs before locking a mortgage.",
+    sourceTradition: "CFPB.gov Truth in Lending / RESPA Integrated Disclosure",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "When comparing two mortgage offers, ignore escrow prepaids—compare Interest Rate, APR, and Box A Origination Charges.",
+    diagramType: "loan-estimate-junk-fees",
+    regimeId: "rate-tightening-2022",
+    regimeLabel: "Explore Interest-Rate Regime",
+    deepAnalysis: [
+      "Within 3 business days of applying for a US mortgage, federal law (CFPB) requires lenders to send a standardized 3-page Loan Estimate (LE). Because every lender uses the exact same layout, you can compare offers side-by-side in minutes—if you know which boxes the lender actually controls.",
+      "Most first-time buyers get distracted by total 'Estimated Cash to Close,' which includes property taxes and homeowners insurance (Boxes F and G) that are identical no matter which lender you pick. The real battleground is Page 2, Section A (Origination Charges): application fees, underwriting fees, processing fees, and discount points.",
+    ],
+    workedExample: {
+      title: "Worked Example: Spotting $3,400 in Hidden Box A Lender Fees",
+      scenario:
+        "Two lenders both quote a 6.50% rate on a $400,000 30-year fixed mortgage.",
+      steps: [
+        "Lender 1 shows $1,100 in Box A (flat underwriting fee, 0 points) and estimates $11,200 Cash to Close.",
+        "Lender 2 shows $4,500 in Box A ($1,500 origination + $3,000 '0.75% discount points' tucked in) while under-estimating property taxes in Box G to make Cash to Close look like $10,800.",
+        "Comparing Box A directly exposes that Lender 2 is actually $3,400 more expensive for the exact same 6.50% rate.",
+      ],
+      takeaway:
+        "Always get Loan Estimates from 3 lenders on the same day and compare Box A + Interest Rate line-by-line.",
+    },
+    rules: [
+      {
+        heading: "1. Audit Page 2 Box A First",
+        summary:
+          "Ask lenders to explain or waive any 'processing', 'admin', or 'origination' fee above $1,000–$1,500.",
+      },
+      {
+        heading: "2. Check 'Rate Locked' at Top Right of Page 1",
+        summary:
+          "An unlocked Loan Estimate means the quoted interest rate can rise before closing.",
+      },
+      {
+        heading: "3. Shop Box C Services Yourself",
+        summary:
+          "You have the legal right to choose your own title & settlement company from Box C.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Comparing only 'Cash to Close' between two lenders",
+        fix: "Lenders can lowball tax/insurance escrow estimates in Boxes F/G; compare Box A + Box B + Interest Rate.",
+      },
+      {
+        mistake: "Paying 'discount points' without calculating break-even months",
+        fix: "Divide point cost by monthly payment savings; if you refinance or sell before break-even, points lose money.",
+      },
+      {
+        mistake: "Applying with only one bank or your realtor's default lender",
+        fix: "Shopping 3+ lenders within a 14–45 day window counts as a single FICO inquiry.",
+      },
+    ],
+    tableTitle: "Loan Estimate Fee Tolerance Rules (CFPB.gov)",
+    tableHeaders: ["LE Section", "Who Controls It", "Legal Tolerance Limit"],
+    tableRows: [
+      ["Box A · Origination Charges", "The Lender", "0% increase allowed (Zero Tolerance)"],
+      ["Box B · Services You Cannot Shop", "Lender-selected (Appraisal/Credit)", "0% increase allowed"],
+      ["Box C · Services You Can Shop", "Title / Settlement", "10% cumulative cap if using lender list"],
+      ["Boxes F & G · Prepaids & Escrow", "County taxes & your insurer", "No cap (true actual cost at closing)"],
+    ],
+    faqs: [
+      {
+        q: "Does requesting a Loan Estimate lock me into that lender?",
+        a: "No—you are not committed to a lender until you sign closing documents.",
+      },
+      {
+        q: "What is the 'In 5 Years' comparison on Page 3?",
+        a: "It shows total principal, interest, mortgage insurance, and loan costs paid over 5 years—an ideal apples-to-apples metric.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-closing-disclosure",
+    title: "How to Read a Mortgage Closing Disclosure (3-Day Audit)",
+    subtitle: "Checking final numbers against your Loan Estimate at least 3 business days before signing.",
+    sourceTradition: "CFPB.gov TRID 3-Day Closing Rule",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "The 3-business-day Closing Disclosure window exists so you can catch unauthorized fee increases before you sit at the closing table.",
+    diagramType: "loan-estimate-junk-fees",
+    regimeId: "rate-tightening-2022",
+    regimeLabel: "Explore Rate & Macro Dynamics",
+    deepAnalysis: [
+      "Under federal law, your lender must deliver your final 5-page Closing Disclosure (CD) at least 3 business days before you close on a home. Because the CD mirrors the exact layout of your earlier Loan Estimate (LE), putting Page 2 of both documents side-by-side catches errors immediately.",
+      "Zero-tolerance lender fees in Box A and Box B cannot legally increase from your Loan Estimate unless a valid 'Changed Circumstance' occurred (such as switching loan programs or changing your down payment). If an unauthorized fee crept up, demand a lender cure credit before signing.",
+    ],
+    workedExample: {
+      title: "Worked Example: Catching a $1,250 Tolerance Violation Before Closing",
+      scenario:
+        "Your locked Loan Estimate showed $1,200 in Box A Origination Charges, but your Closing Disclosure arrives showing $2,450.",
+      steps: [
+        "Compare LE Box A ($1,200) vs. CD Box A ($2,450) → +$1,250 unexplained increase.",
+        "Because Box A is a Zero-Tolerance category under CFPB rules, email your loan officer immediately citing the LE.",
+        "The lender issues a $1,250 'Lender Cure Credit' in Section J on Page 2—saving you $1,250 in cash at closing.",
+      ],
+      takeaway:
+        "Never wait until the closing table to open your Closing Disclosure—audit it the hour it arrives.",
+    },
+    rules: [
+      {
+        heading: "1. Verify Loan Amount, Interest Rate & Monthly P&I on Page 1",
+        summary:
+          "Confirm there is no unexpected prepayment penalty or balloon payment checked on Page 1.",
+      },
+      {
+        heading: "2. Audit Calculating Cash to Close (Page 3)",
+        summary:
+          "Confirm your earnest money deposit and any seller credits appear accurately as subtractions.",
+      },
+      {
+        heading: "3. Verify Wire Instructions by Phone Only",
+        summary:
+          "Real estate wire fraud targets closing week; always call your title company at a known trusted number before wiring funds.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Assuming your earnest money deposit is automatically credited without checking Page 3",
+        fix: "Verify Section L ('Paid Already by or on Behalf of Borrower') lists your exact deposit.",
+      },
+      {
+        mistake: "Wiring closing cash based on an emailed PDF without voice verification",
+        fix: "Confirm routing/account numbers verbally with your settlement agent.",
+      },
+      {
+        mistake: "Ignoring prorated property tax credits from the seller",
+        fix: "Check Page 3 Adjustments for Seller/Buyer tax proration.",
+      },
+    ],
+    tableTitle: "Closing Disclosure 5-Page Checklist",
+    tableHeaders: ["Page", "Section", "What to Verify"],
+    tableRows: [
+      ["Page 1", "Loan Terms & Projected Payments", "Exact rate, P&I, and escrow estimate"],
+      ["Page 2", "Closing Cost Details", "Box A/B match LE; no surprise junk fees"],
+      ["Page 3", "Calculating Cash to Close", "Earnest money & seller credits applied"],
+      ["Page 4", "Loan Disclosures", "Escrow waiver & assumption terms"],
+      ["Page 5", "Total of Payments & Contact Info", "APR and 5-year / 30-year total cost"],
+    ],
+    faqs: [
+      {
+        q: "What triggers a fresh 3-day waiting period on a Closing Disclosure?",
+        a: "Only three changes restart the 3-day clock: APR increasing by >0.125%, switching loan product (e.g., fixed to ARM), or adding a prepayment penalty.",
+      },
+      {
+        q: "Can I ask questions or fix errors during the 3 days?",
+        a: "Yes—send corrections in writing to your loan officer and settlement agent immediately.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-401k-fee-disclosure",
+    title: "How to Read a 401(k) Plan Fee Disclosure (408(b)(2) / 404a-5)",
+    subtitle: "Spotting hidden expense ratios and plan-admin drag inside your workplace retirement plan.",
+    sourceTradition: "DOL.gov ERISA 404(a)(5) & 408(b)(2) Rules",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Inside a 401(k), a 1.00% expense ratio can quietly erase over $250,000 of your retirement—even when you get a free employer match.",
+    diagramType: "index-fee-drag",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Test Fee-Drag Math in Tools",
+    deepAnalysis: [
+      "Every US workplace 401(k) plan is required by the Department of Labor (ERISA Rule 404a-5) to send participants an annual fee disclosure chart listing every fund's Expense Ratio (shown both as a percentage and as 'dollars per $1,000 invested') alongside any quarterly recordkeeping or advisory fees.",
+      "Many small- and mid-sized company 401(k) plans include both ultra-cheap institutional index funds (0.02%–0.05%) and expensive actively managed or target-date funds (0.75%–1.35%) on the exact same menu. Reading the fee table once lets you build a 0.04% 3-fund equivalent inside your existing 401(k).",
+    ],
+    workedExample: {
+      title: "Worked Example: Replacing a 1.15% Target-Date Fund With a 0.04% Index Mix",
+      scenario:
+        "You contribute $1,000/month (including employer match) for 30 years inside your 401(k) at an 8.5% gross market return.",
+      steps: [
+        "Option A (1.15% plan fund → 7.35% net): Ending balance = $1,252,410.",
+        "Option B (0.04% S&P 500 + Bond index mix → 8.46% net): Ending balance = $1,551,890.",
+        "Switching funds on your existing 401(k) menu takes 5 minutes and adds +$299,480 to your retirement.",
+      ],
+      takeaway:
+        "Always contribute enough to get the employer match—then pick the lowest-cost index funds on your 401(k) menu.",
+    },
+    rules: [
+      {
+        heading: "1. Sort Your 401(k) Menu by Expense Ratio First",
+        summary:
+          "Look for 'Index', 'Institutional', or 'S&P 500' options under 0.10% ($1.00 per $1,000).",
+      },
+      {
+        heading: "2. Check for Optional 'Managed Account' Auto-Enrollment Fees",
+        summary:
+          "Some plans automatically enroll you in a 0.45%–0.65% managed service—opt out if you build your own 3-fund mix.",
+      },
+      {
+        heading: "3. Compare Old 401(k) Fees Before Rolling Over",
+        summary:
+          "If your former employer's 401(k) has high admin fees, rolling to a low-cost IRA eliminates them.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Skipping your 401(k) completely because the plan has high fees",
+        fix: "A 100% employer match still beats high fees; contribute up to the match, then fund a low-cost Roth IRA.",
+      },
+      {
+        mistake: "Assuming 'Target-Date' always means low-cost",
+        fix: "Check whether your plan's target-date series uses index funds (0.08%–0.15%) or active funds (0.70%+).",
+      },
+      {
+        mistake: "Ignoring quarterly flat dollar recordkeeping fees",
+        fix: "Read Section 1 ('General Plan Information') of your 404a-5 notice.",
+      },
+    ],
+    tableTitle: "401(k) Fee Benchmarks (Per $100,000 Balance)",
+    tableHeaders: ["Fund Tier", "Expense Ratio", "Annual Fee on $100k", "Verdict"],
+    tableRows: [
+      ["Institutional Index", "0.02% – 0.06%", "$20 – $60 / yr", "Best in class"],
+      ["Index Target-Date", "0.08% – 0.18%", "$80 – $180 / yr", "Strong all-in-one"],
+      ["Active / Retail Fund", "0.75% – 1.40%", "$750 – $1,400 / yr", "Avoid if index exists"],
+    ],
+    faqs: [
+      {
+        q: "Where do I find my 401(k) fee disclosure?",
+        a: "Log in to your 401(k) provider (Fidelity, Vanguard, Empower, Principal) under 'Statements & Documents' → 'Annual Fee Disclosure (404a-5)'.",
+      },
+      {
+        q: "Do I pay taxes if I switch funds inside my 401(k)?",
+        a: "No—rebalancing or switching to lower-cost funds inside a 401(k) or IRA is 100% tax-free.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-medical-eob",
+    title: "How to Read a Medical Explanation of Benefits (EOB)",
+    subtitle: "Spotting duplicate charges, out-of-network coding mistakes, and never paying before the EOB arrives.",
+    sourceTradition: "CMS.gov & Healthcare Billing Audit Standards",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "An Explanation of Benefits (EOB) is not a bill—it is your insurer's audit sheet showing the maximum legal amount you can owe.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Protect Emergency Cash Buffer",
+    deepAnalysis: [
+      "Every time you visit a US doctor or hospital using health insurance, your insurer generates an Explanation of Benefits (EOB). Many patients mistakenly pay a provider's initial invoice before the insurer finishes processing the claim—often overpaying by hundreds or thousands of dollars.",
+      "An EOB shows four critical columns: Billed Amount (the provider's sticker price), Allowed/Contracted Amount (the negotiated in-network rate), Plan Paid (what insurance paid), and Patient Responsibility (deductible + copay + coinsurance). Never pay a provider invoice that exceeds the 'Patient Responsibility' line on your final EOB.",
+    ],
+    workedExample: {
+      title: "Worked Example: Auditing a $2,800 Outpatient Lab EOB",
+      scenario:
+        "A clinic bills $2,800 for an outpatient procedure. Your plan has a $1,000 deductible and 20% coinsurance thereafter.",
+      steps: [
+        "In-network Allowed Amount = $1,400 ($1,400 'Provider Discount / Write-off' disappears legally).",
+        "You pay the $1,000 deductible + 20% of the remaining $400 ($80) = $1,080 Patient Responsibility.",
+        "If the clinic sends a bill for $1,400 or $2,800, show them the EOB—under in-network contracts, balance-billing above $1,080 is prohibited.",
+      ],
+      takeaway:
+        "Always request an itemized bill with CPT codes and match every line against your insurer's EOB before paying.",
+    },
+    rules: [
+      {
+        heading: "1. Wait for the Final EOB Before Paying Any Medical Bill",
+        summary:
+          "Provider invoices often arrive before insurance adjustments finish; wait until the EOB shows 'Processed'.",
+      },
+      {
+        heading: "2. Request an Itemized Bill for Charges Over $300",
+        summary:
+          "Ask for CPT/HCPCS procedure codes—duplicate line items and unbundled charges are common.",
+      },
+      {
+        heading: "3. Save Every Final EOB & Receipt for HSA Reimbursement",
+        summary:
+          "If you have an HSA, store EOB PDFs digitally so you can reimburse yourself tax-free years later.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Putting a disputed medical bill on a 24% APR credit card",
+        fix: "Ask the hospital billing office for a 0% interest payment plan or financial assistance review while disputing.",
+      },
+      {
+        mistake: "Paying an 'Out-of-Network' surprise bill at an in-network hospital",
+        fix: "Cite the federal No Surprises Act (CMS.gov), which protects patients from surprise emergency and ancillary out-of-network bills.",
+      },
+      {
+        mistake: "Ignoring preventive care coding errors",
+        fix: "Annual preventive visits billed with a diagnostic code instead of preventive code lose 100% ACA coverage—ask the clinic to review coding.",
+      },
+    ],
+    tableTitle: "EOB Column-by-Column Decoder",
+    tableHeaders: ["EOB Column", "What It Means", "Who Pays It"],
+    tableRows: [
+      ["Amount Billed", "Hospital/clinic sticker price", "Nobody (if in-network)"],
+      ["Plan Discount / Write-Off", "Negotiated network reduction", "Written off by provider"],
+      ["Allowed Amount", "Contracted true price", "Split between Plan & You"],
+      ["Patient Responsibility", "Deductible + Copay + Coinsurance", "Your maximum legal bill"],
+    ],
+    faqs: [
+      {
+        q: "Can a medical bill go to collections while I'm appealing an EOB?",
+        a: "Notify the provider in writing that the claim is under formal insurance appeal and request a billing hold.",
+      },
+      {
+        q: "What if I don't recognize a procedure on my EOB?",
+        a: "Call both the provider's billing department and your insurer immediately—coding errors or fraudulent claims must be corrected.",
+      },
+    ],
+  },
+  {
+    slug: "credit-card-minimum-payment-warning",
+    title: "How to Read a Credit Card 'Minimum Payment Warning' Box",
+    subtitle: "Why paying the minimum traps $8,000 of debt for 20+ years—and how one extra payment breaks it.",
+    sourceTradition: "CFPB.gov CARD Act Disclosure Rules",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "At 24% APR, minimum payments are engineered to maximize interest revenue—not to get you out of debt.",
+    diagramType: "drawdown",
+    regimeId: "bear-capitulation-2008",
+    regimeLabel: "Compare Debt vs. Investing Math",
+    deepAnalysis: [
+      "Thanks to the federal Credit CARD Act, every US credit card statement must include a 'Minimum Payment Warning' box showing two numbers side-by-side: (1) how many years and total dollars it takes if you pay only the minimum, and (2) the fixed monthly payment required to pay off the balance in 36 months.",
+      "Because credit card interest compounds daily (Average Daily Balance × APR ÷ 365) and minimum payments shrink as your balance falls, a $6,000 balance at 24.99% APR can take 18–22 years to pay off via minimums—costing more than double the original purchases in pure interest.",
+    ],
+    workedExample: {
+      title: "Worked Example: $6,000 Balance at 24.99% APR",
+      scenario:
+        "You carry $6,000 on a US credit card at 24.99% APR with a minimum payment of interest + 1% of principal (~$185 initially, shrinking each month).",
+      steps: [
+        "Paying only the minimum takes ~21 years and costs ~$8,900+ in total interest ($14,900+ total paid).",
+        "Switching to the 36-month payment shown in your statement's Warning Box (~$238/month) clears the debt in 3 years with ~$2,580 interest—saving over $6,300 and 18 years.",
+        "Every extra $100/month directed to the highest-APR card earns a guaranteed, tax-free 24.99% return.",
+      ],
+      takeaway:
+        "Always check the 36-month column in your statement's Minimum Payment Warning box and pay at least that amount.",
+    },
+    rules: [
+      {
+        heading: "1. Never Pay Just the Minimum—Fix Your Payment Above It",
+        summary:
+          "Even if the statement minimum drops next month, keep paying the same fixed dollar amount.",
+      },
+      {
+        heading: "2. Pay Prior to Statement Closing Date to Lower FICO Utilization",
+        summary:
+          "Paying down balances 3 days before the statement closes lowers the reported balance to credit bureaus.",
+      },
+      {
+        heading: "3. Stop New Charges on Any Card Carrying a Balance",
+        summary:
+          "Once you carry a balance, you lose your grace period—new purchases accrue 24%+ interest from Day 1.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Thinking a 0% APR retail financing offer is 'free' if you miss the payoff deadline",
+        fix: "Watch for 'Deferred Interest' clauses—leaving $1 unpaid at promo end can trigger retroactive 29% interest on the original purchase.",
+      },
+      {
+        mistake: "Investing in stocks at 8% while paying 24% APR credit card interest",
+        fix: "Use our Pay Debt vs. Invest Calculator—paying 24% debt is an unbeatable guaranteed return.",
+      },
+      {
+        mistake: "Closing your oldest paid-off card immediately",
+        fix: "Keep zero-fee old cards open with a tiny recurring bill on autopay to preserve credit history length.",
+      },
+    ],
+    tableTitle: "Statement Warning Box Breakdown ($6,000 @ 24.99% APR)",
+    tableHeaders: ["Strategy", "Time to Pay Off", "Total Interest Paid"],
+    tableRows: [
+      ["Minimum Payment Only", "~21 years", "~$8,900+"],
+      ["36-Month Warning Box Payment ($238/mo)", "3.0 years", "~$2,580"],
+      ["Aggressive ($400/mo)", "1.5 years", "~$1,240"],
+    ],
+    faqs: [
+      {
+        q: "How is credit card interest calculated daily?",
+        a: "Your APR is divided by 365 to get a Daily Periodic Rate, multiplied by your Average Daily Balance each day of the billing cycle.",
+      },
+      {
+        q: "Does paying my statement balance in full every month cost $0 interest?",
+        a: "Yes—paying the full Statement Balance by the due date preserves your grace period and costs zero interest.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-read-brokerage-1099-b",
+    title: "How to Read a Brokerage Form 1099-B (Wash Sales & Cost Basis)",
+    subtitle: "Decoding Short-Term vs. Long-Term boxes, Covered Shares, and Box 1g Wash-Sale disallowances.",
+    sourceTradition: "IRS.gov Form 1099-B & Form 8949 Instructions",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "A wash sale in Box 1g does not destroy your tax loss permanently—it defers it by adding the loss to your replacement shares' cost basis.",
+    diagramType: "tax-form-1099b",
+    regimeId: "momentum-breakout-2023",
+    regimeLabel: "Practice Disciplined Trading Entries",
+    deepAnalysis: [
+      "Every February, US brokerages issue Form 1099-B (often inside a Consolidated 1099) detailing every stock, ETF, or option sale in a taxable account during the prior year. The IRS receives an exact copy, grouping sales into Short-Term (held ≤ 1 year, taxed at ordinary income rates) and Long-Term (held > 1 year, taxed at lower 0%/15%/20% rates).",
+      "Two columns cause the most tax headaches: Cost Basis (Box 1e) and Wash Sale Loss Disallowed (Box 1g). If you sell a stock at a loss and buy a substantially identical security within 30 days before or after the sale (a 61-day window), Box 1g flags the disallowed loss so you cannot deduct it that tax year—until you close the replacement position without re-triggering a wash sale.",
+    ],
+    workedExample: {
+      title: "Worked Example: Form 1099-B With a $2,000 Wash Sale (Box 1g)",
+      scenario:
+        "You buy 100 shares of XYZ for $11,000, sell them Dec 10 for $9,000 (-$2,000 loss), then buy back 100 shares Dec 20 for $9,200.",
+      steps: [
+        "Form 1099-B reports: Box 1d Proceeds = $9,000, Box 1e Cost Basis = $11,000, Box 1g Wash Sale Disallowed = $2,000.",
+        "You cannot deduct the -$2,000 loss on this year's return; net reportable loss = $0.",
+        "Instead, the disallowed $2,000 is added to your Dec 20 shares' basis ($9,200 + $2,000 = $11,200). When you later sell those shares and wait 31+ days, you get the full tax benefit.",
+      ],
+      takeaway:
+        "Wait 31 days before repurchasing a losing stock—or swap into a different non-identical index ETF immediately during tax-loss harvesting.",
+    },
+    rules: [
+      {
+        heading: "1. Hold Winning Positions > 366 Days When Practical",
+        summary:
+          "Crossing the 1-year mark drops federal tax from ordinary income rates (up to 37%) to 0%/15%/20% long-term rates.",
+      },
+      {
+        heading: "2. Never Repurchase in an IRA Within 30 Days of a Taxable Loss",
+        summary:
+          "Buying the same stock in your Roth/Traditional IRA within 30 days of selling at a loss in taxable permanently destroys the basis adjustment.",
+      },
+      {
+        heading: "3. Verify Cost Basis on Old 'Noncovered' Shares or RSUs",
+        summary:
+          "If Box 1e is blank on employer RSUs/ESPP shares, enter your true W-2 vest basis on Form 8949 so you don't get taxed twice.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Forgetting to report RSU cost basis when Box 1e shows $0 or 'Noncovered'",
+        fix: "Check your broker's 'Supplemental Stock Plan' PDF for the adjusted cost basis already taxed on your W-2.",
+      },
+      {
+        mistake: "Triggering wash sales via automatic dividend reinvestment (DRIP)",
+        fix: "Turn off DRIP on a position 31 days before harvesting a tax loss.",
+      },
+      {
+        mistake: "Filing taxes before receiving corrected 1099-Bs in late February/March",
+        fix: "Wait until mid-March if you hold REITs, ETFs, or mutual funds that frequently issue revised 1099s.",
+      },
+    ],
+    tableTitle: "Form 1099-B Key Boxes (Primary Source: IRS.gov)",
+    tableHeaders: ["Box", "Field", "What to Check"],
+    tableRows: [
+      ["Box 1b / 1c", "Date Acquired & Sold", "Confirms Short-Term (≤1 yr) vs. Long-Term (>1 yr)"],
+      ["Box 1d", "Proceeds", "Total sale cash received"],
+      ["Box 1e", "Cost or Other Basis", "Original purchase cost (verify on RSUs)"],
+      ["Box 1g", "Wash Sale Loss Disallowed", "Loss deferred into replacement basis"],
+      ["Box 5", "Noncovered Security", "Means basis may NOT be reported to IRS"],
+    ],
+    faqs: [
+      {
+        q: "How much net capital loss can I deduct against ordinary income per year?",
+        a: "Up to $3,000 per year ($1,500 if Married Filing Separately), with unlimited remaining losses carried forward indefinitely.",
+      },
+      {
+        q: "Does selling SPY at a loss and buying VOO trigger a wash sale?",
+        a: "They track the same S&P 500 index, so conservative tax advisors treat them as potentially identical; swapping SPY for a Total Market (VTI) or Russell 1000 ETF is safer.",
+      },
+    ],
+  },
 ];
 
 export interface AcademyStage {
@@ -1764,8 +2461,17 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "eighth-wonder-compounding": 1,
   "how-to-build-passive-income": 1,
   "how-to-read-us-paystub": 2,
+  "how-to-fill-out-form-w4": 2,
+  "how-to-read-w2-box-by-box": 2,
+  "form-1099-nec-vs-1099-k": 2,
+  "how-to-read-401k-fee-disclosure": 2,
   "us-dollar-waterfall": 2,
   "treasury-bills-state-tax-edge": 2,
+  "how-to-read-medical-eob": 1,
+  "credit-card-minimum-payment-warning": 1,
+  "how-to-read-mortgage-loan-estimate": 3,
+  "how-to-read-closing-disclosure": 3,
+  "how-to-read-brokerage-1099-b": 3,
   "how-to-invest-in-stocks": 3,
   "how-to-invest-in-sp500": 3,
   "margin-of-safety": 3,

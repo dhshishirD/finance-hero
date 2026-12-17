@@ -41,12 +41,16 @@ export default function CompendiumArticlePage({
   const entry = getCompendiumEntry(params.slug);
   if (!entry) notFound();
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://finance-hero-6mvv.vercel.app";
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: entry.title,
       description: entry.subtitle,
+      image: `${baseUrl}/learn/${entry.slug}/opengraph-image`,
       author: {
         "@type": "Organization",
         name: "Finance Hero",

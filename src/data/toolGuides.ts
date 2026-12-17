@@ -239,6 +239,31 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "how-to-invest-in-sp500",
     relatedLearnLabel: "Read: How to Invest in the S&P 500",
   },
+  {
+    slug: "paycheck-calculator",
+    title: "US Paycheck & W-4 Take-Home Estimator",
+    metaTitle: "US Paycheck & W-4 Take-Home Calculator — Finance Hero",
+    metaDescription:
+      "Estimate your US take-home paycheck after pre-tax 401(k), HSA, FICA payroll taxes (6.2% + 1.45%), progressive federal brackets, and state tax.",
+    eyebrow: "Official Document Companion",
+    headline: "US Paycheck & W-4 Take-Home Estimator",
+    intro:
+      "See how pre-tax 401(k) and HSA deductions shrink your taxable wages while FICA and progressive federal brackets determine your net direct deposit.",
+    formulaTitle: "Net Paycheck Formula",
+    formulaText: "Net Pay = Gross − Pre-Tax (401k/HSA) − FICA (7.65%) − Federal Tax − State Tax",
+    faqs: [
+      {
+        q: "Does contributing to a Traditional 401(k) reduce FICA taxes?",
+        a: "No—Traditional 401(k) contributions reduce federal/state income tax, while Section 125 payroll HSA and health premiums reduce both income tax and FICA.",
+      },
+      {
+        q: "Why is my effective federal tax rate lower than my tax bracket?",
+        a: "Because of the standard deduction and progressive brackets—only dollars above each bracket threshold are taxed at the higher rate.",
+      },
+    ],
+    relatedLearnSlug: "how-to-read-us-paystub",
+    relatedLearnLabel: "Read: How to Read a US Paystub Line-by-Line",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {

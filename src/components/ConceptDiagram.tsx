@@ -355,6 +355,95 @@ export function ConceptDiagram({ type }: { type: DiagramType }) {
     );
   }
 
+  if (type === "w2-anatomy") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Official IRS Form W-2 Box Anatomy (Why Box 1 ≠ Box 3 &amp; 5)
+        </p>
+        <svg viewBox="0 0 600 220" className="w-full h-auto">
+          <rect x="40" y="25" width="245" height="72" rx="6" fill="#FFFFFF" stroke="#0F2537" strokeWidth="1.5" />
+          <text x="54" y="47" fontSize="10" fill="#767670" fontWeight="600">BOX 1 · FEDERAL TAXABLE WAGES</text>
+          <text x="54" y="68" fontSize="15" fontFamily="monospace" fontWeight="700" fill="#0F2537">$70,920</text>
+          <text x="54" y="84" fontSize="10" fill="#4A4A46">Excludes 401(k) + HSA + Health</text>
+
+          <rect x="315" y="25" width="245" height="72" rx="6" fill="#FFFFFF" stroke="#1B6B4A" strokeWidth="1.5" />
+          <text x="329" y="47" fontSize="10" fill="#767670" fontWeight="600">BOX 3 &amp; 5 · FICA WAGES (SS + MED)</text>
+          <text x="329" y="68" fontSize="15" fontFamily="monospace" fontWeight="700" fill="#1B6B4A">$75,600</text>
+          <text x="329" y="84" fontSize="10" fill="#4A4A46">401(k) IS still taxed for FICA</text>
+
+          <rect x="40" y="120" width="520" height="74" rx="6" fill="#FFFFFF" stroke="#9A7B3E" strokeWidth="1.5" />
+          <text x="54" y="142" fontSize="10" fill="#9A7B3E" fontWeight="600">BOX 12 · KEY TAX-SHELTER CODES</text>
+          <text x="54" y="164" fontSize="11" fontFamily="monospace" fill="#141413">Code D: Traditional 401(k)   |   Code W: HSA   |   Code DD: Health Insurance</text>
+          <text x="54" y="182" fontSize="10" fill="#767670">Code DD is informational only — not taxable income.</text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "loan-estimate-junk-fees") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · CFPB Mortgage Loan Estimate Page 2 Fee Inspection
+        </p>
+        <svg viewBox="0 0 600 220" className="w-full h-auto">
+          <rect x="40" y="28" width="160" height="150" rx="6" fill="#FFFFFF" stroke="#B3261E" strokeWidth="1.5" />
+          <text x="120" y="52" textAnchor="middle" fontSize="11" fill="#B3261E" fontWeight="600">Box A · Origination</text>
+          <text x="120" y="72" textAnchor="middle" fontSize="10" fill="#4A4A46">Lender Junk Fees</text>
+          <text x="120" y="96" textAnchor="middle" fontSize="10" fill="#4A4A46">Points, Processing,</text>
+          <text x="120" y="112" textAnchor="middle" fontSize="10" fill="#4A4A46">Underwriting</text>
+          <text x="120" y="156" textAnchor="middle" fontSize="11" fill="#B3261E" fontWeight="600">NEGOTIATE / SHOP</text>
+
+          <rect x="220" y="28" width="160" height="150" rx="6" fill="#FFFFFF" stroke="#9A7B3E" strokeWidth="1.5" />
+          <text x="300" y="52" textAnchor="middle" fontSize="11" fill="#9A7B3E" fontWeight="600">Box C · Services</text>
+          <text x="300" y="72" textAnchor="middle" fontSize="10" fill="#4A4A46">You Can Shop For</text>
+          <text x="300" y="96" textAnchor="middle" fontSize="10" fill="#4A4A46">Title Insurance,</text>
+          <text x="300" y="112" textAnchor="middle" fontSize="10" fill="#4A4A46">Settlement Agent</text>
+          <text x="300" y="156" textAnchor="middle" fontSize="11" fill="#9A7B3E" fontWeight="600">10% TOLERANCE CAP</text>
+
+          <rect x="400" y="28" width="160" height="150" rx="6" fill="#FFFFFF" stroke="#0F2537" strokeWidth="1.5" />
+          <text x="480" y="52" textAnchor="middle" fontSize="11" fill="#0F2537" fontWeight="600">Box F &amp; G · Escrows</text>
+          <text x="480" y="72" textAnchor="middle" fontSize="10" fill="#4A4A46">Your Own Prepaids</text>
+          <text x="480" y="96" textAnchor="middle" fontSize="10" fill="#4A4A46">Property Tax &amp;</text>
+          <text x="480" y="112" textAnchor="middle" fontSize="10" fill="#4A4A46">Home Insurance</text>
+          <text x="480" y="156" textAnchor="middle" fontSize="11" fill="#0F2537" fontWeight="600">SAME ACROSS LENDERS</text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === "tax-form-1099b") {
+    return (
+      <div className="rounded-xl border border-hairline bg-alabaster p-5">
+        <p className="text-xs font-medium uppercase tracking-wider text-mutedInk mb-3">
+          Visual Law · Form 1099-B Cost Basis &amp; Wash-Sale Adjustment (Box 1g)
+        </p>
+        <svg viewBox="0 0 600 215" className="w-full h-auto">
+          <rect x="45" y="40" width="150" height="64" rx="6" fill="#FFFFFF" stroke="#0F2537" strokeWidth="1.5" />
+          <text x="120" y="65" textAnchor="middle" fontSize="11" fill="#0F2537" fontWeight="600">Box 1d · Proceeds</text>
+          <text x="120" y="86" textAnchor="middle" fontSize="14" fontFamily="monospace" fill="#141413">$9,000</text>
+
+          <rect x="225" y="40" width="150" height="64" rx="6" fill="#FFFFFF" stroke="#0F2537" strokeWidth="1.5" />
+          <text x="300" y="65" textAnchor="middle" fontSize="11" fill="#0F2537" fontWeight="600">Box 1e · Cost Basis</text>
+          <text x="300" y="86" textAnchor="middle" fontSize="14" fontFamily="monospace" fill="#141413">$11,000</text>
+
+          <rect x="405" y="40" width="150" height="64" rx="6" fill="#FFFFFF" stroke="#B3261E" strokeWidth="1.5" />
+          <text x="480" y="65" textAnchor="middle" fontSize="11" fill="#B3261E" fontWeight="600">Box 1g · Wash Sale</text>
+          <text x="480" y="86" textAnchor="middle" fontSize="14" fontFamily="monospace" fill="#B3261E">+$2,000</text>
+
+          <rect x="45" y="130" width="510" height="58" rx="6" fill="#FFFFFF" stroke="#9A7B3E" strokeWidth="1.5" />
+          <text x="300" y="155" textAnchor="middle" fontSize="12" fill="#141413" fontWeight="600">
+            Disallowed $2,000 loss is added to the replacement shares&apos; basis (not lost forever)
+          </text>
+          <text x="300" y="174" textAnchor="middle" fontSize="10" fill="#767670">
+            Avoid triggering Box 1g by waiting 31+ days before repurchasing a substantially identical security.
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   if (type === "credit-yield-risk") {
     const tiers = [
       { label: "US T-Bills", yield: "4.5%", risk: "Sovereign", h: 55, fill: "#1B6B4A" },

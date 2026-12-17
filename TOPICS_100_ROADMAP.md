@@ -5,17 +5,17 @@
 
 ---
 
-## Pillar 1: Official US Documents (Line-by-Line Guides)
+## Pillar 1: Official US Documents (Line-by-Line Guides) — **COMPLETED (10/10)**
 - [x] 1. How to Read a US Paystub Line by Line (`/learn/how-to-read-us-paystub`)
-- [ ] 2. How to Fill Out a Form W-4 Correctly So You Don't Owe the IRS in April
-- [ ] 3. How to Read Your W-2 Box by Box (Boxes 1, 3, 5, 12 Codes Explained)
-- [ ] 4. How to Read a Form 1099-NEC vs. 1099-K Without Overpaying Taxes
-- [ ] 5. How to Read a Mortgage "Loan Estimate" to Spot Junk Fees Before Signing
-- [ ] 6. How to Read a Mortgage "Closing Disclosure" 3 Days Before Closing
-- [ ] 7. How to Read a 401(k) Plan Fee Disclosure (408(b)(2)) Notice
-- [ ] 8. How to Read an Explanation of Benefits (EOB) and Catch Medical Billing Errors
-- [ ] 9. How to Read a Credit Card Statement's "Minimum Payment Warning" Box
-- [ ] 10. How to Read a Brokerage 1099-B (Wash Sales, Cost Basis & Covered Shares)
+- [x] 2. How to Fill Out a Form W-4 Correctly (`/learn/how-to-fill-out-form-w4`)
+- [x] 3. How to Read Your W-2 Box by Box (`/learn/how-to-read-w2-box-by-box`)
+- [x] 4. Form 1099-NEC vs. 1099-K Without Overpaying (`/learn/form-1099-nec-vs-1099-k`)
+- [x] 5. How to Read a Mortgage "Loan Estimate" (`/learn/how-to-read-mortgage-loan-estimate`)
+- [x] 6. How to Read a Mortgage "Closing Disclosure" (`/learn/how-to-read-closing-disclosure`)
+- [x] 7. How to Read a 401(k) Plan Fee Disclosure (`/learn/how-to-read-401k-fee-disclosure`)
+- [x] 8. How to Read an Explanation of Benefits (EOB) (`/learn/how-to-read-medical-eob`)
+- [x] 9. Credit Card "Minimum Payment Warning" Box (`/learn/credit-card-minimum-payment-warning`)
+- [x] 10. How to Read a Brokerage 1099-B (`/learn/how-to-read-brokerage-1099-b`)
 
 ## Pillar 2: Paycheck, Tax Brackets & Legal Tax Math
 - [ ] 11. Marginal vs. Effective Tax Rate: Why a Raise Never Makes You Lose Money
@@ -124,3 +124,19 @@
 - [ ] 98. How to Check If a Financial Advisor Is a True Fiduciary (FINRA BrokerCheck)
 - [ ] 99. Fee-Only vs. Fee-Based vs. Commission Advisors
 - [ ] 100. The 1-Page US Financial Plan: Everything You Need on One Sheet
+
+---
+
+## Publishing Phases (Batches A–F)
+
+Each phase pairs **high-intent US articles** (with custom SVG diagrams, Direct Answer boxes, worked dollar math, and `.gov` citations) with **1 dedicated interactive calculator** so every release enriches both `/learn` and `/tools`.
+
+| Phase | Focus & Pillars | Topics Covered | Companion Tool to Build (`/tools`) |
+| :--- | :--- | :--- | :--- |
+| **Phase A** | **Official US Paperwork** (Pillar 1) | `#2–10` (W-4, W-2, 1099-NEC/K, Loan Estimate, Closing Disclosure, 408(b)(2), EOB, 1099-B) | **US Paycheck & W-4 Take-Home Estimator** |
+| **Phase B** | **Tax Brackets & High-Yield Cash** (Pillars 2 & 3) | `#11–20` (Marginal vs. Effective, Capital Gains, Wash-Sale, Safe Harbor) + `#23–30` (HYSA vs. T-Bills, FDIC vs. SIPC, I-Bonds) | **Marginal vs. Effective Tax Bracket Visualizer** |
+| **Phase C** | **Credit, Debt & Account Arbitrage** (Pillars 4 & 5) | `#31–40` (FICO, 84-Mo Auto Loan, Lease vs. Buy) + `#42, #44–50` (Backdoor Roth, HSA Shoebox, 5-Year Rules) | **Debt Avalanche vs. Snowball Calculator** |
+| **Phase D** | **Homebuying & Real Estate Math** (Pillar 7) | `#61–70` (Rent vs. Buy 5% Rule, PMI Removal, 15 vs. 30-Yr Mortgage, Points, 1031, Sec. 121) | **Rent vs. Buy 10-Year Net Worth Calculator** |
+| **Phase E** | **Freelancers, LLCs & 1099s** (Pillar 8) | `#71–80` (W-2 vs. 1099 Break-Even, Solo 401k vs. SEP, 1040-ES, S-Corp, QBI 20%) | **W-2 vs. 1099 Break-Even Rate Calculator** |
+| **Phase F** | **Insurance, FIRE & Scam Defense** (Pillars 6, 9, 10) | `#56–60, #81–88, #90, #93–95, #97–100` (Term vs. Whole Life, Sequence Risk, Roth Ladder, Scam Defense) | **Sequence of Returns Risk Simulator** |
+
