@@ -389,6 +389,31 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "rent-vs-buy-5-percent-rule",
     relatedLearnLabel: "Read: Renting vs. Buying & The 5% Rule",
   },
+  {
+    slug: "w2-vs-1099-calculator",
+    title: "W-2 vs. 1099 Break-Even Rate Calculator",
+    metaTitle: "W-2 vs. 1099 Contractor Break-Even Rate Calculator — Finance Hero",
+    metaDescription:
+      "Calculate the minimum 1099 hourly rate required to match a W-2 salary after 15.3% self-employment tax, health insurance, 401(k) match, and unpaid PTO.",
+    eyebrow: "1099 & Freelance Math",
+    headline: "W-2 vs. 1099 Break-Even Hourly Rate Calculator",
+    intro:
+      "Converting from W-2 to 1099 requires charging 1.35× to 1.65× your nominal hourly W-2 wage just to break even after taxes, benefits, and unpaid time off.",
+    formulaTitle: "Contractor Break-Even Formula",
+    formulaText: "1099 Rate = (W-2 Salary + Benefits + 401k Match + 7.65% FICA + Biz Overhead) ÷ Billable Hours",
+    faqs: [
+      {
+        q: "Why must a 1099 contractor charge more than a W-2 employee?",
+        a: "1099 contractors pay the employer half of FICA (7.65%), buy their own health insurance, receive zero paid PTO, and lose unbillable admin hours.",
+      },
+      {
+        q: "How many billable hours per year is realistic for a full-time freelancer?",
+        a: "Typically 1,500 to 1,750 billable hours per year after accounting for 2–4 weeks off and 5–8 hours/week of admin, invoicing, and client sales.",
+      },
+    ],
+    relatedLearnSlug: "w2-vs-1099-contractor-breakeven",
+    relatedLearnLabel: "Read: W-2 vs. 1099 Contractor Guide",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {

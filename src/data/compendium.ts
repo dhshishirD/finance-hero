@@ -3346,6 +3346,387 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "w2-vs-1099-contractor-breakeven",
+    title: "W-2 vs. 1099 Contractor: How Much More You Must Charge",
+    subtitle: "Why $50/hr on a W-2 requires $70–$80/hr on a 1099 just to break even after taxes and benefits.",
+    sourceTradition: "IRS.gov Self-Employment & Contractor Economics",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "A 1099 rate must cover your salary PLUS employer FICA (7.65%), health insurance, 401(k) match, unpaid PTO, and unbillable admin hours.",
+    diagramType: "w2-anatomy",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Calculate Your Rate in W-2 vs 1099 Tool",
+    deepAnalysis: [
+      "Employees who switch to independent contracting often multiply their old hourly wage by 1.15× and wonder why they feel broke. On a W-2, your employer quietly pays 7.65% matching FICA payroll tax, subsidizes $6,000–$12,000/year in health insurance, matches 3%–5% into your 401(k), and pays you for 20+ days of PTO and holidays.",
+      "As a 1099 contractor, you pay both halves of FICA (15.3% SE tax), buy your own health plan, fund your own retirement, earn $0 when sick or on vacation, and spend 15%–25% of your week on unpaid invoicing, accounting, and client acquisition. Most consultants need a 1.40× to 1.65× hourly multiplier simply to maintain identical take-home wealth.",
+    ],
+    workedExample: {
+      title: "Worked Example: Replacing a $95,000 W-2 Job ($46/hr Nominal)",
+      scenario:
+        "A $95,000 W-2 employee receives $7,200/yr health insurance, a 4% ($3,800) 401(k) match, and 20 days PTO/holidays.",
+      steps: [
+        "True W-2 Compensation = $95,000 + $7,200 health + $3,800 match + $7,268 employer FICA = $113,268/yr.",
+        "Adding $3,000/yr business software/liability overhead = $116,268 required annual gross.",
+        "At 48 working weeks × 35 billable hrs/wk (1,680 hrs) = $70/hr pure break-even (1.52× nominal W-2), or $80/hr target with a 15% risk margin.",
+      ],
+      takeaway:
+        "Run our W-2 vs. 1099 Break-Even Calculator before quoting any US consulting contract.",
+    },
+    rules: [
+      {
+        heading: "1. Quote on 1,500–1,700 Billable Hours, Not 2,080",
+        summary:
+          "Nobody bills 40 hours every single week for 52 weeks without burnout or gaps between clients.",
+      },
+      {
+        heading: "2. Open a Separate Business Checking & 30% Tax Reserve",
+        summary:
+          "Transfer 25%–30% of every paid invoice immediately into T-Bills or a business HYSA for Form 1040-ES.",
+      },
+      {
+        heading: "3. Leverage Solo 401(k) & QBI 20% Deductions",
+        summary:
+          "Proper tax planning (Solo 401k + Section 199A QBI) is how 1099 earners pull ahead of W-2 peers.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Accepting a 1099 contract at your old W-2 hourly rate",
+        fix: "Explain to the client that independent rates cover payroll taxes, insurance, and zero-benefits overhead.",
+      },
+      {
+        mistake: "Waiting until April to realize you owe 15.3% SE tax + income tax",
+        fix: "Pay quarterly estimated taxes using IRS Safe Harbor rules.",
+      },
+      {
+        mistake: "Skipping general/professional liability insurance",
+        fix: "A basic E&O or LLC structure protects personal savings from contract disputes.",
+      },
+    ],
+    tableTitle: "W-2 vs. 1099 Hidden Cost Breakdown",
+    tableHeaders: ["Cost Item", "W-2 Employee", "1099 Contractor"],
+    tableRows: [
+      ["FICA / SE Tax", "7.65% (employer pays other 7.65%)", "15.3% (on 92.35% net profit)"],
+      ["Health & 401(k) Match", "Employer-subsidized", "100% self-funded"],
+      ["Paid Time Off", "2–4+ weeks paid", "$0 when not billing"],
+    ],
+    faqs: [
+      {
+        q: "Can a 1099 contractor deduct health insurance premiums?",
+        a: "Yes—the Self-Employed Health Insurance Deduction lets eligible 1099 earners deduct premiums above-the-line on Schedule 1.",
+      },
+      {
+        q: "Do I need an LLC before taking 1099 work?",
+        a: "No—you can start immediately as a Sole Proprietor using your SSN/EIN, though a single-member LLC adds liability separation.",
+      },
+    ],
+  },
+  {
+    slug: "solo-401k-vs-sep-ira",
+    title: "Solo 401(k) vs. SEP IRA: Which Shelters More Income?",
+    subtitle: "Why a Solo 401(k) lets moderate-income freelancers shelter nearly double what a SEP IRA allows.",
+    sourceTradition: "IRS.gov Publication 560 · Retirement Plans for Small Business",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "At $60,000–$120,000 of freelance profit, a Solo 401(k) dramatically beats a SEP IRA—and preserves your Backdoor Roth path.",
+    diagramType: "capital-ladder",
+    regimeId: "liquidity-shock-2020",
+    regimeLabel: "Model Retirement Compounding",
+    deepAnalysis: [
+      "Self-employed earners with no full-time W-2 employees have two powerhouse retirement options: the SEP IRA and the Solo 401(k) (One-Participant 401k). While both share the same overall annual ceiling (~$70,000+ depending on age/year), how you reach that ceiling differs dramatically.",
+      "A SEP IRA only allows 'employer' profit-sharing contributions—capped at 20% of net self-employment earnings (after the half-SE-tax adjustment). A Solo 401(k) lets you contribute BOTH as the 'employee' (100% of net earnings up to the $24,500 employee limit) AND as the 'employer' (20% profit sharing). Even better, Solo 401(k)s offer Roth buckets and do NOT trigger the Backdoor Roth IRA Pro-Rata Rule.",
+    ],
+    workedExample: {
+      title: "Worked Example: $80,000 Net Schedule C Freelance Profit",
+      scenario:
+        "A solo consultant earns $80,000 net profit (~$74,347 after half-SE-tax deduction) and wants to shelter maximum retirement dollars.",
+      steps: [
+        "SEP IRA Maximum: Limited strictly to 20% × $74,347 = ~$14,869.",
+        "Solo 401(k) Maximum: $24,500 employee deferral + ~$14,869 employer profit-sharing = ~$39,369 sheltered!",
+        "The Solo 401(k) lets you shelter +$24,500 MORE on the exact same $80,000 freelance profit.",
+      ],
+      takeaway:
+        "Choose a Solo 401(k) over a SEP IRA unless you have W-2 employees (other than a spouse) or need an ultra-late post-year-end setup.",
+    },
+    rules: [
+      {
+        heading: "1. Open Your Solo 401(k) Before December 31",
+        summary:
+          "To make employee deferrals for the current tax year, adopt the Solo 401(k) plan before Dec 31.",
+      },
+      {
+        heading: "2. Keep Backdoor Roth Clear With a Solo 401(k)",
+        summary:
+          "SEP IRA balances count toward the Form 8606 Pro-Rata Rule; Solo 401(k) balances do NOT.",
+      },
+      {
+        heading: "3. File Form 5500-EZ Once Balance Crosses $250,000",
+        summary:
+          "Once combined Solo 401(k) assets exceed $250k at year-end, file the simple Form 5500-EZ by July 31.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Opening a SEP IRA and accidentally wrecking your Backdoor Roth IRA",
+        fix: "Roll SEP IRA funds into a Solo 401(k) before Dec 31 to clear the Pro-Rata trap.",
+      },
+      {
+        mistake: "Contributing 25% of gross Schedule C profit instead of 20% of adjusted net",
+        fix: "The '25% of W-2 compensation' rule translates to ~20% of net Schedule C profit for sole proprietors.",
+      },
+      {
+        mistake: "Forgetting to coordinate employee 401(k) limits if you also have a day-job W-2 401(k)",
+        fix: "The $24,500 employee limit is shared per person across ALL 401(k)s combined.",
+      },
+    ],
+    tableTitle: "Solo 401(k) vs. SEP IRA Comparison",
+    tableHeaders: ["Feature", "Solo 401(k)", "SEP IRA"],
+    tableRows: [
+      ["Max Shelter at $80k Profit", "~$39,369", "~$14,869"],
+      ["Roth Contribution Option", "Yes (many providers)", "Limited / less common"],
+      ["Triggers Backdoor Roth Pro-Rata?", "No", "Yes"],
+    ],
+    faqs: [
+      {
+        q: "Can I have both a W-2 401(k) and a Solo 401(k) for my side hustle?",
+        a: "Yes—your employee deferral limit is shared across both plans, while each unrelated employer gets its own employer profit-sharing room.",
+      },
+      {
+        q: "Can my spouse participate in my Solo 401(k)?",
+        a: "Yes—a spouse legitimately working in the business is the one exception allowed inside a Solo 401(k).",
+      },
+    ],
+  },
+  {
+    slug: "quarterly-estimated-taxes-1040-es",
+    title: "Quarterly Estimated Taxes (Form 1040-ES & IRS Safe Harbor)",
+    subtitle: "The 4 IRS payment dates and how the Safe Harbor rule guarantees zero underpayment penalties.",
+    sourceTradition: "IRS.gov Form 1040-ES & Safe Harbor Rules",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "Paying 100% of last year's total tax (110% if AGI > $150k) via withholding or quarterly payments legally shields you from IRS underpayment penalties.",
+    diagramType: "w2-anatomy",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Model Cash Flow in Paycheck Tool",
+    deepAnalysis: [
+      "The US tax system is 'pay-as-you-go.' While W-2 employees satisfy this automatically through payroll withholding, 1099 freelancers, landlords, and active traders expecting to owe $1,000+ at tax time must send quarterly estimated payments via Form 1040-ES (easily paid online at IRS.gov/payments).",
+      "Note that IRS 'quarters' are NOT spaced evenly every 3 months: Q1 covers Jan–Mar (due April 15), Q2 covers Apr–May (due June 15), Q3 covers Jun–Aug (due September 15), and Q4 covers Sep–Dec (due January 15). Using the Safe Harbor rule eliminates guessing when your income fluctuates wildly.",
+    ],
+    workedExample: {
+      title: "Worked Example: Using the 100% Safe Harbor Rule",
+      scenario:
+        "Last year your total federal tax (Form 1040 Line 24) was $16,000. This year your freelance income jumps and you expect to owe $28,000.",
+      steps: [
+        "Because last year's AGI was under $150,000, your Safe Harbor target is 100% of last year's tax ($16,000).",
+        "Send $4,000 × 4 quarters via IRS Direct Pay ($16,000 total) and park the extra $12,000 tax reserve in 4.5% US T-Bills.",
+        "Pay the remaining $12,000 on April 15 with $0 underpayment penalty—while keeping the T-Bill interest you earned all year.",
+      ],
+      takeaway:
+        "If you also have a W-2 job, raising W-2 Step 4(c) withholding counts as paid evenly all year—often skipping 1040-ES paperwork altogether.",
+    },
+    rules: [
+      {
+        heading: "1. Calendar All 4 Uneven IRS Due Dates",
+        summary:
+          "April 15, June 15, September 15, and January 15 (shifted to next business day on weekends/holidays).",
+      },
+      {
+        heading: "2. Pay Online via IRS Direct Pay or EFTPS",
+        summary:
+          "Save PDF confirmation numbers—paper checks get delayed or misapplied.",
+      },
+      {
+        heading: "3. Check Your State's Quarterly Vouchers Too",
+        summary:
+          "Most income-tax states require separate quarterly estimated payments alongside federal Form 1040-ES.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Assuming Q2 is due July 15 instead of June 15",
+        fix: "Q2 is only a 2-month period (April–May) and is due June 15.",
+      },
+      {
+        mistake: "Spending your 30% tax reserve during a slow month",
+        fix: "Keep tax reserves in a separate high-yield account or T-Bills.",
+      },
+      {
+        mistake: "Ignoring the 110% Safe Harbor threshold when AGI > $150k",
+        fix: "Check last year's Form 1040 Line 11; above $150k AGI ($75k MFS), Safe Harbor is 110% of prior year tax.",
+      },
+    ],
+    tableTitle: "Federal Form 1040-ES Quarterly Calendar",
+    tableHeaders: ["Quarter", "Income Period Covered", "IRS Due Date"],
+    tableRows: [
+      ["Q1", "Jan 1 – Mar 31", "April 15"],
+      ["Q2", "Apr 1 – May 31", "June 15"],
+      ["Q3", "Jun 1 – Aug 31", "September 15"],
+      ["Q4", "Sep 1 – Dec 31", "January 15 (next year)"],
+    ],
+    faqs: [
+      {
+        q: "What if I earn almost all my income in Q4 (e.g., a December stock sale)?",
+        a: "File Form 2210 Schedule AI (Annualized Income Installment Method) so you aren't penalized for Q1–Q3.",
+      },
+      {
+        q: "Is there a fee to pay quarterly taxes on IRS.gov?",
+        a: "IRS Direct Pay from a checking/savings account is 100% free (credit cards charge ~1.8%–2% processing fees).",
+      },
+    ],
+  },
+  {
+    slug: "llc-vs-scorp-tax-breakeven",
+    title: "Single-Member LLC vs. S-Corp Election: Break-Even Income",
+    subtitle: "At what freelance profit does electing S-Corp status actually save more in SE tax than it costs in payroll?",
+    sourceTradition: "IRS.gov Form 2553 & Reasonable Compensation Rules",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "An S-Corp only saves money once 15.3% self-employment tax savings on owner distributions exceed $2,500–$3,500 in payroll, CPA, and state fees.",
+    diagramType: "index-fee-drag",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Compare W-2 vs 1099 Economics",
+    deepAnalysis: [
+      "A default Single-Member LLC is a 'disregarded entity' for federal taxes—all net profit is taxed identically to a Sole Proprietorship, paying 15.3% Self-Employment tax on every dollar. By filing Form 2553 to elect S-Corporation tax status, an owner splits business profit into two buckets: (1) a 'Reasonable W-2 Salary' (subject to 15.3% FICA) and (2) Owner Distributions (exempt from 15.3% SE tax).",
+      "However, an S-Corp adds real overhead: running formal W-2 payroll ($600–$1,200/yr), filing a separate Form 1120-S corporate tax return ($1,000–$2,000/yr), potential state S-Corp franchise taxes (e.g., California's $800/yr minimum + 1.5% tax), and slightly lower QBI/Solo 401(k) room. Below ~$80,000–$100,000 of net profit, S-Corp paperwork often costs more than it saves.",
+    ],
+    workedExample: {
+      title: "Worked Example: $140,000 Net Business Profit (S-Corp vs. Default LLC)",
+      scenario:
+        "A consultant earns $140,000 net profit and sets a documented Reasonable W-2 Salary of $75,000, taking $65,000 as S-Corp distributions.",
+      steps: [
+        "Default LLC: Pays ~15.3% SE tax on 92.35% of $140,000 ≈ $19,780 SE tax.",
+        "S-Corp Election: Pays 15.3% FICA only on the $75,000 salary ($11,475) and $0 SE tax on the $65,000 distribution → saves ~$8,305 gross FICA.",
+        "Subtract ~$2,500 payroll/1120-S CPA fees and slight QBI/401k differences → ~$4,500–$5,500 true net annual tax savings.",
+      ],
+      takeaway:
+        "Wait until net profit reliably exceeds ~$85,000–$100,000/year before electing S-Corp status.",
+    },
+    rules: [
+      {
+        heading: "1. Pay a Defensible 'Reasonable Salary'",
+        summary:
+          "Paying yourself a $15,000 salary on $200,000 profit is an IRS audit magnet; document market salary data.",
+      },
+      {
+        heading: "2. Factor in State-Level S-Corp Taxes",
+        summary:
+          "States like California, Illinois, and New York City impose extra entity-level taxes on S-Corps.",
+      },
+      {
+        heading: "3. Watch the March 15 Form 2553 Deadline",
+        summary:
+          "To elect S-Corp status for the current calendar year, file Form 2553 within 2 months and 15 days (March 15).",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Electing S-Corp status when your net profit is only $40,000",
+        fix: "Stay a simple LLC/Sole Prop until net profit consistently clears ~$85k–$100k.",
+      },
+      {
+        mistake: "Forgetting that an S-Corp lowers your Section 199A QBI & Solo 401(k) base",
+        fix: "Run the combined FICA + QBI + CPA fee math with a CPA before filing Form 2553.",
+      },
+      {
+        mistake: "Taking distributions without running W-2 payroll all year",
+        fix: "Use automated payroll software (Gusto/ADP) to issue regular W-2 paychecks.",
+      },
+    ],
+    tableTitle: "Default LLC vs. S-Corp Election by Net Profit",
+    tableHeaders: ["Net Profit", "Recommended Structure", "Why"],
+    tableRows: [
+      ["Under $75,000", "Default LLC / Sole Prop", "Payroll & 1120-S fees eat FICA savings"],
+      ["$85,000 – $110,000", "Break-Even Zone", "Depends on state taxes & CPA fees"],
+      ["$120,000+", "Often S-Corp Wins", "Significant net FICA savings after overhead"],
+    ],
+    faqs: [
+      {
+        q: "Does an S-Corp give me better legal liability protection than a standard LLC?",
+        a: "No—an LLC already provides liability protection; S-Corp is purely a tax classification, not a separate legal shield.",
+      },
+      {
+        q: "Can I revoke an S-Corp election later if my income drops?",
+        a: "Yes, though you generally cannot re-elect S-Corp status for 5 years once revoked.",
+      },
+    ],
+  },
+  {
+    slug: "section-199a-qbi-deduction",
+    title: "Section 199A (QBI) 20% Pass-Through Deduction Explained",
+    subtitle: "How freelancers, LLCs, and S-Corp owners deduct up to 20% of qualified business profit.",
+    sourceTradition: "IRS.gov Form 8995 & Section 199A Rules",
+    readTime: "5 min · visual + worked math",
+    axiom:
+      "Under Section 199A, eligible pass-through business owners can deduct up to 20% of Qualified Business Income—even when taking the Standard Deduction.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Compare W-2 vs 1099 Economics",
+    deepAnalysis: [
+      "Enacted to give small business owners tax parity with corporate tax cuts, Section 199A lets Sole Proprietors, LLCs, Partnerships, and S-Corp owners deduct up to 20% of their Qualified Business Income (QBI) on Form 8995. Crucially, this is NOT an itemized deduction—you get it alongside the Standard Deduction.",
+      "For Specified Service Trades or Businesses (SSTBs—such as doctors, lawyers, consultants, financial advisors, and creatives), the 20% deduction begins phasing out once taxable income crosses ~$197k (Single) or ~$394k (Married Filing Jointly). Keeping taxable income below that threshold via Solo 401(k) contributions can preserve the full 20% QBI deduction.",
+    ],
+    workedExample: {
+      title: "Worked Example: $90,000 Net Freelance Profit (Form 8995)",
+      scenario:
+        "A single 1099 software consultant earns $90,000 net profit, deducts $6,359 half-SE-tax and $15,000 Solo 401(k), leaving $68,641 QBI.",
+      steps: [
+        "QBI Base = Net Profit ($90,000) − half SE tax ($6,359) − Solo 401(k) ($15,000) = $68,641.",
+        "20% QBI Deduction = 20% × $68,641 = $13,728 federal income-tax deduction.",
+        "In the 22% marginal bracket, that single line on Form 8995 saves $3,020 in federal income tax.",
+      ],
+      takeaway:
+        "Remember QBI reduces federal income tax (not 15.3% self-employment tax), and S-Corp W-2 wages do not count as QBI.",
+    },
+    rules: [
+      {
+        heading: "1. Watch the SSTB Income Phase-Out Threshold",
+        summary:
+          "Use Traditional Solo 401(k) or HSA contributions to stay below the SSTB phase-out cliff.",
+      },
+      {
+        heading: "2. Know That S-Corp W-2 Salary Is Excluded From QBI",
+        summary:
+          "In an S-Corp, only the remaining profit above your W-2 salary qualifies for the 20% QBI deduction.",
+      },
+      {
+        heading: "3. Check Rental Real Estate Safe Harbor (250 Hours)",
+        summary:
+          "Landlords meeting IRS Notice 2019-07 recordkeeping rules can often claim 20% QBI on net rental income.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Thinking QBI reduces 15.3% Self-Employment tax",
+        fix: "Section 199A reduces federal INCOME tax only.",
+      },
+      {
+        mistake: "Forgetting to subtract half SE tax and Solo 401(k) before multiplying by 20%",
+        fix: "IRS Form 8995 requires subtracting retirement/SE adjustments from Schedule C profit first.",
+      },
+      {
+        mistake: "Missing QBI completely on self-prepared tax returns",
+        fix: "Verify Form 8995 appears on your Form 1040 Line 13 before e-filing.",
+      },
+    ],
+    tableTitle: "Section 199A QBI Quick Reference (IRS.gov)",
+    tableHeaders: ["Entity / Income", "Counts as QBI?", "Deduction Rate"],
+    tableRows: [
+      ["Schedule C / Single-Member LLC Profit", "Yes (net of SE/401k)", "Up to 20%"],
+      ["S-Corp Distribution Profit", "Yes", "Up to 20%"],
+      ["S-Corp Owner W-2 Salary", "No", "0%"],
+    ],
+    faqs: [
+      {
+        q: "Do W-2 employees get the 20% QBI deduction?",
+        a: "No—W-2 wages are ineligible; only pass-through business, freelance, and qualifying REIT/PTP dividends qualify.",
+      },
+      {
+        q: "Does QBI apply if I take the Standard Deduction?",
+        a: "Yes—Section 199A is claimed on top of the Standard Deduction.",
+      },
+    ],
+  },
 ];
 
 export interface AcademyStage {
@@ -3397,6 +3778,11 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "treasury-bills-state-tax-edge": 2,
   "how-to-read-medical-eob": 1,
   "credit-card-minimum-payment-warning": 1,
+  "w2-vs-1099-contractor-breakeven": 2,
+  "solo-401k-vs-sep-ira": 2,
+  "quarterly-estimated-taxes-1040-es": 2,
+  "llc-vs-scorp-tax-breakeven": 3,
+  "section-199a-qbi-deduction": 3,
   "how-to-read-mortgage-loan-estimate": 3,
   "how-to-read-closing-disclosure": 3,
   "how-to-read-brokerage-1099-b": 3,

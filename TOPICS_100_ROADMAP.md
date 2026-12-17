@@ -90,12 +90,12 @@
 - [x] 70. Section 121 Home Sale Exclusion (`/learn/section-121-home-sale-exclusion`)
 
 ## Pillar 8: Freelancers, Side Hustles, LLCs & 1099 Strategy
-- [ ] 71. W-2 vs. 1099 Contractor: How Much More You Must Charge to Break Even
-- [ ] 72. Solo 401(k) vs. SEP IRA: Which Shelters More Income Legally?
-- [ ] 73. How Quarterly Estimated Taxes Work (Form 1040-ES & Safe Harbor)
-- [ ] 74. Single-Member LLC vs. S-Corp Election: S-Corp Break-Even Income
+- [x] 71. W-2 vs. 1099 Contractor (`/learn/w2-vs-1099-contractor-breakeven` + `/tools/w2-vs-1099-calculator`)
+- [x] 72. Solo 401(k) vs. SEP IRA (`/learn/solo-401k-vs-sep-ira`)
+- [x] 73. Quarterly Estimated Taxes (`/learn/quarterly-estimated-taxes-1040-es`)
+- [x] 74. Single-Member LLC vs. S-Corp Election (`/learn/llc-vs-scorp-tax-breakeven`)
 - [ ] 75. The Home Office Deduction: Simplified vs. Actual Method
-- [ ] 76. Section 199A (QBI) 20% Pass-Through Deduction Explained
+- [x] 76. Section 199A (QBI) 20% Pass-Through Deduction (`/learn/section-199a-qbi-deduction`)
 - [ ] 77. Separating Business & Personal Finances (Corporate Veil)
 - [ ] 78. Tracking Mileage vs. Actual Vehicle Expenses for 1099 Workers
 - [ ] 79. Setting Up a Simple Bookkeeping & Tax-Reserve System (30% Rule)
