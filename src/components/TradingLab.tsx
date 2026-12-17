@@ -487,12 +487,12 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
       });
     } else if (engineState.trades.length > prevTradesLenRef.current) {
       const newestTrade = engineState.trades[0];
-      if (newestTrade && newestTrade.pnl > 0 && latestTradeDiagnosis?.verdict === "GOOD") {
+      if (newestTrade && newestTrade.realizedPnl > 0 && latestTradeDiagnosis?.verdict === "GOOD") {
         playCelebrationChord(soundEnabled);
         setCelebration({
           id: Date.now(),
           title: "Disciplined Win",
-          subtitle: `+$${newestTrade.pnl.toFixed(2)} — ${latestTradeDiagnosis.label}`,
+          subtitle: `+$${newestTrade.realizedPnl.toFixed(2)} — ${latestTradeDiagnosis.label}`,
         });
       } else if (latestTradeDiagnosis?.verdict === "NEEDS_WORK") {
         playRiskAlert(soundEnabled);
