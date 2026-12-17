@@ -67,7 +67,8 @@ export function CandlestickChart({
         horzLine: { color: "#9A7B3E", width: 1, style: 2 },
       },
       width: el.clientWidth,
-      height: 440,
+      height: window.innerWidth < 640 ? 320 : 440,
+      handleScroll: { pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
     });
 
     const candleSeries = chart.addCandlestickSeries({
@@ -127,7 +128,10 @@ export function CandlestickChart({
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         if (entry.contentRect.width > 0) {
-          chart.applyOptions({ width: entry.contentRect.width });
+          chart.applyOptions({
+            width: entry.contentRect.width,
+            height: window.innerWidth < 640 ? 320 : 440,
+          });
         }
       }
     });

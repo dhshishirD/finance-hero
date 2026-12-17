@@ -67,7 +67,7 @@ export function CelebrationPetals({ event, onDone }: CelebrationPetalsProps) {
       ))}
 
       {/* Quiet Wealth Celebration Toast */}
-      <div className="absolute right-5 top-20 max-w-sm rounded-xl border border-brass/50 bg-paper/95 px-4 py-3 shadow-lg backdrop-blur-sm">
+      <div className="absolute left-4 right-4 top-20 ml-auto max-w-sm rounded-xl border border-brass/50 bg-paper/95 px-4 py-3 shadow-lg backdrop-blur-sm sm:left-auto sm:right-5">
         <div className="flex items-start gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-brass">
             <Award className="h-5 w-5" />

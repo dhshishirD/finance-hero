@@ -1080,7 +1080,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
               >
                 ${currentBar.close.toFixed(2)}
               </span>
-              <span className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] text-mutedInk tabular-nums">
+              <span className="inline-flex w-full flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px] text-mutedInk tabular-nums sm:w-auto">
                 <span>O {currentBar.open.toFixed(2)}</span>
                 <span>H {currentBar.high.toFixed(2)}</span>
                 <span>L {currentBar.low.toFixed(2)}</span>

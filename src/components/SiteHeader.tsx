@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const NAV_ITEMS = [
   { href: "/simulator", label: "Trading Lab" },
   { href: "/tools", label: "Calculators" },
+  { href: "/states", label: "50 States" },
   { href: "/learn", label: "Academy" },
   { href: "/stories", label: "Chronicles" },
   { href: "/about", label: "Philosophy" },
@@ -35,7 +36,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-xs sm:text-sm transition-colors ${
+                className={`whitespace-nowrap py-2 sm:py-1 text-xs sm:text-sm transition-colors ${
                   active
                     ? "font-medium text-navy underline decoration-brass decoration-2 underline-offset-8"
                     : "text-slateInk hover:text-ink"
