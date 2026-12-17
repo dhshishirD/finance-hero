@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  ACADEMIC_CITATIONS,
   COMPENDIUM_ENTRIES,
   ENTRY_LEVEL_MAP,
   getCompendiumEntry,
@@ -290,6 +291,32 @@ export default function CompendiumArticlePage({
           ))}
         </div>
       </section>
+
+      {/* Empirical & Peer-Reviewed Citations */}
+      {ACADEMIC_CITATIONS[entry.slug] && (
+        <section className="space-y-4">
+          <h2 className="font-serif text-2xl font-medium text-ink">
+            Empirical &amp; Academic Foundation
+          </h2>
+          <div className="space-y-3 rounded-xl border border-hairline bg-paper p-5">
+            {ACADEMIC_CITATIONS[entry.slug].map((cite, idx) => (
+              <div
+                key={idx}
+                className="border-b border-hairline pb-3 last:border-b-0 last:pb-0"
+              >
+                <p className="text-xs font-medium text-navy">
+                  {cite.authors} ({cite.year}).{" "}
+                  <span className="italic">“{cite.title}”</span> ·{" "}
+                  <span className="text-mutedInk">{cite.journal}</span>
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slateInk">
+                  {cite.finding}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Trading Lab Bridge */}
       <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-navy/20 bg-alabaster p-6 sm:flex-row sm:items-center">

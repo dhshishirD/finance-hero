@@ -13,6 +13,8 @@ import { DebtVsInvestCalculator } from "@/components/DebtVsInvestCalculator";
 import { FeeKillerCalculator } from "@/components/FeeKillerCalculator";
 import { PaycheckCalculator } from "@/components/PaycheckCalculator";
 import { TaxBracketCalculator } from "@/components/TaxBracketCalculator";
+import { SequenceRiskCalculator } from "@/components/SequenceRiskCalculator";
+import { KellyCalculator } from "@/components/KellyCalculator";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -86,6 +88,8 @@ export default function ToolDetailPage({
       {guide.slug === "fee-killer-calculator" && <FeeKillerCalculator />}
       {guide.slug === "paycheck-calculator" && <PaycheckCalculator />}
       {guide.slug === "tax-bracket-calculator" && <TaxBracketCalculator />}
+      {guide.slug === "sequence-risk-calculator" && <SequenceRiskCalculator />}
+      {guide.slug === "kelly-criterion-calculator" && <KellyCalculator />}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="rounded-xl border border-hairline bg-alabaster p-6 lg:col-span-5">

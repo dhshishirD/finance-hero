@@ -38,6 +38,13 @@ export interface CompendiumEntry {
   tableHeaders: string[];
   tableRows: string[][];
   faqs: { q: string; a: string }[];
+  academicCitations?: {
+    authors: string;
+    year: string;
+    title: string;
+    journal: string;
+    finding: string;
+  }[];
 }
 
 export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
@@ -1266,6 +1273,7 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  // Adding academic citations below via shared lookup
   {
     slug: "risk-management-in-trading",
     title: "Risk Management in Trading: The Complete Playbook",
@@ -2797,6 +2805,78 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "day-trading-for-beginners": 4,
   "options-trading-for-beginners": 4,
   "quantitative-trading": 4,
+};
+
+export const ACADEMIC_CITATIONS: Record<
+  string,
+  { authors: string; year: string; title: string; journal: string; finding: string }[]
+> = {
+  "day-trading-for-beginners": [
+    {
+      authors: "Barber, B. M., & Odean, T.",
+      year: "2000",
+      title: "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors",
+      journal: "The Journal of Finance, 55(2), 773–806",
+      finding: "Across 66,465 households, the most active traders earned 11.4% annually vs. 17.9% market return due to overconfidence and transaction drag.",
+    },
+    {
+      authors: "Barber, B. M., Lee, Y. T., Liu, Y. J., & Odean, T.",
+      year: "2014",
+      title: "The Cross-Section of Speculator Skill: Evidence from Day Trading",
+      journal: "Journal of Financial Markets, 18, 1–24",
+      finding: "Fewer than 3% of day traders consistently beat fees and earn predictable positive net returns over multiple years.",
+    },
+  ],
+  "how-to-invest-in-sp500": [
+    {
+      authors: "Sharpe, W. F.",
+      year: "1991",
+      title: "The Arithmetic of Active Management",
+      journal: "Financial Analysts Journal, 47(1), 7–9",
+      finding: "Before costs, active and passive dollars earn the exact market return; after costs, the average active dollar mathematically underperforms.",
+    },
+    {
+      authors: "Fama, E. F., & French, K. R.",
+      year: "2010",
+      title: "Luck versus Skill in the Cross-Section of Mutual Fund Returns",
+      journal: "The Journal of Finance, 65(5), 1915–1947",
+      finding: "Aggregate actively managed equity mutual funds trail passive market benchmarks by roughly the amount of their annual expense ratios.",
+    },
+  ],
+  "risk-management-in-trading": [
+    {
+      authors: "Kelly, J. L.",
+      year: "1956",
+      title: "A New Interpretation of Information Rate",
+      journal: "Bell System Technical Journal, 35(4), 917–926",
+      finding: "Proved that maximizing the expected logarithm of wealth (geometric growth) requires capping bet size strictly below ruin thresholds.",
+    },
+    {
+      authors: "Thorp, E. O.",
+      year: "2006",
+      title: "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market",
+      journal: "Handbook of Asset and Liability Management, Vol. 1",
+      finding: "Demonstrated why fractional Kelly (Half/Quarter Kelly) preserves ~75% of peak geometric growth while sharply reducing drawdown volatility.",
+    },
+  ],
+  "asymmetry-of-drawdown": [
+    {
+      authors: "Kahneman, D., & Tversky, A.",
+      year: "1979",
+      title: "Prospect Theory: An Analysis of Decision under Risk",
+      journal: "Econometrica, 47(2), 263–291",
+      finding: "Established Loss Aversion: investors feel losses roughly twice as intensely as equivalent gains, driving disposition errors and stop-loss avoidance.",
+    },
+  ],
+  "how-to-build-passive-income": [
+    {
+      authors: "Cooley, P. L., Hubbard, C. M., & Walz, D. T.",
+      year: "1998",
+      title: "Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable (Trinity Study)",
+      journal: "AAII Journal, 20(2), 16–21",
+      finding: "Tested historical 30-year rolling withdrawal rates, anchoring the 4% initial inflation-adjusted withdrawal benchmark.",
+    },
+  ],
 };
 
 export function getCompendiumEntry(slug: string): CompendiumEntry | undefined {

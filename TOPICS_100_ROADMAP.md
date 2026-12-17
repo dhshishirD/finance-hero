@@ -117,7 +117,7 @@
 - [x] 91. The 4% Rule & Retirement Planning (`/tools/retirement-calculator`)
 - [x] 92. IRS Required Minimum Distribution (RMD) Math (`/tools/rmd-calculator`)
 - [ ] 93. How a Roth Conversion Ladder Lets Early Retirees Access Funds Before 59½
-- [ ] 94. Sequence of Returns Risk: Why Your First 5 Years of Retirement Matter Most
+- [x] 94. Sequence of Returns Risk (`/tools/sequence-risk-calculator` — 500-path Monte Carlo)
 - [ ] 95. Die With Zero vs. Generational Wealth
 - [x] 96. Quantitative Trading & Backtesting Reality (`/learn/quantitative-trading`)
 - [ ] 97. How to Spot AI Deepfake, "Pig-Butchering" & Fake Brokerage Scams in the US

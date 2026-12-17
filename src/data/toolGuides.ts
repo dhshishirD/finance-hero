@@ -289,6 +289,56 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "marginal-vs-effective-tax-rate",
     relatedLearnLabel: "Read: Marginal vs. Effective Tax Rate",
   },
+  {
+    slug: "sequence-risk-calculator",
+    title: "Monte Carlo & Sequence-of-Returns Simulator",
+    metaTitle: "Monte Carlo Retirement & Sequence of Returns Simulator — Finance Hero",
+    metaDescription:
+      "Run 500 stochastic market simulations with volatility, inflation, and early-crash vs. late-crash sequence-of-returns stress testing.",
+    eyebrow: "Stochastic Retirement Lab",
+    headline: "Monte Carlo & Sequence-of-Returns Risk Simulator",
+    intro:
+      "Average returns hide the danger of retiring right before a bear market. Run 500 randomized volatility paths to test your portfolio survival probability.",
+    formulaTitle: "Geometric Stochastic Process",
+    formulaText: "B(t) = max(0, B(t−1) × (1 + μ + σZ) − W₀ × (1 + i)^(t−1))",
+    faqs: [
+      {
+        q: "Why does Sequence of Returns Risk matter most in the first 5 years of retirement?",
+        a: "Selling shares to fund living expenses during an early 25% crash permanently depletes your share count, leaving too little capital to recover when markets rebound.",
+      },
+      {
+        q: "What is the Trinity Study safe withdrawal benchmark?",
+        a: "Cooley, Hubbard & Walz (1998) showed a 4% initial inflation-adjusted withdrawal survived 95%+ of historical 30-year rolling periods on a balanced stock/bond portfolio.",
+      },
+    ],
+    relatedLearnSlug: "how-to-build-passive-income",
+    relatedLearnLabel: "Read: Passive Income Capital Math",
+  },
+  {
+    slug: "kelly-criterion-calculator",
+    title: "Kelly Criterion & Geometric Growth Lab",
+    metaTitle: "Kelly Criterion Position Sizing & Geometric Growth Calculator — Finance Hero",
+    metaDescription:
+      "Compute optimal Full Kelly, Half Kelly, and Quarter Kelly bet sizing and visualize how over-betting drives geometric growth negative.",
+    eyebrow: "Information Theory & Sizing",
+    headline: "Kelly Criterion & Geometric Growth Lab",
+    intro:
+      "Maximizing expected arithmetic return leads to ruin. Explore J.L. Kelly (1956) and Edward Thorp's geometric growth curve to size positions like an institution.",
+    formulaTitle: "Kelly Optimal Fraction",
+    formulaText: "f* = p − (1 − p) / b   |   G(f) = p·ln(1 + bf) + (1 − p)·ln(1 − f)",
+    faqs: [
+      {
+        q: "Why do hedge funds use Half-Kelly or Quarter-Kelly instead of Full Kelly?",
+        a: "Half-Kelly captures 75% of the theoretical maximum growth rate while cutting portfolio variance by 50% and protecting against estimation error.",
+      },
+      {
+        q: "What happens if you bet more than 2× the Kelly fraction?",
+        a: "Geometric growth turns negative—meaning the more trades you take, the closer your expected long-run wealth approaches zero.",
+      },
+    ],
+    relatedLearnSlug: "risk-management-in-trading",
+    relatedLearnLabel: "Read: Risk Management Playbook",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {
