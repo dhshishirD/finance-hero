@@ -494,7 +494,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
           title: "Disciplined Win",
           subtitle: `+$${newestTrade.realizedPnl.toFixed(2)} — ${latestTradeDiagnosis.label}`,
         });
-      } else if (latestTradeDiagnosis?.verdict === "NEEDS_WORK") {
+      } else if (latestTradeDiagnosis?.verdict === "MISTAKE") {
         playRiskAlert(soundEnabled);
       }
     }
