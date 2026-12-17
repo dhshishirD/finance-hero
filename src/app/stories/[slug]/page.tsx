@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FINANCE_STORIES, getFinanceStory } from "@/data/stories";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -51,6 +52,7 @@ export default function StoryDetailPage({
 
   return (
     <article className="mx-auto max-w-4xl space-y-10 px-6 py-12">
+      <ReadingProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

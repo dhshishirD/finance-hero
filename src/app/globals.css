@@ -17,3 +17,74 @@ body {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes fhDrawCurve {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fhFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fhBeacon {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.fh-draw-curve {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: fhDrawCurve 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fh-fade-up {
+  animation: fhFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fh-beacon {
+  animation: fhBeacon 2.4s ease-in-out infinite;
+}
+
+.fh-card-lift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.fh-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -12px rgba(15, 37, 55, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-draw-curve,
+  .fh-fade-up,
+  .fh-beacon {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .fh-card-lift:hover {
+    transform: none !important;
+  }
+}

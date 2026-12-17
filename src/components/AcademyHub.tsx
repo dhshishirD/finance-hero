@@ -73,7 +73,7 @@ export function AcademyHub() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 48 guides (e.g. W-2, Roth)"
+              placeholder={`Search ${COMPENDIUM_ENTRIES.length} guides (e.g. W-2, Roth)`}
               className="w-full rounded-lg border border-hairline bg-paper py-2 pl-8 pr-3 text-xs text-ink placeholder:text-mutedInk focus:border-navy focus:outline-none"
             />
           </div>

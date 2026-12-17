@@ -9,6 +9,7 @@ import {
 } from "@/data/compendium";
 import { ConceptDiagram } from "@/components/ConceptDiagram";
 import { ArticleCover } from "@/components/ArticleCover";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import usConstants from "@/data/us-constants.json";
 import { SITE_URL } from "@/lib/site";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -85,6 +86,7 @@ export default function CompendiumArticlePage({
 
   return (
     <article className="mx-auto max-w-4xl px-6 py-12 space-y-12">
+      <ReadingProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
