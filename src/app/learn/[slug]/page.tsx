@@ -10,7 +10,8 @@ import {
 import { ConceptDiagram } from "@/components/ConceptDiagram";
 import { ArticleCover } from "@/components/ArticleCover";
 import { ReadingProgress } from "@/components/ReadingProgress";
-import { DocumentXRay, resolveDocumentXRayKey } from "@/components/DocumentXRay";
+import { DocumentXRay } from "@/components/DocumentXRay";
+import { resolveDocumentXRayKey } from "@/lib/documentXRayKey";
 import usConstants from "@/data/us-constants.json";
 import { SITE_URL } from "@/lib/site";
 import { ArrowLeft, ArrowRight } from "lucide-react";
