@@ -10,6 +10,7 @@ import {
 import { ConceptDiagram } from "@/components/ConceptDiagram";
 import { ArticleCover } from "@/components/ArticleCover";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { DocumentXRay, resolveDocumentXRayKey } from "@/components/DocumentXRay";
 import usConstants from "@/data/us-constants.json";
 import { SITE_URL } from "@/lib/site";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -47,6 +48,7 @@ export default function CompendiumArticlePage({
   const entry = getCompendiumEntry(params.slug);
   if (!entry) notFound();
 
+  const xrayKey = resolveDocumentXRayKey(entry.slug, entry.diagramType);
   const baseUrl = SITE_URL;
 
   const jsonLd = [
@@ -109,7 +111,7 @@ export default function CompendiumArticlePage({
         <p className="mt-3 text-base text-slateInk">{entry.subtitle}</p>
 
         {/* E-E-A-T Freshness & Official Sources Trust Bar */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mutedInk">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-mutedInk">
           <span>Last Updated: {usConstants.lastUpdated}</span>
           <span>·</span>
           <span>
@@ -128,6 +130,12 @@ export default function CompendiumArticlePage({
               </span>
             ))}
           </span>
+          <Link
+            href={`/simulator?regime=${entry.regimeId}`}
+            className="inline-flex items-center gap-1 rounded-full border border-navy/25 bg-alabaster px-2.5 py-0.5 text-[11px] font-medium text-navy hover:bg-navy hover:text-white transition"
+          >
+            Practice in Trading Lab <ArrowRight className="h-3 w-3" />
+          </Link>
         </div>
       </div>
 
@@ -151,6 +159,8 @@ export default function CompendiumArticlePage({
       </blockquote>
 
       <ConceptDiagram type={entry.diagramType} />
+
+      {xrayKey && <DocumentXRay blueprintKey={xrayKey} />}
 
       {/* Core Mechanism & Historical Context */}
       <section className="space-y-4">

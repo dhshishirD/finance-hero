@@ -20,6 +20,7 @@ import { RentVsBuyCalculator } from "@/components/RentVsBuyCalculator";
 import { W2Vs1099Calculator } from "@/components/W2Vs1099Calculator";
 import { RsuTaxCalculator } from "@/components/RsuTaxCalculator";
 import { SITE_URL } from "@/lib/site";
+import { PrintMemoButton } from "@/components/PrintMemoButton";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -88,22 +89,25 @@ export default function ToolDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="max-w-3xl">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-mutedInk hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> All Calculators
-        </Link>
-        <p className="mt-5 text-xs font-medium uppercase tracking-widest text-brass">
-          {guide.eyebrow}
-        </p>
-        <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-          {guide.headline}
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slateInk">
-          {guide.intro}
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-3xl">
+          <Link
+            href="/tools"
+            className="no-print inline-flex items-center gap-1.5 text-xs text-mutedInk hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> All Calculators
+          </Link>
+          <p className="mt-5 text-xs font-medium uppercase tracking-widest text-brass">
+            {guide.eyebrow}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            {guide.headline}
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-slateInk">
+            {guide.intro}
+          </p>
+        </div>
+        <PrintMemoButton title={guide.headline} />
       </div>
 
       {guide.slug === "compound-interest-calculator" && <CompoundingCalculator />}

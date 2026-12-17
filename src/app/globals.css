@@ -75,10 +75,45 @@ body {
   box-shadow: 0 6px 20px -12px rgba(15, 37, 55, 0.16);
 }
 
+@keyframes fhPetalFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(48vh) translateX(26px) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(102vh) translateX(-18px) rotate(360deg);
+  }
+}
+
+.fh-petal {
+  animation-name: fhPetalFall;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-fill-mode: forwards;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fh-draw-curve,
   .fh-fade-up,
-  .fh-beacon {
+  .fh-beacon,
+  .fh-petal {
     animation: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;

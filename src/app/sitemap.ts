@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPENDIUM_ENTRIES } from "@/data/compendium";
 import { TOOL_GUIDES } from "@/data/toolGuides";
 import { FINANCE_STORIES } from "@/data/stories";
+import { US_STATES } from "@/data/usStates";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/simulator",
     "/tools",
+    "/states",
     "/learn",
     "/stories",
     "/about",
@@ -44,5 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...toolRoutes, ...compendiumRoutes, ...storyRoutes];
+  const stateRoutes = US_STATES.map((st) => ({
+    url: `${BASE_URL}/states/${st.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...toolRoutes, ...stateRoutes, ...compendiumRoutes, ...storyRoutes];
 }

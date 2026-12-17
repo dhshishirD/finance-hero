@@ -15,8 +15,19 @@ import {
   AlertTriangle,
   RefreshCw,
   Search,
+  Volume2,
+  VolumeX,
+  Target,
 } from "lucide-react";
 import { MARKET_REGIMES, getRegimeById } from "@/data/marketRegimes";
+import { TRADING_MISSIONS, TradingMission } from "@/data/tradingMissions";
+import {
+  playCelebrationChord,
+  playOrderChime,
+  playRiskAlert,
+  playTickCue,
+} from "@/lib/soundEngine";
+import { CelebrationEvent, CelebrationPetals } from "./CelebrationPetals";
 import {
   cancelOrder,
   closePositionMarket,
@@ -73,6 +84,8 @@ interface LiveMarketPayload {
 const STORAGE_PREFIX = "fh_sim_v1_";
 const LIVE_STORAGE_PREFIX = "fh_live_v1_";
 const LIFETIME_STORAGE_KEY = "fh_lifetime_v1";
+const MISSIONS_STORAGE_KEY = "fh_missions_v1";
+const SOUND_STORAGE_KEY = "fh_sound_v1";
 const POPULAR_TICKERS = ["SPY", "QQQ", "AAPL", "NVDA", "MSFT", "TSLA", "GLD", "BTC-USD"];
 const LIVE_INTERVALS: Array<{ id: LiveInterval; label: string }> = [
   { id: "5m", label: "5m" },
@@ -110,6 +123,12 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   });
   const prevPriceRef = useRef<number | null>(null);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [showMissions, setShowMissions] = useState<boolean>(false);
+  const [completedMissions, setCompletedMissions] = useState<string[]>([]);
+  const [celebration, setCelebration] = useState<CelebrationEvent | null>(null);
+  const prevTradesLenRef = useRef<number>(0);
+  const prevRankRef = useRef<string>("");
 
   const [engineState, setEngineState] = useState<EngineState>(() =>
     createInitialState({}, regime.bars[regime.warmupCount])
@@ -156,7 +175,9 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
           prevPriceRef.current !== null &&
           data.price !== prevPriceRef.current
         ) {
-          setPriceFlash(data.price > prevPriceRef.current ? "up" : "down");
+          const dir = data.price > prevPriceRef.current ? "up" : "down";
+          setPriceFlash(dir);
+          playTickCue(dir, soundEnabled);
           if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
           flashTimerRef.current = setTimeout(() => setPriceFlash(null), 700);
         }
@@ -172,10 +193,10 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
         if (!isBackgroundRefresh) setLiveLoading(false);
       }
     },
-    [liveInterval]
+    [liveInterval, soundEnabled]
   );
 
-  // Load lifetime progress once on mount
+  // Load lifetime progress, missions, and sound preference once on mount
   useEffect(() => {
     try {
       const raw = localStorage.getItem(LIFETIME_STORAGE_KEY);
@@ -185,6 +206,13 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
           setLifetime(parsed);
         }
       }
+      const mRaw = localStorage.getItem(MISSIONS_STORAGE_KEY);
+      if (mRaw) {
+        const mParsed = JSON.parse(mRaw);
+        if (Array.isArray(mParsed)) setCompletedMissions(mParsed);
+      }
+      const sRaw = localStorage.getItem(SOUND_STORAGE_KEY);
+      if (sRaw === "false") setSoundEnabled(false);
     } catch {
       // Ignore storage errors
     }
@@ -415,6 +443,77 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     );
   }, [engineState.trades, engineState.orders, engineState.config.startingCash]);
 
+  // Trigger Celebration Petals + Winner Sound on disciplined wins, rank-ups, and mission clears
+  useEffect(() => {
+    const newlyCompleted = TRADING_MISSIONS.filter(
+      (m) =>
+        !completedMissions.includes(m.id) &&
+        m.checkCompleted({
+          state: engineState,
+          metrics,
+          alphaVsBenchmark,
+          mode,
+          regimeId,
+        })
+    );
+
+    if (newlyCompleted.length > 0) {
+      const updated = [
+        ...completedMissions,
+        ...newlyCompleted.map((m) => m.id),
+      ];
+      setCompletedMissions(updated);
+      try {
+        localStorage.setItem(MISSIONS_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Ignore storage errors
+      }
+      playCelebrationChord(soundEnabled);
+      setCelebration({
+        id: Date.now(),
+        title: `Mission ${newlyCompleted[0].number} Cleared`,
+        subtitle: `${newlyCompleted[0].title} (+${newlyCompleted[0].creditsReward} Credits)`,
+      });
+    } else if (
+      prevRankRef.current &&
+      prevRankRef.current !== mastery.rankTitle &&
+      engineState.trades.length > 0
+    ) {
+      playCelebrationChord(soundEnabled);
+      setCelebration({
+        id: Date.now(),
+        title: "New Rank Unlocked",
+        subtitle: `You are now ${mastery.rankTitle} (${mastery.credits} Credits).`,
+      });
+    } else if (engineState.trades.length > prevTradesLenRef.current) {
+      const newestTrade = engineState.trades[0];
+      if (newestTrade && newestTrade.pnl > 0 && latestTradeDiagnosis?.verdict === "GOOD") {
+        playCelebrationChord(soundEnabled);
+        setCelebration({
+          id: Date.now(),
+          title: "Disciplined Win",
+          subtitle: `+$${newestTrade.pnl.toFixed(2)} — ${latestTradeDiagnosis.label}`,
+        });
+      } else if (latestTradeDiagnosis?.verdict === "NEEDS_WORK") {
+        playRiskAlert(soundEnabled);
+      }
+    }
+
+    prevTradesLenRef.current = engineState.trades.length;
+    prevRankRef.current = mastery.rankTitle;
+  }, [
+    engineState,
+    metrics,
+    alphaVsBenchmark,
+    mode,
+    regimeId,
+    mastery.rankTitle,
+    mastery.credits,
+    latestTradeDiagnosis,
+    completedMissions,
+    soundEnabled,
+  ]);
+
   // Pre-trade risk preview calculation
   const previewQty = Math.max(0, Math.floor(Number(qtyInput) || 0));
   const previewEntry =
@@ -498,6 +597,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     const stopLoss = stopLossInput ? Number(stopLossInput) : undefined;
     const takeProfit = takeProfitInput ? Number(takeProfitInput) : undefined;
 
+    playOrderChime(side, soundEnabled);
     setEngineState((s) =>
       submitOrder(s, currentBar, {
         symbol: activeSymbol,
@@ -512,10 +612,42 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     );
   };
 
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SOUND_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage errors
+      }
+      if (next) playOrderChime("BUY", true);
+      return next;
+    });
+  };
+
+  const launchMission = (mission: TradingMission) => {
+    if (mission.recommendedMode === "live") {
+      setMode("live");
+      if (mission.recommendedSymbol) {
+        setTickerInput(mission.recommendedSymbol);
+        setLiveSymbol(mission.recommendedSymbol);
+      }
+    } else {
+      setMode("replay");
+      if (mission.recommendedRegimeId) {
+        setRegimeId(mission.recommendedRegimeId);
+      }
+    }
+  };
+
   const pendingOrders = engineState.orders.filter((o) => o.status === "PENDING");
 
   return (
     <div className="space-y-6">
+      <CelebrationPetals
+        event={celebration}
+        onDone={() => setCelebration(null)}
+      />
       {/* Zero-to-Hero Mastery Strip */}
       <div className="rounded-xl border border-hairline bg-paper p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -541,14 +673,90 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowMasteryDetails((v) => !v)}
-            className="self-start sm:self-auto rounded-lg border border-hairline bg-alabaster px-3 py-1.5 text-xs font-medium text-navy hover:border-navy"
-          >
-            {showMasteryDetails ? "Hide Mastery Roadmap" : "Zero-to-Hero Checklist"}
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={toggleSound}
+              title={soundEnabled ? "Mute Market Sounds" : "Enable Market Sounds"}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-alabaster px-2.5 py-1.5 text-xs font-medium text-slateInk hover:border-navy hover:text-ink"
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5 text-forest" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5 text-mutedInk" />
+              )}
+              {soundEnabled ? "Sound On" : "Muted"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowMissions((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-alabaster px-3 py-1.5 text-xs font-medium text-navy hover:border-navy"
+            >
+              <Target className="h-3.5 w-3.5 text-brass" />
+              Missions ({completedMissions.length}/{TRADING_MISSIONS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowMasteryDetails((v) => !v)}
+              className="rounded-lg border border-hairline bg-alabaster px-3 py-1.5 text-xs font-medium text-navy hover:border-navy"
+            >
+              {showMasteryDetails ? "Hide Roadmap" : "Checklist"}
+            </button>
+          </div>
         </div>
+
+        {showMissions && (
+          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-hairline pt-4 md:grid-cols-2 lg:grid-cols-3">
+            {TRADING_MISSIONS.map((m) => {
+              const done = completedMissions.includes(m.id);
+              return (
+                <div
+                  key={m.id}
+                  className={`flex flex-col justify-between rounded-lg border p-3 text-xs ${
+                    done
+                      ? "border-forest/30 bg-forest/5 text-ink"
+                      : "border-hairline bg-alabaster text-slateInk"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                        {done ? (
+                          <CheckCircle2 className="h-4 w-4 text-forest shrink-0" />
+                        ) : (
+                          <Circle className="h-4 w-4 text-mutedInk shrink-0" />
+                        )}
+                        #{m.number} {m.title}
+                      </span>
+                      <span className="font-mono text-[11px] text-brass">
+                        +{m.creditsReward} Cr
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-slateInk">
+                      {m.goalSummary}
+                    </p>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-mutedInk">
+                      {m.recommendedMode === "live"
+                        ? `Live · ${m.recommendedSymbol}`
+                        : "Historical Replay"}
+                    </span>
+                    {!done && (
+                      <button
+                        type="button"
+                        onClick={() => launchMission(m)}
+                        className="rounded border border-navy/30 bg-paper px-2 py-0.5 text-[11px] font-medium text-navy hover:bg-navy hover:text-white transition"
+                      >
+                        Launch →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         {showMasteryDetails && (
           <div className="mt-4 grid grid-cols-1 gap-2 border-t border-hairline pt-4 sm:grid-cols-2">
