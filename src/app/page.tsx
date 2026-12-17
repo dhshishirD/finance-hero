@@ -3,8 +3,8 @@ import { ArrowRight, LineChart, Calculator, BookOpen, ScrollText } from "lucide-
 import { COMPENDIUM_ENTRIES } from "@/data/compendium";
 import { FINANCE_STORIES } from "@/data/stories";
 import { TOOL_GUIDES } from "@/data/toolGuides";
-import { HeroWealthCard } from "@/components/HeroWealthCard";
 import { EngineSparkVisual } from "@/components/EngineSparkVisual";
+import { LiveMarketPreview } from "@/components/LiveMarketPreview";
 
 const FEATURED_GUIDE_SLUGS = [
   "asymmetry-of-drawdown",
@@ -38,7 +38,7 @@ export default function HomePage() {
       {/* Split Hero — Institutional Light Mode + Animated Archival Curve */}
       <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pt-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="fh-fade-up lg:col-span-7">
+          <div className="fh-fade-up lg:col-span-12 max-w-3xl">
             <p className="text-xs font-medium uppercase tracking-widest text-brass">
               Classical Knowledge Hub &amp; Trading Practice Lab
             </p>
@@ -67,13 +67,11 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-
-          {/* Interactive 3-Scenario Archival Compounding Curve */}
-          <div className="lg:col-span-5">
-            <HeroWealthCard />
-          </div>
         </div>
       </section>
+
+      {/* Lightweight Live Market Preview (loads only when scrolled into view) */}
+      <LiveMarketPreview />
 
       {/* 4-Column Authority Strip */}
       <section className="border-y border-hairline bg-alabaster">
