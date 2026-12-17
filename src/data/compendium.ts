@@ -2424,6 +2424,312 @@ export const COMPENDIUM_ENTRIES: CompendiumEntry[] = [
       },
     ],
   },
+  {
+    slug: "marginal-vs-effective-tax-rate",
+    title: "Marginal vs. Effective Tax Rate: Why a Raise Never Loses Money",
+    subtitle: "How US progressive tax brackets actually slice your income—debunking the biggest paycheck myth.",
+    sourceTradition: "IRS.gov Federal Tax Rate Schedules",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Moving into a higher tax bracket only raises the tax rate on the new dollars above that threshold—never on the dollars below it.",
+    diagramType: "capital-ladder",
+    regimeId: "range-mean-reversion",
+    regimeLabel: "Model Brackets in Tax Visualizer",
+    deepAnalysis: [
+      "One of the most expensive misconceptions in American personal finance is refusing overtime or fearing a raise because 'it will bump me into a higher tax bracket and I'll take home less.' Under the US progressive tax system, income is poured sequentially into buckets: the first dollars after your standard deduction are taxed at 10%, the next slice at 12%, the next at 22%, and so on.",
+      "Your Marginal Tax Rate is the rate on your very last dollar of taxable income (which matters when calculating how much a Traditional 401(k) contribution saves you). Your Effective Tax Rate is total federal tax divided by total gross income—almost always far lower than your marginal bracket.",
+    ],
+    workedExample: {
+      title: "Worked Example: Single Filer Earning $68,000 vs. $72,000 (+$4,000 Raise)",
+      scenario:
+        "A single filer gets a $4,000 raise, pushing gross income from $68,000 to $72,000 (after $15,750 standard deduction: $52,250 → $56,250 taxable).",
+      steps: [
+        "At $52,250 taxable: $11,925 × 10% ($1,193) + $36,550 × 12% ($4,386) + $3,775 × 22% ($831) = $6,410 total federal tax (9.4% effective).",
+        "The $4,000 raise sits entirely in the 22% marginal slice: $4,000 × 22% = $880 extra federal tax.",
+        "Net take-home gain after federal + 7.65% FICA ($306) = +$2,814 more cash in your pocket—a raise always leaves you ahead.",
+      ],
+      takeaway:
+        "Never turn down a raise; use pre-tax 401(k) or HSA contributions to shelter dollars sitting in your top 22%+ marginal slice.",
+    },
+    rules: [
+      {
+        heading: "1. Use Marginal Rate for Pre-Tax 401(k)/HSA Decisions",
+        summary:
+          "Every dollar contributed to a Traditional 401(k) saves tax at your highest marginal rate (e.g., 22% or 24%).",
+      },
+      {
+        heading: "2. Use Effective Rate for Monthly Budgeting",
+        summary:
+          "Budgeting off your effective rate prevents over-withholding or under-estimating real cash flow.",
+      },
+      {
+        heading: "3. Remember the Standard Deduction First",
+        summary:
+          "The first $15,750 (Single) or $31,500 (Married Jointly) of income is taxed at 0% federal income tax.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Confusing marginal tax rate with effective tax rate on total pay",
+        fix: "Run your exact salary through our Tax Bracket Visualizer on /tools.",
+      },
+      {
+        mistake: "Forgetting that benefit cliffs (like ACA subsidies or student loan IDR) can create hidden marginal spikes",
+        fix: "Check AGI thresholds before realizing large capital gains or Roth conversions.",
+      },
+      {
+        mistake: "Assuming bonus withholding (22% flat) equals your actual tax rate",
+        fix: "Excess withholding on bonuses is refunded when you file Form 1040.",
+      },
+    ],
+    tableTitle: "Marginal vs. Effective Rate Example ($95,000 Single, $6,000 401k)",
+    tableHeaders: ["Metric", "Value", "Meaning"],
+    tableRows: [
+      ["Gross Income", "$95,000", "Total annual salary"],
+      ["Taxable Income (after 401k + Std Ded)", "$73,250", "Amount subject to brackets"],
+      ["Top Marginal Bracket", "22%", "Rate on next $1 earned"],
+      ["Effective Federal Rate", "~11.6%", "Total federal tax ÷ $95,000"],
+    ],
+    faqs: [
+      {
+        q: "Does a Roth 401(k) lower my marginal tax bracket today?",
+        a: "No—Roth contributions are post-tax. Only Traditional 401(k), Traditional IRA (if deductible), and HSA contributions lower AGI today.",
+      },
+      {
+        q: "Where can I check official annual bracket thresholds?",
+        a: "IRS.gov publishes Revenue Procedures every fall with the upcoming year's inflation-adjusted brackets.",
+      },
+    ],
+  },
+  {
+    slug: "how-capital-gains-tax-works",
+    title: "How US Capital Gains Tax Works (0%, 15%, 20% + NIIT)",
+    subtitle: "Why holding investments past 366 days can legally drop your federal tax rate to 0% or 15%.",
+    sourceTradition: "IRS.gov Topic No. 409 · Capital Gains & Losses",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "Time is not just a compounding tool—crossing the 1-year holding mark cuts your federal tax bill roughly in half.",
+    diagramType: "index-fee-drag",
+    regimeId: "momentum-breakout-2023",
+    regimeLabel: "Practice Holding Winning Trends",
+    deepAnalysis: [
+      "When you sell a stock, ETF, or real estate asset for more than your cost basis in a taxable brokerage account, the IRS classifies the profit by holding period. Short-Term Capital Gains (held 1 year or less) are taxed at your ordinary income bracket (10%–37%). Long-Term Capital Gains (held more than 1 year) qualify for preferential federal rates of 0%, 15%, or 20%.",
+      "High earners above $200,000 (Single) or $250,000 (Married Filing Jointly) also face the 3.8% Net Investment Income Tax (NIIT) on investment profits, bringing the top federal long-term rate to 23.8%—still far below the 37%+3.8% short-term rate.",
+    ],
+    workedExample: {
+      title: "Worked Example: Selling a $20,000 Stock Gain at Day 350 vs. Day 367",
+      scenario:
+        "A single filer in the 24% ordinary income bracket ($95,000 total income) has a $20,000 unrealized gain on an ETF.",
+      steps: [
+        "Selling at Day 350 (Short-Term): Taxed at 24% ordinary rate = $4,800 federal tax owed.",
+        "Waiting 17 days to Day 367 (Long-Term): Taxed at 15% long-term rate = $3,000 federal tax owed.",
+        "Patience for 17 days legally saves $1,800 in federal tax on the exact same trade.",
+      ],
+      takeaway:
+        "Before trimming a winning position in a taxable account, check the acquisition date on your tax-lot screen.",
+    },
+    rules: [
+      {
+        heading: "1. Check Tax Lots Before Selling Partial Shares",
+        summary:
+          "Use 'Specific Identification' at your brokerage to sell long-term or highest-basis lots first.",
+      },
+      {
+        heading: "2. Know the 0% Long-Term Bracket",
+        summary:
+          "Lower-income years (sabbaticals, early retirement) allow realizing tens of thousands in gains at 0% federal tax.",
+      },
+      {
+        heading: "3. Offset Gains With Realized Losses",
+        summary:
+          "Short-term losses offset short-term gains first, then long-term gains, then up to $3,000 of ordinary income.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Selling a 11.5-month winner 2 weeks before its 1-year anniversary",
+        fix: "Verify 'Acquired Date' + 1 year + 1 day before placing a sell order.",
+      },
+      {
+        mistake: "Assuming Roth IRA or 401(k) trades trigger capital gains tax",
+        fix: "Trades inside IRAs and 401(k)s generate zero annual capital gains tax.",
+      },
+      {
+        mistake: "Ignoring state capital gains taxes",
+        fix: "Most states tax capital gains as ordinary income (0% in FL/TX/WA* — check your state rules).",
+      },
+    ],
+    tableTitle: "Short-Term vs. Long-Term Capital Gains Tax",
+    tableHeaders: ["Holding Period", "Federal Tax Rates", "3.8% NIIT Applies Above"],
+    tableRows: [
+      ["≤ 1 Year (Short-Term)", "10% – 37% (Ordinary)", "$200k Single / $250k Married"],
+      ["> 1 Year (Long-Term)", "0%, 15%, or 20%", "$200k Single / $250k Married"],
+    ],
+    faqs: [
+      {
+        q: "Do unrealized gains get taxed if I don't sell?",
+        a: "No—you only owe capital gains tax when you sell (realize) a position, though dividends and mutual fund distributions are taxed in the year paid.",
+      },
+      {
+        q: "What happens to capital gains on inherited stocks?",
+        a: "Under current US law, inherited assets generally receive a 'step-up' in cost basis to fair market value at the date of death.",
+      },
+    ],
+  },
+  {
+    slug: "irs-30-day-wash-sale-rule",
+    title: "The IRS 30-Day Wash-Sale Rule: Exact Scenarios Explained",
+    subtitle: "How the 61-day window works across taxable accounts, spouses, and IRAs.",
+    sourceTradition: "IRS.gov Publication 550 · Wash Sales",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "The wash-sale window is 61 days total: 30 days before the loss sale, the sale day itself, and 30 days after.",
+    diagramType: "tax-form-1099b",
+    regimeId: "bear-capitulation-2008",
+    regimeLabel: "Explore Bear-Market Tax Decisions",
+    deepAnalysis: [
+      "Tax-loss harvesting lets investors sell losing positions to offset realized gains or up to $3,000 of ordinary income. To prevent investors from selling a stock on December 31 for the tax write-off and buying it right back on January 2, IRS Publication 550 enforces the Wash-Sale Rule.",
+      "A wash sale occurs if you sell a security at a loss and, within 30 days before or after that sale, buy a 'substantially identical' security (or acquire a call option/contract to buy it). While a wash sale inside a taxable account merely defers the loss into your new cost basis, triggering a wash sale by buying the replacement shares inside your IRA or Roth IRA permanently destroys the tax deduction.",
+    ],
+    workedExample: {
+      title: "Worked Example: How Automatic DRIP Accidentally Triggers a Wash Sale",
+      scenario:
+        "You sell 200 shares of an ETF at a $1,500 loss on Dec 15, forgetting that a $120 quarterly dividend automatically reinvested (DRIP) on Dec 22.",
+      steps: [
+        "Dec 22 is within 30 days after Dec 15—the $120 DRIP purchase (say, 2 shares) counts as a replacement purchase.",
+        "Only the portion of the loss tied to those 2 replacement shares ($15) is disallowed and added to their basis; the other 198 shares remain deductible.",
+        "Turning off DRIP 31 days before harvesting losses avoids messy Form 1099-B Box 1g adjustments completely.",
+      ],
+      takeaway:
+        "Wait 31+ calendar days before rebuying, or swap into a non-identical index (e.g., S&P 500 → Total US Market) to stay invested immediately.",
+    },
+    rules: [
+      {
+        heading: "1. Count 31 Calendar Days (Not 30, Not Business Days)",
+        summary:
+          "Wait until Day 31 after your loss sale before repurchasing the same ticker.",
+      },
+      {
+        heading: "2. Pause DRIP & Recurring Buys in All Accounts",
+        summary:
+          "Check both your taxable account AND your spouse's / IRA accounts for auto-buys of the same ticker.",
+      },
+      {
+        heading: "3. Swap Into a Different Index During the 30 Days",
+        summary:
+          "Switching from an S&P 500 ETF to a Total Stock Market ETF keeps market exposure without waiting in cash.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Selling a stock at a loss in taxable and buying it back in a Roth IRA 5 days later",
+        fix: "Under IRS Revenue Ruling 2008-5, an IRA repurchase triggers a permanent wash-sale loss.",
+      },
+      {
+        mistake: "Thinking only purchases AFTER the sale count",
+        fix: "Buying shares 15 days BEFORE selling older higher-cost lots at a loss also triggers a wash sale.",
+      },
+      {
+        mistake: "Ignoring wash sales across multiple brokerages",
+        fix: "Each broker only tracks its own Box 1g, but the IRS rule applies across ALL your accounts combined.",
+      },
+    ],
+    tableTitle: "Wash-Sale Scenarios at a Glance",
+    tableHeaders: ["Scenario", "Triggers Wash Sale?", "Tax Result"],
+    tableRows: [
+      ["Sell XYZ at loss, buy XYZ 20 days later (Taxable)", "Yes", "Loss deferred into new basis"],
+      ["Sell XYZ at loss, buy XYZ 10 days later (IRA)", "Yes", "Loss PERMANENTLY disallowed"],
+      ["Sell S&P 500 ETF at loss, buy Total Market ETF", "Generally No", "Loss deductible; stays invested"],
+      ["Sell XYZ at loss, wait 31+ days, buy XYZ", "No", "Full loss deductible"],
+    ],
+    faqs: [
+      {
+        q: "Does the wash-sale rule apply to winning trades?",
+        a: "No—you can sell a stock at a profit and buy it back immediately; wash sales only apply to losses.",
+      },
+      {
+        q: "Where do wash sales appear on tax forms?",
+        a: "In Box 1g of Form 1099-B and Column (g) of Form 8949.",
+      },
+    ],
+  },
+  {
+    slug: "hysa-vs-money-market-cd-tbills",
+    title: "HYSA vs. Money Market Fund vs. CD vs. T-Bills: After-Tax Math",
+    subtitle: "Comparing liquidity, FDIC/SIPC protection, and real after-tax yield across all four US cash vehicles.",
+    sourceTradition: "FDIC.gov & TreasuryDirect.gov Cash Standards",
+    readTime: "6 min · visual + worked math",
+    axiom:
+      "The best home for your cash is not the highest advertised APY—it is the highest after-tax yield with instant access when life happens.",
+    diagramType: "credit-yield-risk",
+    regimeId: "rate-tightening-2022",
+    regimeLabel: "Explore Rate-Cycle Regimes",
+    deepAnalysis: [
+      "When short-term interest rates sit at 4%–5%, parking $30,000–$100,000 in the wrong cash account quietly costs $1,000+ per year. Americans have four primary safe cash options: High-Yield Savings Accounts (HYSA), Brokerage Money Market Funds (MMF), Certificates of Deposit (CDs), and US Treasury Bills (T-Bills).",
+      "While HYSAs and CDs carry FDIC insurance (up to $250,000 per depositor, per bank), their interest is fully taxed by both the IRS and your state. Treasury Money Market Funds and direct T-Bills exempt interest from state and local income taxes—giving residents of high-tax states an immediate after-tax advantage.",
+    ],
+    workedExample: {
+      title: "Worked Example: $40,000 Emergency Fund at 4.50% Headline Rate (NY/CA Resident)",
+      scenario:
+        "You are in a 24% federal + 9% state tax bracket holding $40,000 cash ($1,800 gross annual interest).",
+      steps: [
+        "HYSA / CD (4.50%): Pay 24% federal ($432) + 9% state ($162) = $1,206 net (3.02% after-tax).",
+        "US T-Bill / Treasury MMF (4.50%): Pay 24% federal ($432) + $0 state = $1,368 net (3.42% after-tax).",
+        "Choosing T-Bills or a Treasury Money Market Fund earns +$162/year more with zero extra risk.",
+      ],
+      takeaway:
+        "Use HYSAs for instant bill-pay liquidity and 4-to-13 week T-Bills (or Treasury MMFs) for larger reserves in taxed states.",
+    },
+    rules: [
+      {
+        heading: "1. Never Leave >$5,000 in a 0.01% Big-Bank Savings Account",
+        summary:
+          "On $30,000, 0.01% pays $3/year while 4.5% pays $1,350/year.",
+      },
+      {
+        heading: "2. Avoid Bank CDs With Heavy Early-Withdrawal Penalties",
+        summary:
+          "T-Bills sold on a brokerage secondary market have no fixed 6-month interest penalty.",
+      },
+      {
+        heading: "3. Keep Emergency Funds Under $250k Per FDIC Bank",
+        summary:
+          "Above $250,000, split across institutions or hold US Treasuries directly.",
+      },
+    ],
+    pitfalls: [
+      {
+        mistake: "Locking emergency cash into an 18-month CD right before an unexpected expense",
+        fix: "Use a 4-week T-Bill ladder or liquid Treasury Money Market Fund instead.",
+      },
+      {
+        mistake: "Assuming a 'Prime' Money Market Fund is state-tax-exempt",
+        fix: "Only 'US Treasury' funds (100% Treasury obligations) qualify for full state tax exemption—check the fund's year-end tax supplement.",
+      },
+      {
+        mistake: "Chasing promotional 3-month teaser APYs that silently drop to 0.50%",
+        fix: "Verify ongoing base APY or buy T-Bills directly at market auction rates.",
+      },
+    ],
+    tableTitle: "Four US Cash Vehicles Compared",
+    tableHeaders: ["Vehicle", "State Tax Exempt?", "Penalty-Free Exit?", "Backing"],
+    tableRows: [
+      ["US T-Bills (4–26 wk)", "Yes (100%)", "Yes (brokerage market)", "US Government"],
+      ["Treasury Money Market Fund", "Yes (mostly/100%)", "Yes (T+1 cash)", "US Treasuries"],
+      ["High-Yield Savings (HYSA)", "No", "Yes (1–3 days)", "FDIC ($250k)"],
+      ["Bank CD", "No", "No (early penalty)", "FDIC ($250k)"],
+    ],
+    faqs: [
+      {
+        q: "Is a Money Market Fund FDIC insured?",
+        a: "No—Money Market Funds are securities covered by SIPC (up to $500k against broker failure), while Treasury MMFs hold ultra-short US government debt.",
+      },
+      {
+        q: "How fast can I get cash out of a Treasury Money Market Fund?",
+        a: "Typically 1 business day (T+1) into your linked checking account.",
+      },
+    ],
+  },
 ];
 
 export interface AcademyStage {
@@ -2465,6 +2771,8 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "how-to-read-w2-box-by-box": 2,
   "form-1099-nec-vs-1099-k": 2,
   "how-to-read-401k-fee-disclosure": 2,
+  "marginal-vs-effective-tax-rate": 2,
+  "hysa-vs-money-market-cd-tbills": 2,
   "us-dollar-waterfall": 2,
   "treasury-bills-state-tax-edge": 2,
   "how-to-read-medical-eob": 1,
@@ -2472,6 +2780,8 @@ export const ENTRY_LEVEL_MAP: Record<string, 1 | 2 | 3 | 4> = {
   "how-to-read-mortgage-loan-estimate": 3,
   "how-to-read-closing-disclosure": 3,
   "how-to-read-brokerage-1099-b": 3,
+  "how-capital-gains-tax-works": 3,
+  "irs-30-day-wash-sale-rule": 3,
   "how-to-invest-in-stocks": 3,
   "how-to-invest-in-sp500": 3,
   "margin-of-safety": 3,

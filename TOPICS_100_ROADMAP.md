@@ -18,12 +18,12 @@
 - [x] 10. How to Read a Brokerage 1099-B (`/learn/how-to-read-brokerage-1099-b`)
 
 ## Pillar 2: Paycheck, Tax Brackets & Legal Tax Math
-- [ ] 11. Marginal vs. Effective Tax Rate: Why a Raise Never Makes You Lose Money
+- [x] 11. Marginal vs. Effective Tax Rate (`/learn/marginal-vs-effective-tax-rate` + `/tools/tax-bracket-calculator`)
 - [ ] 12. How Pre-Tax 401(k) and HSA Contributions Actually Lower Your Federal Tax Bill
 - [ ] 13. FICA Taxes Explained: Why You Pay 7.65% (or 15.3% Self-Employed) From Dollar One
 - [ ] 14. Standard Deduction vs. Itemizing: Exact Math for Single & Married US Filers
-- [ ] 15. How Capital Gains Tax Works (0%, 15%, 20% Brackets + 3.8% NIIT)
-- [ ] 16. The IRS 30-Day Wash-Sale Rule: Exact Scenarios Where Investors Trigger It
+- [x] 15. How Capital Gains Tax Works (`/learn/how-capital-gains-tax-works`)
+- [x] 16. The IRS 30-Day Wash-Sale Rule (`/learn/irs-30-day-wash-sale-rule`)
 - [ ] 17. Tax-Loss Harvesting Step-by-Step Without Violating IRS Rules
 - [ ] 18. Why State Income Tax Matters: Moving From a High-Tax State to a 0%-Tax State
 - [ ] 19. How Bonuses Are Withheld vs. Actually Taxed in the US (22% Flat Rule Myth)
@@ -32,7 +32,7 @@
 ## Pillar 3: US Banking, High-Yield Cash & Treasury Bills
 - [x] 21. High-Yield US Treasury Bills & The State-Tax Edge (`/learn/treasury-bills-state-tax-edge`)
 - [x] 22. Why T-Bill Interest Is State- & Local-Tax-Exempt (`/learn/treasury-bills-state-tax-edge`)
-- [ ] 23. HYSA vs. Money Market Fund vs. CD vs. T-Bills: After-Tax Yield Comparison
+- [x] 23. HYSA vs. Money Market Fund vs. CD vs. T-Bills (`/learn/hysa-vs-money-market-cd-tbills`)
 - [ ] 24. How FDIC vs. SIPC Insurance Actually Protects Your Money
 - [ ] 25. Building a 4-Week / 13-Week T-Bill Ladder for Your Emergency Fund
 - [ ] 26. Why Keeping $20,000+ in a 0.01% Big-Bank Savings Account Costs Thousands

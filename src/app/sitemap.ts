@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COMPENDIUM_ENTRIES } from "@/data/compendium";
 import { TOOL_GUIDES } from "@/data/toolGuides";
+import { FINANCE_STORIES } from "@/data/stories";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://finance-hero.vercel.app";
 
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/simulator",
     "/tools",
     "/learn",
+    "/stories",
     "/about",
     "/privacy",
     "/terms",
@@ -34,5 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...toolRoutes, ...compendiumRoutes];
+  const storyRoutes = FINANCE_STORIES.map((story) => ({
+    url: `${BASE_URL}/stories/${story.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...toolRoutes, ...compendiumRoutes, ...storyRoutes];
 }

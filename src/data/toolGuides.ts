@@ -264,6 +264,31 @@ export const TOOL_GUIDES: ToolGuideSpec[] = [
     relatedLearnSlug: "how-to-read-us-paystub",
     relatedLearnLabel: "Read: How to Read a US Paystub Line-by-Line",
   },
+  {
+    slug: "tax-bracket-calculator",
+    title: "Marginal vs. Effective Tax Bracket Visualizer",
+    metaTitle: "US Federal Tax Bracket Calculator (Marginal vs Effective) — Finance Hero",
+    metaDescription:
+      "Calculate your exact US federal tax by bracket after the standard deduction and 401(k) contributions, comparing marginal vs. effective tax rates.",
+    eyebrow: "US Tax Math",
+    headline: "Marginal vs. Effective Tax Bracket Visualizer",
+    intro:
+      "Entering a higher tax bracket never lowers your take-home pay. See the exact dollars taxed in each progressive slice.",
+    formulaTitle: "Effective Tax Rate Formula",
+    formulaText: "Effective Rate (%) = Total Federal Tax ÷ Total Gross Income × 100",
+    faqs: [
+      {
+        q: "Does moving into the 24% bracket mean all my income is taxed at 24%?",
+        a: "No—only the taxable dollars above the 24% threshold are taxed at 24%. Lower slices remain taxed at 10%, 12%, and 22%.",
+      },
+      {
+        q: "How do I drop my taxable income into a lower bracket?",
+        a: "Traditional 401(k) and HSA contributions subtract dollar-for-dollar from your top marginal bracket.",
+      },
+    ],
+    relatedLearnSlug: "marginal-vs-effective-tax-rate",
+    relatedLearnLabel: "Read: Marginal vs. Effective Tax Rate",
+  },
 ];
 
 export function getToolGuide(slug: string): ToolGuideSpec | undefined {
