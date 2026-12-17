@@ -3,6 +3,8 @@ import { ArrowRight, LineChart, Calculator, BookOpen, ScrollText } from "lucide-
 import { COMPENDIUM_ENTRIES } from "@/data/compendium";
 import { FINANCE_STORIES } from "@/data/stories";
 import { TOOL_GUIDES } from "@/data/toolGuides";
+import { HeroWealthCard } from "@/components/HeroWealthCard";
+import { EngineSparkVisual } from "@/components/EngineSparkVisual";
 
 const FEATURED_GUIDE_SLUGS = [
   "asymmetry-of-drawdown",
@@ -66,54 +68,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Animated Archival Compounding Curve */}
+          {/* Interactive 3-Scenario Archival Compounding Curve */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-hairline bg-alabaster p-6">
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-mutedInk mb-3">
-                <span>Archival Law · Uninterrupted Compounding</span>
-                <span className="font-mono text-forest">30-Year Curve</span>
-              </div>
-              <svg viewBox="0 0 420 220" className="w-full h-auto">
-                <defs>
-                  <pattern id="heroGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E5E2DC" strokeWidth="0.7" />
-                  </pattern>
-                </defs>
-                <rect width="420" height="220" rx="8" fill="#FFFFFF" />
-                <rect width="420" height="220" rx="8" fill="url(#heroGrid)" opacity="0.7" />
-
-                {/* Linear baseline */}
-                <path
-                  d="M 32 186 L 388 128"
-                  fill="none"
-                  stroke="#9A7B3E"
-                  strokeWidth="1.6"
-                  strokeDasharray="5 4"
-                />
-
-                {/* Animated Exponential Curve */}
-                <path
-                  d="M 32 186 Q 210 176, 388 30"
-                  fill="none"
-                  stroke="#0F2537"
-                  strokeWidth="2.8"
-                  className="fh-draw-curve"
-                />
-
-                <circle cx="388" cy="30" r="5" fill="#1B6B4A" className="fh-beacon" />
-                <text x="382" y="21" textAnchor="end" fontSize="10" fill="#1B6B4A" fontWeight="600">
-                  80% arrives in final third
-                </text>
-                <text x="32" y="205" fontSize="10" fill="#767670">Year 0</text>
-                <text x="210" y="205" textAnchor="middle" fontSize="10" fill="#767670">Inflection</text>
-                <text x="388" y="205" textAnchor="end" fontSize="10" fill="#767670">Year 30</text>
-              </svg>
-              <p className="mt-3 text-xs text-slateInk leading-relaxed">
-                Every guide and calculator on Finance Hero is built to protect
-                your capital from fees, taxes, and drawdowns so compounding
-                never resets.
-              </p>
-            </div>
+            <HeroWealthCard />
           </div>
         </div>
       </section>
@@ -188,17 +145,22 @@ export default function HomePage() {
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="fh-card-lift group rounded-xl border border-hairline bg-paper p-5 hover:border-navy"
+              className="fh-card-lift group flex flex-col justify-between rounded-xl border border-hairline bg-paper p-5 hover:border-navy"
             >
-              <p className="text-[11px] uppercase tracking-wider text-brass">
-                {tool.eyebrow}
-              </p>
-              <h3 className="mt-1.5 font-serif text-lg font-medium text-ink group-hover:text-navy">
-                {tool.title}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-slateInk line-clamp-2">
-                {tool.intro}
-              </p>
+              <div>
+                <div className="mb-3 rounded-lg border border-hairline bg-alabaster px-3 py-2">
+                  <EngineSparkVisual slug={tool.slug} />
+                </div>
+                <p className="text-[11px] uppercase tracking-wider text-brass">
+                  {tool.eyebrow}
+                </p>
+                <h3 className="mt-1.5 font-serif text-lg font-medium text-ink group-hover:text-navy">
+                  {tool.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slateInk line-clamp-2">
+                  {tool.intro}
+                </p>
+              </div>
             </Link>
           ))}
         </div>
