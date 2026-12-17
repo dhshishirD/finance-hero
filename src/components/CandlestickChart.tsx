@@ -198,17 +198,25 @@ export function CandlestickChart({
     }
 
     // Plot filled order markers
-    const visibleTimes = new Set(bars.map((b) => b.time));
+    const visibleTimes = new Set(bars.map((b) => String(b.time)));
+    const parseChartTime = (t: string): Time =>
+      (/^\d+$/.test(t) ? Number(t) : t) as Time;
+
     const markers: SeriesMarker<Time>[] = orders
       .filter((o) => o.status === "FILLED" && o.filledAt && visibleTimes.has(o.filledAt))
       .map((o): SeriesMarker<Time> => ({
-        time: o.filledAt as Time,
+        time: parseChartTime(o.filledAt as string),
         position: o.side === "BUY" ? "belowBar" : "aboveBar",
         color: o.side === "BUY" ? "#1B6B4A" : "#B3261E",
         shape: o.side === "BUY" ? "arrowUp" : "arrowDown",
         text: `${o.side} ${o.qty}`,
       }))
-      .sort((a, b) => String(a.time).localeCompare(String(b.time)));
+      .sort((a, b) => {
+        if (typeof a.time === "number" && typeof b.time === "number") {
+          return a.time - b.time;
+        }
+        return String(a.time).localeCompare(String(b.time));
+      });
 
     candleSeries.setMarkers(markers);
 

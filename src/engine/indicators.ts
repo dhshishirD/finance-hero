@@ -1,7 +1,7 @@
 import { Bar } from "./types";
 
 export interface LinePoint {
-  time: string;
+  time: string | number;
   value: number;
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play,
   Pause,
@@ -42,12 +42,28 @@ interface TradingLabProps {
   initialRegimeId?: string;
 }
 
+type LiveInterval = "5m" | "15m" | "1h" | "1d";
+
+interface WatchlistItem {
+  symbol: string;
+  price: number;
+  changePct: number;
+  marketState: string;
+}
+
+interface LifetimeProgress {
+  totalTrades: number;
+  bestCredits: number;
+  symbolsPracticed: string[];
+}
+
 interface LiveMarketPayload {
   symbol: string;
   name: string;
   currency: string;
   exchange: string;
   marketState: string;
+  interval?: LiveInterval;
   price: number;
   previousClose: number;
   fetchedAt: string;
@@ -56,7 +72,14 @@ interface LiveMarketPayload {
 
 const STORAGE_PREFIX = "fh_sim_v1_";
 const LIVE_STORAGE_PREFIX = "fh_live_v1_";
+const LIFETIME_STORAGE_KEY = "fh_lifetime_v1";
 const POPULAR_TICKERS = ["SPY", "QQQ", "AAPL", "NVDA", "MSFT", "TSLA", "GLD", "BTC-USD"];
+const LIVE_INTERVALS: Array<{ id: LiveInterval; label: string }> = [
+  { id: "5m", label: "5m" },
+  { id: "15m", label: "15m" },
+  { id: "1h", label: "1H" },
+  { id: "1d", label: "1D" },
+];
 
 export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const [mode, setMode] = useState<"live" | "replay">(
@@ -73,10 +96,20 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   // Live Real Market state
   const [liveSymbol, setLiveSymbol] = useState<string>("SPY");
   const [tickerInput, setTickerInput] = useState<string>("SPY");
+  const [liveInterval, setLiveInterval] = useState<LiveInterval>("15m");
   const [liveData, setLiveData] = useState<LiveMarketPayload | null>(null);
   const [liveLoading, setLiveLoading] = useState<boolean>(false);
   const [liveError, setLiveError] = useState<string | null>(null);
   const [autoRefresh, setAutoRefresh] = useState<boolean>(true);
+  const [priceFlash, setPriceFlash] = useState<"up" | "down" | null>(null);
+  const [watchlist, setWatchlist] = useState<WatchlistItem[]>([]);
+  const [lifetime, setLifetime] = useState<LifetimeProgress>({
+    totalTrades: 0,
+    bestCredits: 0,
+    symbolsPracticed: [],
+  });
+  const prevPriceRef = useRef<number | null>(null);
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [engineState, setEngineState] = useState<EngineState>(() =>
     createInitialState({}, regime.bars[regime.warmupCount])
@@ -102,18 +135,32 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
   const [takeProfitInput, setTakeProfitInput] = useState<string>("");
 
   const fetchLiveMarket = useCallback(
-    async (symbolToFetch: string, isBackgroundRefresh = false) => {
+    async (
+      symbolToFetch: string,
+      isBackgroundRefresh = false,
+      intervalToFetch: LiveInterval = liveInterval
+    ) => {
       if (!isBackgroundRefresh) setLiveLoading(true);
       setLiveError(null);
       try {
         const res = await fetch(
-          `/api/market?symbol=${encodeURIComponent(symbolToFetch)}`
+          `/api/market?symbol=${encodeURIComponent(symbolToFetch)}&interval=${intervalToFetch}`
         );
         const data = (await res.json()) as LiveMarketPayload & { error?: string };
         if (!res.ok || !data.bars || data.bars.length === 0) {
           setLiveError(data.error || `Unable to load ${symbolToFetch}.`);
           return;
         }
+        if (
+          isBackgroundRefresh &&
+          prevPriceRef.current !== null &&
+          data.price !== prevPriceRef.current
+        ) {
+          setPriceFlash(data.price > prevPriceRef.current ? "up" : "down");
+          if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
+          flashTimerRef.current = setTimeout(() => setPriceFlash(null), 700);
+        }
+        prevPriceRef.current = data.price;
         setLiveData(data);
         const latestBar = data.bars[data.bars.length - 1];
         if (isBackgroundRefresh) {
@@ -125,14 +172,30 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
         if (!isBackgroundRefresh) setLiveLoading(false);
       }
     },
-    []
+    [liveInterval]
   );
+
+  // Load lifetime progress once on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LIFETIME_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as LifetimeProgress;
+        if (parsed && typeof parsed.totalTrades === "number") {
+          setLifetime(parsed);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   // Load persisted session when mode, regime, or live symbol changes
   useEffect(() => {
     setIsPlaying(false);
     if (mode === "live") {
-      fetchLiveMarket(liveSymbol, false);
+      prevPriceRef.current = null;
+      fetchLiveMarket(liveSymbol, false, liveInterval);
       const key = `${LIVE_STORAGE_PREFIX}${liveSymbol}`;
       try {
         const saved = localStorage.getItem(key);
@@ -198,14 +261,30 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     }
   }, [mode, liveSymbol, regime.id, barIndex, engineState]);
 
-  // Auto-refresh live feed every 30s
+  const fetchWatchlist = useCallback(async () => {
+    try {
+      const res = await fetch("/api/watchlist");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.items)) {
+        setWatchlist(data.items);
+      }
+    } catch {
+      // Ignore transient background watchlist errors
+    }
+  }, []);
+
+  // Auto-refresh live feed every 5s (plus watchlist)
   useEffect(() => {
-    if (mode !== "live" || !autoRefresh) return;
+    if (mode !== "live") return;
+    fetchWatchlist();
+    if (!autoRefresh) return;
     const timer = setInterval(() => {
       fetchLiveMarket(liveSymbol, true);
-    }, 30_000);
+      fetchWatchlist();
+    }, 5_000);
     return () => clearInterval(timer);
-  }, [mode, autoRefresh, liveSymbol, fetchLiveMarket]);
+  }, [mode, autoRefresh, liveSymbol, fetchLiveMarket, fetchWatchlist]);
 
   const visibleBars = useMemo(() => {
     if (mode === "live") {
@@ -295,6 +374,38 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
     () => computeMasteryProgress(engineState, metrics, alphaVsBenchmark),
     [engineState, metrics, alphaVsBenchmark]
   );
+
+  // Persist lifetime practice progress across all symbols & regimes
+  useEffect(() => {
+    const activeName = mode === "live" ? liveSymbol : regime.id;
+    setLifetime((prev) => {
+      const hasSymbol = prev.symbolsPracticed.includes(activeName);
+      const nextSymbols =
+        engineState.trades.length > 0 && !hasSymbol
+          ? [...prev.symbolsPracticed, activeName]
+          : prev.symbolsPracticed;
+      const nextTotalTrades = Math.max(prev.totalTrades, engineState.trades.length);
+      const nextBestCredits = Math.max(prev.bestCredits, mastery.credits);
+      if (
+        nextTotalTrades === prev.totalTrades &&
+        nextBestCredits === prev.bestCredits &&
+        nextSymbols.length === prev.symbolsPracticed.length
+      ) {
+        return prev;
+      }
+      const updated: LifetimeProgress = {
+        totalTrades: nextTotalTrades,
+        bestCredits: nextBestCredits,
+        symbolsPracticed: nextSymbols,
+      };
+      try {
+        localStorage.setItem(LIFETIME_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Ignore storage errors
+      }
+      return updated;
+    });
+  }, [engineState.trades.length, mastery.credits, mode, liveSymbol, regime.id]);
   const latestTradeDiagnosis = useMemo(() => {
     if (engineState.trades.length === 0) return null;
     return diagnoseTrade(
@@ -413,13 +524,18 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
               <Award className="h-5 w-5" />
             </span>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-serif text-base font-medium text-ink">
                   {mastery.rankTitle}
                 </span>
                 <span className="rounded bg-alabaster border border-hairline px-2 py-0.5 font-mono text-[11px] font-medium text-navy tabular-nums">
                   {mastery.credits} Credits
                 </span>
+                {(lifetime.bestCredits > 0 || lifetime.symbolsPracticed.length > 0) && (
+                  <span className="rounded bg-forest/10 border border-forest/20 px-2 py-0.5 font-mono text-[11px] font-medium text-forest tabular-nums">
+                    Best: {lifetime.bestCredits} Cr · {lifetime.symbolsPracticed.length} Markets
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slateInk">{mastery.nextGoal}</p>
             </div>
@@ -514,6 +630,7 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
         </div>
 
         {mode === "live" ? (
+          <>
           <div className="flex flex-col gap-3 border-t border-hairline pt-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-1.5">
               {POPULAR_TICKERS.map((sym) => (
@@ -570,6 +687,26 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                 Refresh
               </button>
 
+              <div className="inline-flex rounded-lg border border-hairline bg-paper p-0.5">
+                {LIVE_INTERVALS.map((tf) => (
+                  <button
+                    key={tf.id}
+                    type="button"
+                    onClick={() => {
+                      setLiveInterval(tf.id);
+                      fetchLiveMarket(liveSymbol, false, tf.id);
+                    }}
+                    className={`rounded-md px-2 py-1 font-mono text-[11px] font-medium transition ${
+                      liveInterval === tf.id
+                        ? "bg-navy text-white"
+                        : "text-slateInk hover:text-ink"
+                    }`}
+                  >
+                    {tf.label}
+                  </button>
+                ))}
+              </div>
+
               <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slateInk">
                 <input
                   type="checkbox"
@@ -577,10 +714,53 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
                   onChange={(e) => setAutoRefresh(e.target.checked)}
                   className="accent-navy"
                 />
-                30s Auto
+                {autoRefresh && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-forest animate-pulse" />
+                )}
+                5s Live
               </label>
             </div>
           </div>
+          {watchlist.length > 0 && (
+            <div className="col-span-full flex flex-wrap items-center gap-2 border-t border-hairline/70 pt-2.5">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-mutedInk mr-1">
+                Live Watchlist
+              </span>
+              {watchlist.map((item) => {
+                const isSelected = liveSymbol === item.symbol;
+                const up = item.changePct >= 0;
+                return (
+                  <button
+                    key={item.symbol}
+                    type="button"
+                    onClick={() => {
+                      setTickerInput(item.symbol);
+                      setLiveSymbol(item.symbol);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition ${
+                      isSelected
+                        ? "border-navy bg-navy/5 text-ink font-medium"
+                        : "border-hairline bg-paper text-slateInk hover:border-navy/50 hover:text-ink"
+                    }`}
+                  >
+                    <span className="font-mono font-semibold text-ink">{item.symbol}</span>
+                    <span className="font-mono tabular-nums text-ink">
+                      ${item.price.toFixed(2)}
+                    </span>
+                    <span
+                      className={`font-mono text-[11px] tabular-nums ${
+                        up ? "text-forest" : "text-crimson"
+                      }`}
+                    >
+                      {up ? "+" : ""}
+                      {item.changePct.toFixed(2)}%
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </>
         ) : (
           <div className="flex flex-col gap-3 border-t border-hairline pt-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-3">
@@ -681,8 +861,22 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
               <span className="font-serif text-lg font-medium text-ink">
                 {activeSymbol}
               </span>
-              <span className="font-mono text-sm font-medium tabular-nums text-ink">
+              <span
+                className={`rounded px-1.5 py-0.5 font-mono text-sm font-medium tabular-nums transition-colors duration-300 ${
+                  priceFlash === "up"
+                    ? "bg-forest/15 text-forest"
+                    : priceFlash === "down"
+                    ? "bg-crimson/15 text-crimson"
+                    : "text-ink"
+                }`}
+              >
                 ${currentBar.close.toFixed(2)}
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] text-mutedInk tabular-nums">
+                <span>O {currentBar.open.toFixed(2)}</span>
+                <span>H {currentBar.high.toFixed(2)}</span>
+                <span>L {currentBar.low.toFixed(2)}</span>
+                <span>C {currentBar.close.toFixed(2)}</span>
               </span>
               {mode === "live" && liveData ? (
                 <>
@@ -863,29 +1057,35 @@ export function TradingLab({ initialRegimeId }: TradingLabProps) {
               </span>
             </div>
 
-            {/* Buy / Sell Toggle */}
+            {/* Buy / Sell Toggle with Live Bid / Ask */}
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setSide("BUY")}
-                className={`rounded-lg py-2 text-sm font-medium transition ${
+                className={`rounded-lg py-2 px-2 text-sm font-medium transition ${
                   side === "BUY"
                     ? "bg-forest text-white"
                     : "border border-hairline bg-alabaster text-slateInk hover:text-ink"
                 }`}
               >
-                Buy / Long
+                <div>Buy / Long</div>
+                <div className={`font-mono text-[11px] tabular-nums ${side === "BUY" ? "text-white/85" : "text-mutedInk"}`}>
+                  Ask ${(currentBar.close * 1.0002).toFixed(2)}
+                </div>
               </button>
               <button
                 type="button"
                 onClick={() => setSide("SELL")}
-                className={`rounded-lg py-2 text-sm font-medium transition ${
+                className={`rounded-lg py-2 px-2 text-sm font-medium transition ${
                   side === "SELL"
                     ? "bg-crimson text-white"
                     : "border border-hairline bg-alabaster text-slateInk hover:text-ink"
                 }`}
               >
-                Sell / Short
+                <div>Sell / Short</div>
+                <div className={`font-mono text-[11px] tabular-nums ${side === "SELL" ? "text-white/85" : "text-mutedInk"}`}>
+                  Bid ${(currentBar.close * 0.9998).toFixed(2)}
+                </div>
               </button>
             </div>
 

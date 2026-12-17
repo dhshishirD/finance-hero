@@ -41,7 +41,7 @@ export function createInitialState(
     orders: [],
     trades: [],
     equityHistory: initialBar
-      ? [{ time: initialBar.time, equity: merged.startingCash, drawdownPct: 0 }]
+      ? [{ time: String(initialBar.time), equity: merged.startingCash, drawdownPct: 0 }]
       : [],
     peakEquity: merged.startingCash,
     maxDrawdownPct: 0,
@@ -287,7 +287,7 @@ export function submitOrder(
     stopLoss: params.stopLoss ? round2(params.stopLoss) : undefined,
     takeProfit: params.takeProfit ? round2(params.takeProfit) : undefined,
     status: "PENDING",
-    createdAt: currentBar.time,
+    createdAt: String(currentBar.time),
   };
 
   if (params.type === "MARKET") {
@@ -296,7 +296,7 @@ export function submitOrder(
       params.side,
       state.config.slippageBps
     );
-    const nextState = executeFill(state, order, fillPrice, currentBar.time);
+    const nextState = executeFill(state, order, fillPrice, String(currentBar.time));
     const equity = computeEquity(nextState, currentBar.close);
     const peakEquity = Math.max(nextState.peakEquity, equity);
     const drawdownPct =
@@ -350,7 +350,7 @@ export function stepBar(state: EngineState, nextBar: Bar): EngineState {
         order.side,
         current.config.slippageBps
       );
-      current = executeFill(current, order, fillPrice, nextBar.time);
+      current = executeFill(current, order, fillPrice, String(nextBar.time));
     }
   }
 
@@ -366,7 +366,7 @@ export function stepBar(state: EngineState, nextBar: Bar): EngineState {
     maxDrawdownPct,
     equityHistory: [
       ...current.equityHistory,
-      { time: nextBar.time, equity, drawdownPct },
+      { time: String(nextBar.time), equity, drawdownPct },
     ],
   };
 }

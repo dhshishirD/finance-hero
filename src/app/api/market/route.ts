@@ -32,9 +32,18 @@ interface YahooChartResponse {
   };
 }
 
+const INTERVAL_MAP: Record<string, { interval: string; range: string; isIntraday: boolean }> = {
+  "5m": { interval: "5m", range: "5d", isIntraday: true },
+  "15m": { interval: "15m", range: "5d", isIntraday: true },
+  "1h": { interval: "60m", range: "1mo", isIntraday: true },
+  "1d": { interval: "1d", range: "1y", isIntraday: false },
+};
+
 export async function GET(request: NextRequest) {
   const rawSymbol = request.nextUrl.searchParams.get("symbol") || "SPY";
+  const rawInterval = (request.nextUrl.searchParams.get("interval") || "15m").toLowerCase();
   const symbol = rawSymbol.trim().toUpperCase();
+  const spec = INTERVAL_MAP[rawInterval] ?? INTERVAL_MAP["15m"];
 
   if (!/^[A-Z0-9.\-^=]{1,12}$/.test(symbol)) {
     return NextResponse.json(
@@ -45,7 +54,7 @@ export async function GET(request: NextRequest) {
 
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
     symbol
-  )}?range=1y&interval=1d`;
+  )}?range=${spec.range}&interval=${spec.interval}&includePrePost=true`;
 
   try {
     const res = await fetch(url, {
@@ -53,7 +62,7 @@ export async function GET(request: NextRequest) {
         "User-Agent": "Mozilla/5.0 (compatible; FinanceHero/1.0)",
         Accept: "application/json",
       },
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
 
     if (!res.ok) {
@@ -80,7 +89,7 @@ export async function GET(request: NextRequest) {
     const timestamps = result.timestamp;
     const quote = result.indicators.quote[0];
     const bars: Bar[] = [];
-    const seenDates = new Set<string>();
+    const seenKeys = new Set<string | number>();
 
     for (let i = 0; i < timestamps.length; i++) {
       const o = quote.open?.[i];
@@ -102,11 +111,13 @@ export async function GET(request: NextRequest) {
         continue;
       }
 
-      const dateStr = new Date(timestamps[i] * 1000).toISOString().slice(0, 10);
-      if (seenDates.has(dateStr)) {
-        // Update same-day bar with latest intraday values
+      const timeKey: string | number = spec.isIntraday
+        ? timestamps[i]
+        : new Date(timestamps[i] * 1000).toISOString().slice(0, 10);
+
+      if (seenKeys.has(timeKey)) {
         const existing = bars[bars.length - 1];
-        if (existing && existing.time === dateStr) {
+        if (existing && existing.time === timeKey) {
           existing.high = Number(Math.max(existing.high, h).toFixed(2));
           existing.low = Number(Math.min(existing.low, l).toFixed(2));
           existing.close = Number(c.toFixed(2));
@@ -114,10 +125,10 @@ export async function GET(request: NextRequest) {
         }
         continue;
       }
-      seenDates.add(dateStr);
+      seenKeys.add(timeKey);
 
       bars.push({
-        time: dateStr,
+        time: timeKey,
         open: Number(o.toFixed(2)),
         high: Number(h.toFixed(2)),
         low: Number(l.toFixed(2)),
@@ -126,7 +137,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    if (bars.length < 30) {
+    if (bars.length < 10) {
       return NextResponse.json(
         { error: `Insufficient historical bars for "${symbol}".` },
         { status: 404 }
@@ -135,7 +146,8 @@ export async function GET(request: NextRequest) {
 
     const meta = result.meta ?? {};
     const lastBar = bars[bars.length - 1];
-    const prevBar = bars[bars.length - 2];
+    const prevClose = meta.chartPreviousClose ?? meta.previousClose ?? bars[0].open;
+    const livePrice = meta.regularMarketPrice ?? lastBar.close;
 
     return NextResponse.json({
       symbol: meta.symbol || symbol,
@@ -143,8 +155,9 @@ export async function GET(request: NextRequest) {
       currency: meta.currency || "USD",
       exchange: meta.exchangeName || "US Market",
       marketState: meta.marketState || "REGULAR",
-      price: Number((meta.regularMarketPrice ?? lastBar.close).toFixed(2)),
-      previousClose: Number((prevBar?.close ?? meta.chartPreviousClose ?? lastBar.open).toFixed(2)),
+      interval: rawInterval,
+      price: Number(livePrice.toFixed(2)),
+      previousClose: Number(prevClose.toFixed(2)),
       fetchedAt: new Date().toISOString(),
       bars,
     });

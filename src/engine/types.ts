@@ -3,7 +3,7 @@ export type OrderType = "MARKET" | "LIMIT" | "STOP";
 export type OrderStatus = "PENDING" | "FILLED" | "CANCELLED" | "REJECTED";
 
 export interface Bar {
-  time: string; // YYYY-MM-DD
+  time: string | number; // YYYY-MM-DD for daily, Unix seconds for intraday
   open: number;
   high: number;
   low: number;
